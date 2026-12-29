@@ -1,0 +1,6 @@
+{
+  "writes": [
+    "game/app/src/enemy/**",
+    "qa/defects/DEF-*.json"
+  ]
+}

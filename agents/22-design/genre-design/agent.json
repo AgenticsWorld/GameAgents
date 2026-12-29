@@ -1,0 +1,6 @@
+{
+  "writes": [
+    "game/design/genre_spec.md",
+    "qa/defects/DEF-*.json"
+  ]
+}

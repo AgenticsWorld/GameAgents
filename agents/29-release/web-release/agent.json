@@ -1,0 +1,8 @@
+{
+  "writes": [
+    "game/release/**",
+    "game/release/credits.md",
+    "game/release/store.md",
+    "qa/defects/DEF-*.json"
+  ]
+}

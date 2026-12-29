@@ -1,0 +1,17 @@
+# creative_v1 — 美术方向与界面设计评分表
+rubric: creative_v1
+threshold: 80
+dimensions:
+  - name: 契合概念
+    weight: 30
+    check: 与 concept.md 的支柱和情绪一致;有原著时不违背其气质
+  - name: 独特性
+    weight: 25
+    check: 不是模板化方案,有让人记住的一点
+  - name: 可执行性
+    weight: 30
+    check: 在当前生成能力、性能预算和项目规模内能完成;规格有数字
+  - name: 格式规范
+    weight: 15
+    check: 字段齐全,色值和尺寸可直接使用
+feedback_required: true

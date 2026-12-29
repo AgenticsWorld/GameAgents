@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>试玩 · GameAgents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2054%2054%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M27.0003%2011.417C29.1569%2011.417%2031.6501%2011.6093%2034.0189%2011.8652C34.1395%2011.8783%2034.2587%2011.8917%2034.3763%2011.9043C37.2021%2012.2081%2039.1789%2012.4205%2040.931%2013.4863C42.4071%2014.3844%2043.7298%2015.8578%2044.4642%2017.4219C45.3361%2019.2791%2045.335%2021.3999%2045.3333%2024.4561V29.5439C45.335%2032.6001%2045.3361%2034.7209%2044.4642%2036.5781C43.7298%2038.1422%2042.4071%2039.6156%2040.931%2040.5137C39.1789%2041.5795%2037.2021%2041.7919%2034.3763%2042.0957C34.2587%2042.1083%2034.1395%2042.1217%2034.0189%2042.1348C31.6501%2042.3907%2029.1569%2042.583%2027.0003%2042.583C24.8437%2042.583%2022.3506%2042.3907%2019.9818%2042.1348C19.8611%2042.1217%2019.742%2042.1084%2019.6243%2042.0957C16.7982%2041.7919%2014.8209%2041.5797%2013.0687%2040.5137C11.5925%2039.6155%2010.2698%2038.1422%209.53547%2036.5781C8.66357%2034.721%208.66469%2032.6001%208.66633%2029.5439C8.6664%2029.4098%208.6673%2029.2736%208.6673%2029.1357V24.8643C8.6673%2024.7264%208.6664%2024.5902%208.66633%2024.4561C8.66469%2021.3999%208.66357%2019.279%209.53547%2017.4219C10.2698%2015.8578%2011.5925%2014.3845%2013.0687%2013.4863C14.8209%2012.4203%2016.7982%2012.2081%2019.6243%2011.9043C19.742%2011.8916%2019.8611%2011.8783%2019.9818%2011.8652C22.3506%2011.6093%2024.8437%2011.417%2027.0003%2011.417ZM27.0003%2015.083C25.0334%2015.083%2022.6877%2015.2609%2020.3753%2015.5107C17.0484%2015.8702%2015.9447%2016.0291%2014.9749%2016.6191C14.1142%2017.1428%2013.283%2018.0685%2012.8548%2018.9805C12.3747%2020.0032%2012.3333%2021.2326%2012.3333%2024.8643V29.1357C12.3333%2032.7674%2012.3747%2033.9968%2012.8548%2035.0195C13.283%2035.9315%2014.1142%2036.8572%2014.9749%2037.3809C15.9447%2037.9709%2017.0484%2038.1298%2020.3753%2038.4893C22.6877%2038.7391%2025.0334%2038.917%2027.0003%2038.917C28.9671%2038.917%2031.3121%2038.7391%2033.6243%2038.4893C36.9515%2038.1298%2038.0558%2037.9709%2039.0257%2037.3809C39.8863%2036.8572%2040.7177%2035.9314%2041.1458%2035.0195C41.6259%2033.9969%2041.6673%2032.7673%2041.6673%2029.1357V24.8643C41.6673%2021.2327%2041.6258%2020.0031%2041.1458%2018.9805C40.7177%2018.0686%2039.8863%2017.1428%2039.0257%2016.6191C38.0558%2016.0291%2036.9515%2015.8702%2033.6243%2015.5107C31.3121%2015.2609%2028.9671%2015.083%2027.0003%2015.083ZM23.3333%2021.1338C24.5989%2021.1338%2025.6252%2022.1592%2025.6253%2023.4248V28.0918C25.6252%2029.3574%2024.5989%2030.3838%2023.3333%2030.3838C22.0678%2030.3837%2021.0414%2029.3573%2021.0413%2028.0918V23.4248C21.0414%2022.1593%2022.0678%2021.1339%2023.3333%2021.1338ZM36.1663%2021.1338C37.4319%2021.1338%2038.4582%2022.1592%2038.4583%2023.4248V28.0918C38.4582%2029.3574%2037.4319%2030.3838%2036.1663%2030.3838C34.9009%2030.3835%2033.8754%2029.3572%2033.8753%2028.0918V23.4248C33.8754%2022.1594%2034.9009%2021.134%2036.1663%2021.1338Z%22%20fill%3D%22%232f66ff%22%2F%3E%3C%2Fsvg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/static/i18n/i18n.js"></script>
+<script src="/static/edit-popup.js?v=20261209-va"></script>
+<script>
+/* 兜底:i18n 运行时未加载(如服务端未挂 /static)时保持中文界面可用 */
+if(!window.I18N){
+  window.I18N={lang:'zh',langs:{zh:'中文'},t:function(s){return s},
+    f:function(s,p){p=p||{};return String(s).replace(/\{(\w+)\}/g,function(m,k){return k in p?p[k]:m})},
+    setLang:function(){return Promise.resolve()}};
+  window.t=function(s){return s};window.I18N_DICT={};
+}
+</script>
+<link rel="stylesheet" href="/static/game-page.css">
+<style>
+#stage{flex:1;min-width:0;display:flex;flex-direction:column;background:#000}
+#bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--border);background:var(--panel)}
+#bar .spacer{flex:1} .seg{display:flex;gap:4px} .seg button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#view{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+#frame{border:0;background:#000;display:block;flex:none;transform-origin:center}
+#view .empty{position:absolute}
+#side{width:330px;flex:none;border-left:1px solid var(--border);background:var(--panel);overflow-y:auto;padding:14px 16px 40px;font-size:13px}
+#side h2{font-size:13px;margin:18px 0 6px} #side h2:first-child{margin-top:0}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px} .kv>span:nth-child(odd){color:var(--dim)} .kv>span{overflow-wrap:anywhere}
+#errors{max-height:180px;overflow-y:auto} #errors div,.prob{font-size:12px;color:var(--red);border-left:2px solid var(--red);padding:2px 8px;margin:4px 0;overflow-wrap:anywhere}
+#log{white-space:pre-wrap;overflow-wrap:anywhere;font:11.5px/1.5 ui-monospace,Menlo,monospace;background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;max-height:220px;overflow-y:auto;margin-top:8px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px} .shots img{width:100%;border-radius:5px;cursor:zoom-in;display:block}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+@media(max-width:900px){main{flex-direction:column;overflow-y:auto}#stage{min-height:68vh;flex:none}#side{width:auto;border-left:0;border-top:1px solid var(--border);overflow:visible}}
+</style>
+<link rel="stylesheet" href="/static/va-theme.css?v=20261211b">
+</head>
+<body>
+<header class="va-stage" style="--tone:0.02">
+  <a class="back" href="/" onclick="if(history.length>1){history.back();return false}" title="后退">&lt;</a>
+  <a class="back" href="/">控制台</a>
+  <h1>🎮 试玩</h1>
+  <div class="spacer"></div>
+  <input type="hidden" id="project">
+  <select id="pvnav" title="切换预览页"></select>
+  <button id="reload">刷新</button>
+</header>
+<main>
+  <section id="stage">
+    <div id="bar">
+      <div class="seg" id="size" role="group" aria-label="画面尺寸"><button data-s="fill">铺满</button><button data-s="desktop">桌面</button><button data-s="phone">手机竖屏</button><button data-s="land">手机横屏</button></div>
+      <span class="spacer"></span>
+      <button id="restart">↻ 重新开始</button><button id="pause">⏸ 暂停</button>
+      <a id="open" target="_blank" rel="noopener">在新窗口打开 ↗</a>
+    </div>
+    <div id="view"><div class="empty" id="none">加载中…</div></div>
+  </section>
+  <aside id="side">
+    <div id="gates"></div>
+    <h2>当前版本</h2><div class="kv" id="info"></div>
+    <div class="btns"><button id="b-test">重新构建并测试</button><button id="b-build">只构建</button><button id="b-note">✏️ 写试玩意见</button></div>
+    <div id="job"></div>
+    <h2>运行情况</h2><div class="kv" id="live"><span class="dim">—</span></div><div id="errors"></div>
+    <h2>浏览器测试</h2><div id="tests"></div>
+    <div id="release"></div>
+  </aside>
+</main>
+<script src="/static/game-page.js"></script>
+<script>
+let DATA=null,PORT=0,FRAME=null,LOADED='',SIZE=localStorage.getItem('ga_play_size')||'fill',STATS=null,ERRS=[],PAUSED=false,TIMER=0;
+const SIZES={desktop:[1280,720],phone:[390,844],land:[844,390]};
+const origin=()=>location.protocol+'//'+location.hostname+':'+PORT;
+const src=()=>origin()+'/@play/'+encodeURIComponent(proj())+'/';
+function fit(){
+  document.querySelectorAll('#size button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===SIZE));
+  if(!FRAME)return;
+  const v=$('#view'),s=SIZES[SIZE];
+  if(!s){FRAME.style.cssText='width:100%;height:100%';return}
+  const k=Math.min(1,(v.clientWidth-16)/s[0],(v.clientHeight-16)/s[1]);
+  FRAME.style.cssText=`width:${s[0]}px;height:${s[1]}px;transform:scale(${k})`;
+}
+function mount(force){
+  const ok=DATA&&DATA.build&&PORT;
+  $('#none').hidden=!!ok;['restart','pause'].forEach(i=>$('#'+i).disabled=!ok);
+  $('#open').style.visibility=ok?'':'hidden';
+  if(!ok){
+    FRAME?.remove();FRAME=null;LOADED='';
+    $('#none').textContent=t(!DATA?'加载中…':!DATA.has_app?'还没有可以玩的版本。技术与灰盒阶段完成后,原型会出现在这里。':!PORT?'试玩服务没有启动,重启 GameAgents 后再试。':'游戏代码已经有了,但还没有构建。点右侧「重新构建并测试」。');
+    return;
+  }
+  $('#open').href=src();
+  if(LOADED===DATA.build&&!force)return;
+  LOADED=DATA.build;ERRS=[];STATS=null;PAUSED=false;live();
+  FRAME?.remove();FRAME=document.createElement('iframe');FRAME.id='frame';FRAME.title=t('试玩');
+  FRAME.allow='autoplay; gamepad; fullscreen';FRAME.setAttribute('sandbox','allow-scripts allow-same-origin allow-pointer-lock');
+  FRAME.src=src()+'?b='+encodeURIComponent(DATA.build)+(force?'&t='+Date.now():'');
+  FRAME.onload=()=>FRAME.focus();
+  $('#view').appendChild(FRAME);fit();
+}
+const post=m=>FRAME?.contentWindow.postMessage({__ga:1,...m},origin());
+addEventListener('message',e=>{
+  if(!FRAME||e.source!==FRAME.contentWindow||e.origin!==origin()||!e.data?.__ga)return;
+  if(e.data.type==='stats')STATS={...STATS,...e.data};
+  else if(e.data.type==='ready')STATS={...STATS,ms:e.data.ms};
+  else if(e.data.type==='error'&&ERRS.length<50&&!ERRS.includes(e.data.message))ERRS.push(String(e.data.message));
+  live();
+});
+function live(){
+  const s=STATS;
+  $('#live').innerHTML=s?[['帧率',s.fps!=null?s.fps+' fps':'—'],['最慢一帧',s.worst!=null?s.worst+' ms':'—'],['载入',s.ms!=null?s.ms+' ms':'—'],['场景',s.scene||'—'],['画面',s.w?s.w+' × '+s.h:'—']]
+    .map(([k,v])=>`<span>${esc(t(k))}</span><span data-no-i18n>${esc(v)}</span>`).join(''):`<span class="dim">${esc(t('等待游戏启动'))}</span>`;
+  $('#errors').innerHTML=ERRS.map(m=>`<div data-no-i18n>${esc(m)}</div>`).join('')+(ERRS.length?`<button class="editbtn" id="e-send">✏️ ${esc(t('把这些错误发给主创'))}</button>`:'');
+  const b=$('#e-send');if(b)b.onclick=()=>revise({kind:'game',label:t('试玩时出现的错误'),text:ERRS.slice(0,8).join('\n')});
+  PAUSED=!!s?.paused;$('#pause').disabled=!s||(s.scene==='menu'&&!PAUSED);$('#pause').textContent=t(PAUSED?'▶ 继续':'⏸ 暂停');
+}
+const VIEW={desktop:'桌面',mobile:'手机'};
+function side(){
+  const d=DATA,kv=[['构建',d.build||t('没有')],['引擎',d.engine||'—'],['大小',d.bytes?fmtSize(d.bytes):'—'],['构建时间',d.built_at?fmtTime(d.built_at):'—']];
+  $('#info').innerHTML=kv.map(([k,v])=>`<span>${esc(t(k))}</span><span data-no-i18n>${esc(v)}</span>`).join('')
+    +(d.stale?`<span></span><span class="warn">${esc(t('代码比这个版本新,需要重新构建'))}</span>`:'');
+  renderGates($('#gates'),d.gates,load);
+  $('#tests').innerHTML=(!d.tested_at?`<span class="dim">${esc(t('还没有测试'))}</span>`
+    :`<div class="${d.passed?'good':d.tested?'bad':'warn'}">${esc(t(d.passed?'✓ 当前版本已通过':d.tested?'✗ 当前版本没有通过':'测试的是旧版本,需要重新测试'))} <span class="dim">${esc(fmtTime(d.tested_at))}</span></div>`)
+    +(d.views||[]).map(v=>`<h2>${esc(t(VIEW[v.view]||v.view))} <span class="dim" data-no-i18n>${v.frame_ms?.p95!=null?esc(v.frame_ms.p95)+' ms':''}</span></h2>`
+      +(v.problems||[]).map(p=>`<div class="prob" data-no-i18n>${esc(p)}</div>`).join('')
+      +`<div class="shots">${(v.shots||[]).map(s=>`<img loading="lazy" alt="" src="${esc(s.url)}">`).join('')}</div>`).join('');
+  $('#tests').querySelectorAll('img').forEach(i=>i.onclick=()=>zoom(i.src));
+  const r=d.release;
+  $('#release').innerHTML=r?`<h2>${esc(t('发布包'))}</h2><a href="${esc(r.url)}" download data-no-i18n>${esc(r.file)}</a> <span class="dim">${esc(fmtSize(r.bytes))}</span>${r.current?'':`<div class="warn">${esc(t('发布包不是当前版本'))}</div>`}`:'';
+  const j=d.job,run=j?.state==='running';
+  $('#b-test').disabled=$('#b-build').disabled=run||!d.has_app;
+  $('#job').innerHTML=!j?'':run?`<div class="dim" style="margin-top:8px">⏳ ${esc(t(j.step==='test'?'正在用浏览器测试,约一分钟…':'正在构建…'))}</div>`
+    :`<div class="${j.state==='done'?'good':'bad'}" style="margin-top:8px">${esc(t(j.state==='done'?'完成':'没有通过'))}</div>${j.state==='done'?'':`<div id="log" data-no-i18n>${esc(j.output||'')}</div>`}`;
+}
+async function load(){
+  clearTimeout(TIMER);
+  try{
+    if(!PORT)PORT=((await call('/runtime')).play||{}).port||0;
+    DATA=await call(P()+'/previews/play');
+  }catch(e){$('#none').hidden=false;$('#none').textContent=t('加载失败:')+e.message;return}
+  side();mount();
+  if(DATA.job?.state==='running')TIMER=setTimeout(load,1500);
+  else TIMER=setTimeout(()=>document.hidden?(TIMER=setTimeout(load,15000)):load(),15000);
+}
+const run=a=>async()=>{try{await call(P()+'/game/'+a,{})}catch(e){$('#job').innerHTML=`<div class="bad" style="margin-top:8px">${esc(e.message)}</div>`;return}load()};
+$('#b-test').onclick=run('test');$('#b-build').onclick=run('build');
+$('#b-note').onclick=()=>revise({kind:'game',label:t('试玩意见')+(DATA?.build?' · '+DATA.build:'')});
+$('#restart').onclick=()=>mount(true);
+$('#pause').onclick=()=>{post({type:PAUSED?'resume':'pause'});FRAME?.focus()};
+document.querySelectorAll('#size button').forEach(b=>b.onclick=()=>{SIZE=b.dataset.s;localStorage.setItem('ga_play_size',SIZE);fit()});
+new ResizeObserver(fit).observe($('#view'));
+$('#reload').onclick=load;load();
+</script>
+<script src="/static/preview-pages.js"></script>
+</body>
+</html>

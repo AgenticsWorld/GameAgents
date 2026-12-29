@@ -1,0 +1,17 @@
+# game_qa_v1 — 测试报告评分表
+rubric: game_qa_v1
+threshold: 80
+dimensions:
+  - name: 覆盖
+    weight: 35
+    check: GDD 的功能都有结论,未测写明原因
+  - name: 可复现
+    weight: 30
+    check: 每个问题有步骤和证据
+  - name: 判断准确
+    weight: 20
+    check: 严重度符合 WORKFLOW.md §7
+  - name: 如实
+    weight: 15
+    check: 写明环境与局限,不夸大
+feedback_required: true

@@ -1,0 +1,20 @@
+# game_design_v1 — 策划、叙事、系统与关卡评分表
+rubric: game_design_v1
+threshold: 80
+dimensions:
+  - name: 服务核心循环
+    weight: 30
+    check: 每个设计都能说清它让玩家多做了什么有意义的决定;删掉它游戏会变差
+  - name: 可实现
+    weight: 25
+    check: 字段、公式、条件都能直接写成代码和数据;有单位、有边界情况
+  - name: 清晰可读
+    weight: 20
+    check: 玩家能看懂发生了什么、为什么失败、下一步做什么
+  - name: 范围克制
+    weight: 15
+    check: 符合项目规模;没有必要的内容已经砍掉
+  - name: 格式与引用
+    weight: 10
+    check: 字段齐全,引用的 id 都存在
+feedback_required: true

@@ -1,0 +1,7 @@
+{
+  "writes": [
+    "game/narrative/adaptation_strategy.md",
+    "game/narrative/canon_locks.json",
+    "qa/defects/DEF-*.json"
+  ]
+}

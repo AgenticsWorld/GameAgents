@@ -1,0 +1,8 @@
+{
+  "writes": [
+    "assets/concepts/scenes/*/**",
+    "game/app/assets/environment/**",
+    "game/assets/manifest.json",
+    "qa/defects/DEF-*.json"
+  ]
+}

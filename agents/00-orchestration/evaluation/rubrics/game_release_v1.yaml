@@ -1,0 +1,17 @@
+# game_release_v1 — 发布包评分表
+rubric: game_release_v1
+threshold: 80
+dimensions:
+  - name: 一致
+    weight: 40
+    check: 打包的就是测试过的那一份,版本号一致
+  - name: 可部署
+    weight: 30
+    check: 解压即可运行,部署说明准确
+  - name: 材料属实
+    weight: 15
+    check: 文字只写实际做到的内容
+  - name: 授权完整
+    weight: 15
+    check: 库、字体、素材、生成内容都列出
+feedback_required: true

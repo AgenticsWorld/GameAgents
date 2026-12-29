@@ -1,0 +1,6 @@
+{
+  "writes": [
+    "game/levels/spawn_rules.json",
+    "qa/defects/DEF-*.json"
+  ]
+}

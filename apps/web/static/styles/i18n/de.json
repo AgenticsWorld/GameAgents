@@ -1,0 +1,150 @@
+{
+ "pixel-3d-hybrid": {
+  "name": "Pixel-Sprites in 3D-Welten",
+  "prompt": "2D-Pixelfiguren, die in einer 3D-Welt stehen. Figuren und Requisiten sind gestochen scharfe Sprites mit harten Pixelkanten; Gelände, Gebäude und Wasser haben echte Tiefe und pixelig texturierte Oberflächen. Eine Tilt-Shift-Tiefenschärfe lässt Vordergrund und Ferne verschwimmen und hält ein scharfes mittleres Band. Warme Lampen, volumetrisches Licht, Wasserspiegelungen und schwebende Partikel fallen auf die Sprites. Die UI nutzt dünne metallische Rahmen und Serifenschrift. Vermeiden Sie verschmierte Pixel oder ein Auseinanderdriften der Pixeldichte von Sprite und Szene."
+ },
+ "8bit-pixel": {
+  "name": "8-Bit-Pixel-Art",
+  "prompt": "Pixel-Art im Geist der 8-Bit-Konsolen. Insgesamt sehr wenige Farben, drei oder vier pro Sprite, mit harten Treppenkanten und ohne Kantenglättung. Kleine Figuren erkennt man an einem großen Merkmal wie Helm, Umhang oder Waffe. Szenen entstehen aus wiederholten Kacheln vor schwarzen oder einfarbigen Hintergründen mit einfachen Mustern in der Ferne. Die Schattierung nutzt ein oder zwei Töne und etwas Dithering. Die UI hat eine dicktengleiche Pixelschrift und Lebensbalken aus Blöcken; Effekte sind kleine Formen, die einige Frames lang flackern. Vermeiden Sie Verläufe, Transparenz, weiches Leuchten und allzu feine Textur."
+ },
+ "monochrome-pixel": {
+  "name": "Schwarzweiß-Pixel-Art",
+  "prompt": "Von Schwarz und Weiß geprägte Pixel-Art. Fast alles ist reines Schwarz oder reines Weiß mit harten Pixelkanten und ohne Grautöne. Große Flächen und Negativraum trennen Figur, Plattformen und Hintergrund; die Figur ist meist eine weiße Silhouette auf Schwarz. Die Textur ist zurückhaltend: Ein paar Punkte und Linien deuten Ziegel, Gras und Wasser an. Höchstens eine Akzentfarbe ist Gefahr, Gegenständen oder interaktiven Objekten vorbehalten. Auch die UI besteht aus schwarzweißer Pixelschrift. Vermeiden Sie graue Übergänge, unruhiges Dithering und mehrere Farben."
+ },
+ "16bit-pixel": {
+  "name": "16-Bit-Pixel-Art",
+  "prompt": "Pixel-Art im Geist der 16-Bit-Konsolen. Leuchtende, gesättigte Farben, mit vier bis sechs Tönen je Material, die runde Volumen und klare Glanzlichter modellieren. Vordergrundkacheln tragen regelmäßige Muster; dahinter zeigen Parallax-Ebenen Berge, Wolken, Meer und Wasserfälle. Die Figuren haben lebhafte Konturen und viele Frames, mit federnden Läufen und Sprüngen. Der Himmel darf in Farbbändern abgestuft sein. Die UI ist farbige Pixelschrift mit Kontur; Effekte nutzen helle Sterne und Schweife. Vermeiden Sie echte Verläufe, Unschärfe, weiche Glow-Filter und stumpfe Farben."
+ },
+ "detailed-pixel": {
+  "name": "Hochdetaillierte Pixel-Art",
+  "prompt": "Dicht detaillierte Pixel-Art. Kleine, zahlreiche Pixel sind zu sorgfältigen Clustern gruppiert, die Stein, Holzmaserung, Moos, Stoff und Metall beschreiben. Die Tonwerte sind reich, Schatten verschieben ihren Farbton, und Kanten werden dort, wo es hilft, von Hand geglättet. Hintergründe erhalten ebenso viel Sorgfalt wie Figuren, mit Luftperspektive und lokalem Licht. Die Animation ist fein, und selbst Bewegungen im Leerlauf haben Gewicht. Rund um das Motiv nimmt das Detail ab, damit es lesbar bleibt. Die UI ist fein geschnitztes Pixelornament. Vermeiden Sie Schmutz durch automatische Skalierung, gemischte Pixelgrößen und Weichzeichnerfilter."
+ },
+ "luminous-pixel": {
+  "name": "Leuchtende Pixel-Art",
+  "prompt": "Leuchtende, kontrastreiche Pixel-Art. Magenta, Cyan und grelles Orange strahlen wie Lichtquellen in großen flachen Bereichen aus tiefem Blau und Violett. Die Pixel bleiben hartkantig und die Formen einfach, mit einem weichen Lichthof um glühende Kanten. Helle Bänder lenken Blick und Route, und riesige Ruinen oder Stadtsilhouetten lassen den Helden klein wirken. Die Figuren haben wenig Detail und sind an einem leuchtenden Umhang oder einer Waffe zu erkennen. Die UI ist minimal und leuchtend; Effekte sind scharfe Lichtklingen und farbige Nachbilder. Vermeiden Sie Helligkeit überall, matschige Mitteltöne und realistische Textur."
+ },
+ "topdown-tile-pixel": {
+  "name": "Kachel-Pixel-Art (Top-down)",
+  "prompt": "Kachelbasierte Pixel-Art in Draufsicht. Der Boden wird von oben gesehen, während Menschen, Bäume und Häuser ihre Vorderseiten zeigen, alles auf einem Kachelraster. Gras, Feldwege, Ufer und Stufen fügen sich mit Übergangskacheln nahtlos zusammen. Höhe wird durch Klippenwände, Stufen und Überlappung vermittelt, und jedes Objekt hat an seinem Fuß einen kleinen Schatten. Die Farben sind frisch, und Jahres- oder Tageszeit verschiebt die gesamte Palette. Begehbare Flächen bleiben ruhig; Gegenstände und Eingänge stechen hervor. Die UI nutzt Holzrahmen oder Rasterinventare. Vermeiden Sie Fluchtpunktperspektive, Platzierung abseits des Rasters und unruhigen Boden."
+ },
+ "coarse-pixel": {
+  "name": "Grobe Minimal-Pixel-Art",
+  "prompt": "Grobe, minimalistische Pixel-Art. Die Pixel sind groß: Eine Person ist nur etwa ein Dutzend Zellen hoch, gesichtslos und an Haltung und ein oder zwei Farben erkennbar. Szenen zeichnen nur notwendige Umrisse und Farbblöcke und lassen viel Schwarz oder Leere für die Fantasie der Spielenden. Jedes Bild verwendet drei bis sechs Farben mit direkten Hell-Dunkel-Trennungen. Die Stimmung entsteht aus Komposition, Lichtflecken und langsamer Bewegung. Die UI besteht aus großer Pixelschrift und schlichten Kästen. Vermeiden Sie zusätzliche kleine Details, das Einmischen hochaufgelöster Elemente und jegliche Glättung."
+ },
+ "expressionist-painting": {
+  "name": "Expressionistische Malerei",
+  "prompt": "Game-Art mit der Textur expressionistischer Ölmalerei. Gerichtete Pinselführung, ungleichmäßiger Farbauftrag und Farbmassen mit gebrochenen Kanten, die ineinandergreifen. Warme und kalte Farben prallen abseits der Natur aufeinander, um Stimmung zu tragen; die Haut darf Petrol, Ocker und stumpfes Violett enthalten. Gesichter sind gezielt verzerrt, während Augen, Hände und interaktive Objekte klar bleiben und nebensächliche Hintergründe sich in Pinselstriche auflösen. Figuren, Gebäude, Requisiten und UI-Rahmen teilen sich eine Malfläche, und Effekte wirken wie hingeschleuderte Striche. Vermeiden Sie glänzendes Plastik, mechanische Konturen und einen pauschalen Ölfarbenfilter."
+ },
+ "bold-comic-illustration": {
+  "name": "Kräftige Comic-Illustration",
+  "prompt": "Kontrastreiche, von Hand getuschte Comic-Game-Art. Kräftige Konturen mit wechselnder Strichstärke, große reinschwarze Flächen, die die Schatten tragen, und harte Kanten zwischen Licht und Dunkel. Tiefe Grundfarben, an Figuren und Gefahren von sattem Rot, Gold und Smaragdgrün beleuchtet. Überzeichnete Körper mit sofort lesbaren Silhouetten; Gebäude und Requisiten sind ebenso kantig und verziert. Die UI nutzt schwere Rahmen und markante Icons; Effekte sind scharfe Farbformen und Bögen. Vermeiden Sie matschige Verläufe, dünne, schwache Linien und realistische Texturen."
+ },
+ "watercolor-wash": {
+  "name": "Aquarell-Lasuren",
+  "prompt": "Aquarell-Game-Art. Transparente Farbe baut sich in Schichten auf, mit Wasserrändern, natürlich ausblutenden Kanten und durchscheinender Papierstruktur. Große Flächen blanken Papiers gehören zur Komposition, und nur wenige feine Tuschelinien halten das Motiv. Eine sanfte Palette variiert je Szene ein oder zwei Haupttöne, mit einem satteren Akzent im Fokus. Einfache Figurensilhouetten heben sich von weißen oder blassen Bereichen ab. Die UI ist leicht; Übergänge und Effekte breiten sich aus wie Farbe auf nassem Papier. Vermeiden Sie dicke schwarze Konturen, gleichmäßige Flächenfarben und harte Schatten."
+ },
+ "illuminated-manuscript": {
+  "name": "Mittelalterliche Buchmalerei",
+  "prompt": "Game-Art in der Art einer mittelalterlichen illuminierten Handschrift. Die Kompositionen liegen wie Buchseiten im flachen Raum, Figuren und Gebäude ohne Perspektive nebeneinandergesetzt. Klare Tuschelinien fassen flache Mineralfarben: Zinnober, Ultramarin, Grünspan und Ocker, mit Blattgold im Fokus. Rankenwerk, kleine Tiere und verzierte Initialen rahmen gealtertes Pergament mit Flecken und Abnutzung. Die Schrift ist Teil des Bildes. Die UI wird zu Rändern, Lesezeichen und Anmerkungen, und Bewegung sieht aus wie eine zum Leben erwachende Zeichnung. Vermeiden Sie moderne Perspektive, weiche Verläufe und 3D-Rendering."
+ },
+ "rubber-hose-animation": {
+  "name": "Rubber-Hose-Animation",
+  "prompt": "Rubber-Hose-Animation der 1930er-Jahre. Figuren haben runde Köpfe und Körper, gelenklose Schlauchglieder, weiße Handschuhe und schwarze Tortenstück-Augen. Die Bewegung dehnt, staucht und federt im Takt. Die Figuren haben gleichmäßige Tuschelinien und flache Farbfüllungen vor weichen Aquarellhintergründen. Die Farbe neigt zu altem Filmmaterial oder reinem Schwarzweiß, mit Korn, Kratzern und leichtem Zittern. Die UI nutzt handgezeichnete Retro-Titel und runde Rahmen. Vermeiden Sie realistische Anatomie, moderne digitale Verläufe und steife Bewegung."
+ },
+ "pencil-hatching": {
+  "name": "Bleistift-Schraffur",
+  "prompt": "Mit Bleistift gezeichnete Game-Art. Form und Schatten entstehen aus Schraffuren, die der Struktur folgen und dichter werden, je dunkler es wird. Papierkorn, Graphitsprenkel, Wischspuren und offene Konturen bleiben sichtbar. Die Farbe beschränkt sich auf Grau- oder Braungrautöne, mit höchstens einem zarten Akzent. Die Lichtquelle ist eindeutig und die Glanzlichter sind blankes Papier. Figuren und interaktive Objekte haben kräftigere Konturen, Hintergründe lockerere Linien. Die UI sieht aus wie handschriftliche Notizen im Skizzenbuch. Vermeiden Sie glatte Verläufe, volle Flächenfüllungen und saubere Vektorlinien."
+ },
+ "gothic-contour": {
+  "name": "Gotische Ornamentlinien",
+  "prompt": "Gotisch-ornamentale Linienkunst. Figuren haben saubere Konturen und minimale Gesichtszüge, oft ein blasses Gesicht auf dunklem Körper, lesbar selbst in winziger Größe. Die Umgebungen füllen sich mit sich kräuselnden Ranken, Spitzbögen, Eisenwerk und muschelartigen organischen Kurven. Der Vordergrund ist eine fast schwarze Silhouette, der Mittelgrund ist klar, und die Ferne verblasst Schicht für Schicht in dunstiges Licht. Blaugrau, Tiefgrün oder Dunkelviolett dominieren, mit einem sanften Schimmer, der das Auge führt. Die UI nutzt feine schmiedeeiserne Zierrahmen. Vermeiden Sie verstreute gesättigte Farben, realistische Textur und überall gleich viel Detail."
+ },
+ "lush-painted-worlds": {
+  "name": "Üppig gemalte Welten",
+  "prompt": "Reich handgemalte Fantasy-Game-Art. Deckende Farbe baut sich in Schichten auf, mit sichtbaren Pinselstrichen an einzelnen Stellen und klarem Volumen. Farbe gibt es im Überfluss: warmes Licht mit kühlem Schatten und feine Farbtonwechsel über Pflanzen, Stein und Stoff. Die Szenen sind detailreich, aber nach Wichtigkeit geordnet, mit ruhigerem Raum um Wege und Figuren. Die Formen sind leicht überzeichnet, mit malerischen Kanten und wenigen schwarzen Linien. Die UI ähnelt bemalten Schildern und Schriftrollen; Effekte sehen aus wie leuchtendes Pigment. Vermeiden Sie Fototexturen, einen einzigen Gesamtfarbton und flaches, gleichmäßiges Licht."
+ },
+ "decorative-storybook": {
+  "name": "Dekoratives Bilderbuch",
+  "prompt": "Dekorative Bilderbuchillustration. Die Konturen sind weich und gerundet; Blätter, Blumen, Dachziegel und Stoffe werden zu wiederholten Mustern. Der Raum besteht wie in einem Pop-up-Buch aus gestaffelten flachen Ebenen, wobei Pflanzen hineinragen und das Bild rahmen. Sanfte, wenig gesättigte Grundfarben treffen auf ein paar leuchtende Akzente, und die Striche haben eine leichte Papieranmutung. Die Figuren haben liebenswerte Proportionen und schlichte, freundliche Gesichter. Die UI sieht aus wie handgezeichnete Etiketten, Stoffaufnäher und Blumenbordüren. Vermeiden Sie realistische Perspektive, hartes Licht und kühle Technik."
+ },
+ "classical-painting-collage": {
+  "name": "Altmeister-Collage",
+  "prompt": "Game-Art als Collage aus Gemälden alter Meister. Figuren, Gebäude und Himmel wirken wie aus verschiedenen Renaissancebildern ausgeschnitten und neu zusammengesetzt, wobei warmer Firnis, Krakelee und feine Pinselführung erhalten bleiben. Schnittkanten bleiben sichtbar, und Maßstab und Licht dürfen für absurden Humor ein wenig voneinander abweichen. Die Figuren bewegen sich wie Papierpuppen mit segmentierten Gelenken. Braun, Ocker, Dunkelgrün und Tiefrot halten alles zusammen. Die UI nutzt Bilderrahmen, Namensschilder und antike Schrift. Das Ausgangsmaterial muss original oder gemeinfrei sein. Vermeiden Sie die realistische Darstellung moderner Objekte und flüssige 3D-Bewegung."
+ },
+ "detailed-doodle": {
+  "name": "Feinlinien-Kritzelwelten",
+  "prompt": "Handgezeichnete Kritzeleien mit feiner Linie. Alles ist mit dünner schwarzer Linie gleicher Stärke und leichtem Zittern gezeichnet, mit wenig oder keiner Füllung, auf weißem Papier oder einer blassen Farbe. Das Bild ist vollgepackt mit winzigen Menschen, Häusern, Bäumen und kleinen Ereignissen, von oben oder nebeneinander gesehen, sodass sich jeder Blick auf jede Stelle lohnt. Es gibt fast keine Schatten und kaum Volumen. Ziele heben sich durch eine markante Form ab, und eine flache Farbe kann den Fokus markieren. Auch die UI ist ein handgezeichnetes Drahtgerüst. Vermeiden Sie realistisches Licht, dicke Konturen und große leere Bereiche."
+ },
+ "black-figure-pottery": {
+  "name": "Schwarzfigurige Keramik",
+  "prompt": "Game-Art im Stil der schwarzfigurigen Keramik des antiken Griechenlands. Menschen, Tiere und Gebäude sind massive schwarze Silhouetten mit feinen Ritzlinien für Muskeln, Faltenwurf und Rüstung. Der Grund ist terrakottaorange, ergänzt nur durch Schwarz, Creme und Dunkelrot. Die Figuren erscheinen meist im Profil mit ausladenden Gesten, angeordnet in waagerechten Friesen. Mäander, Palmetten und Wellen gliedern das Bild. Die Oberflächen zeigen rissige Glasur, Abplatzer und Tonkorn. Die UI sitzt in Ornamentbändern und runden Medaillons. Vermeiden Sie perspektivische Tiefe, Verlaufsbeleuchtung und zusätzliche Farben."
+ },
+ "heavy-ink-shadows": {
+  "name": "Schwere Tusche und Schatten",
+  "prompt": "Game-Art aus schwerer Tusche und Schatten. Große reinschwarze Flächen verschlucken die Hälfte jeder Form, und Augenhöhlen und Falten versinken direkt in Dunkelheit. Die Konturen sind rau und unregelmäßig, mit Schraffur und Trockenpinsel an der Schattenkante. Die Farbe ist gedämpftes Erdgelb, Eisengrau und Schmutzgrün; nur Feuerschein, Blut oder Gefahr glühen. Das Licht kommt von unten oder von einer Seite in engen, bedrückenden Räumen. Die Figuren sind müde und derb, mit wuchtigen Silhouetten. Die UI sieht aus wie altes Eisen und versengtes Papier. Vermeiden Sie helles, gleichmäßiges Licht, niedliche runde Formen und saubere dünne Linien."
+ },
+ "paper-craft": {
+  "name": "Faltpapier & Papercraft",
+  "prompt": "Game-Art aus gefaltetem und geschnittenem Papier. Alles ist ein Bogen mit Materialstärke, sodass Falze, Schnitte, Schlitze und weiße Papierkanten deutlich zu sehen sind. Szenen funktionieren wie ein Pop-up-Buch, mit hintereinander stehenden Ebenen und weichen Schatten dazwischen. Das Papier hat Faserstruktur und ruhige, flach durchgefärbte Töne, manchmal mit gemustertem Washi. Die Figuren sind kleine gefaltete geometrische Formen, die sich durch Umklappen, Entfalten und Gleiten bewegen. Die UI sieht aus wie Papieranhänger und Briefumschläge. Vermeiden Sie glänzendes Plastik, weich gebogene organische Körper und flache Grafik ohne Materialstärke."
+ },
+ "layered-silhouette": {
+  "name": "Gestaffelte Silhouetten",
+  "prompt": "Game-Art aus gestaffelten Silhouetten. Vordergrund, Figuren und Maschinerie sind massive schwarze Formen, die sich allein durch den Umriss erklären. Dahinter verlaufen ferne Ebenen von dunkel nach hell, mit der Entfernung heller und unschärfer, wie Morgennebel oder Abenddämmerung. Die Farbe ist nahezu monochrom oder ein einziger abgestufter Farbton. Eine Figur behält höchstens ein oder zwei helle Punkte, etwa die Augen. Gefährliche Formen sind spitz und sichere gerundet. Leichtes Filmkorn und eine Vignette runden das Bild ab. Die UI ist minimal. Vermeiden Sie Details innerhalb der Silhouetten, ähnliche Helligkeit zwischen den Ebenen und verirrte Farben."
+ },
+ "minimal-geometric": {
+  "name": "Minimale Farbgeometrie",
+  "prompt": "Minimalistische geometrische Farbgestaltung. Figuren, Plattformen und Hindernisse sind Rechtecke, Kreise und Dreiecke mit sauberen Kanten und ohne Textur oder Kontur. Jede Szene nutzt drei bis fünf Farben, wobei Farbton und Helligkeit die Funktion anzeigen. Große Leerflächen sowie streng ausgerichtete Proportionen und Abstände schaffen Ordnung, und ein langer schräger Schatten kann Raum hinzufügen. Charakter entsteht durch Größe, Farbe und Bewegungsrhythmus statt durch Gesichter. Die UI besteht nur aus schlichter serifenloser Schrift. Vermeiden Sie dekorative Details, realistisches Licht und zusätzliche Farben."
+ },
+ "neon-vector": {
+  "name": "Neon-Vektorgrafik",
+  "prompt": "Vektorartige Neongrafik. Auf fast schwarzem Grund werden Objekte nur durch leuchtende Linien gezeichnet und bleiben innen hohl. Die Linien sind dünn und hell mit äußerem Schein; Cyan, Magenta, Limettengrün und Orange stehen jeweils für eine Objektart. Der Hintergrund ist ein feines Gitter, das bei Einschlägen Wellen schlägt. Die Formen sind abstrakte Kombinationen aus Rauten, Ringen und Sternen. Explosionen zerstieben in viele glühende Partikel und Schweife, doch die Spielfigur bleibt am hellsten. Die UI besteht aus dünner Leuchtschrift und Drahtgitter-Anzeigen. Vermeiden Sie massive Füllungen, realistische Materialien und Bloom, der die Kontur ertränkt."
+ },
+ "faceted-low-poly": {
+  "name": "Facettiertes Low-Poly",
+  "prompt": "Facettierte Low-Poly-3D-Game-Art. Modelle bestehen aus sichtbaren Dreiecken und Flächen, eine Farbe pro Fläche, flach schattiert ohne Detailtexturen. Die Formen sind sparsam: Berge, Baumkronen und Figuren reduzieren sich auf wenige große Körper. Klare Farben erhalten Hell und Dunkel aus der Flächenausrichtung, und Nebel mit einem Verlaufshimmel trennt die Ferne ab. Das Licht ist weich und die Schatten sind getönt. Die UI ist schlicht, mit facettierten geometrischen Icons. Vermeiden Sie geglättete Normalen, realistische Materialien und verspielte Kleinteile."
+ },
+ "sculpted-clay": {
+  "name": "Knetfiguren & Stop-Motion",
+  "prompt": "Von Hand modellierte Knete mit Stop-Motion-Anmutung. Die Oberflächen zeigen Fingerabdrücke, Dellen und ungleichmäßige Nähte; Konturen sind leicht schief und Ecken stumpf. Die Farbe sieht wie echte Modelliermasse aus, gesättigt, aber nicht glänzend, mit ein paar vermischten Schlieren. Die Kulissen ähneln einer kleinen Tischbühne, beleuchtet von ein oder zwei weichen Lampen mit echten Schatten und Verdeckungsschatten. Die Figuren sind schrullig und liebenswert und bewegen sich in abgehackten Einzelbildern. UI-Elemente wirken von Hand geformt oder ausgeschnitten. Vermeiden Sie perfekt glatte Oberflächen, metallische Spiegelungen und flüssig interpolierte Bewegung."
+ },
+ "voxel-worlds": {
+  "name": "Voxelwelten",
+  "prompt": "Eine 3D-Welt aus Voxeln. Alles ist aus kleinen Würfeln einer einzigen Größe gestapelt, sodass Rundungen und Schrägen zu Stufen mit scharfen Kanten werden. Details entstehen durch Farbwechsel und fehlende Würfel, nicht durch Texturen. Die Formen sind klobig, leicht lesbar und wirken zerstörbar oder bebaubar. Die Beleuchtung ist recht realistisch, mit weichen Verdeckungsschatten, volumetrischem Licht, leuchtenden Würfeln und nassen Spiegelungen, die mit den schlichten Blöcken kontrastieren. Die UI nutzt quadratische Icons. Vermeiden Sie glatte Kurven, gemischte Würfelgrößen und hochaufgelöste realistische Texturen."
+ },
+ "low-resolution-3d": {
+  "name": "Retro-3D in Low-Res",
+  "prompt": "3D-Game-Art mit der Anmutung früher Konsolen. Die Modelle haben wenige Polygone und sichtbar kantige Umrisse, mit niedrig aufgelösten Texturen, deren Pixel zu sehen sind. Das gesamte Bild wird in niedriger Auflösung mit Farbdithering, leichten Treppenkanten und Scanlines ausgegeben. Die Kamera ist oft fest oder von schräg oben, und Nebel oder Dunkelheit schließt die Ferne ab. Die Beleuchtung darf moderner sein: ein Taschenlampenkegel, eine rote Warnleuchte, harte Schatten. Die Farbe ist kaltes Grau mit einem Akzent. Die UI nutzt Pixelschrift im Grün oder Rot alter Monitore. Vermeiden Sie HD-Texturen, glatte Modelle und saubere Kantenglättung."
+ },
+ "anime-cel-3d": {
+  "name": "Anime-Cel-Shading-3D",
+  "prompt": "3D-Game-Art, die wie handgezeichnete Animation wirkt. Die Modelle nutzen zwei oder drei hartkantige Schattentöne, deren Formen gestaltet sind, statt den rohen Normalen überlassen zu werden. Die Konturstärke ist kontrolliert, mit Innenlinien an Haaren, Augen und Falten. Haut- und Kostümfarben sind lebhaft, und Glanzlichter sind klare Formen. Die Kamera übersteigert die Perspektive, die Bewegung verharrt in Schlüsselposen, und Treffer bekommen Speedlines und weiße Blitze. Hintergründe dürfen malerischer sein, teilen aber die Lichtfarbe. Die UI ist markant und schräg gestellt, mit kräftiger Schrift. Vermeiden Sie weiche Verlaufsschatten, realistische Haut und gleichförmige Bewegungsgeschwindigkeit."
+ },
+ "inked-comic-3d": {
+  "name": "Getuschtes Comic-3D",
+  "prompt": "Getuschte Comic-3D-Game-Art. Die Modelle tragen dicke schwarze Konturen, und ihre Texturen sind wie eine kolorierte Comicseite mit Ritzlinien, Kratzern, Schraffur und Tuschepunkten gezeichnet. Die Formen haben echtes Volumen und werfen Schatten, aber mit überzeichneten Proportionen: große Hände, große Waffen, große Stiefel. Die Farbe neigt zu Wüstenorange und Himmelblau, mit handgezeichneter Abnutzung auf Metall. Seltene Gegenstände und Gefahr bekommen laute Farben. Die UI ähnelt Comicpanels und Stickern, und Soundwörter dürfen erscheinen. Vermeiden Sie realistische Materialien, glatte Oberflächen ohne Linien und triste Eintönigkeit."
+ },
+ "miniature-diorama": {
+  "name": "Miniatur-Dioramen",
+  "prompt": "Game-Art wie eine Tabletop-Miniatur. Von hoch oben schräg oder isometrisch gesehen, liegt ein kleines Grundstück vollständig in der Mitte, umgeben von freiem Raum. Häuser, Bäume und Wege sind vereinfacht, aber fein gearbeitet, mit abgerundeten Ecken und Materialien wie Holz, Gips und Grasflocken. Warme Sonne trifft auf weiche Kontaktschatten, und eine leichte Tilt-Shift-Unschärfe lässt alles klein wirken. Die Farbe ist warm und natürlich, ohne harten Kontrast. Animationen beim Platzieren und Wachsen sind leicht und federnd. Die UI ist sparsam, mit runden Icons. Vermeiden Sie eine Perspektive auf Augenhöhe, schmutzigen Realismus und Düsternis."
+ },
+ "painterly-3d": {
+  "name": "Malerisches 3D",
+  "prompt": "3D-Game-Art mit gemalter Oberfläche. Texturen sind zu Pinselstrichen und Farbflecken zusammengefasst und behalten Details nur im Fokus, statt fotografischem Material nachzujagen. Menschen und Gebäude haben gestaltete Proportionen: große Hände, kantige Gesichter, hohe, schiefe Straßenzüge. Das Licht ist gerichtet und wie in einem Ölgemälde angeordnet, mit kühlen Schatten und warmen Lichtern. Die Ferne löst sich in Farbflecken auf. Wenige verwandte Farbtöne vereinen das Ganze. Die UI wirkt wie ein abgenutzter Druck. Vermeiden Sie Realismus auf Scan-Niveau, gleichmäßig hochaufgelöste Details und schwarze Konturen."
+ },
+ "cinematic-realism": {
+  "name": "Filmischer Realismus",
+  "prompt": "Filmisch-realistische Game-Art. Die Materialien sind glaubwürdig: Haut, Leder, Schlamm, Metall und nasser Boden haben jeweils die richtige Rauheit und Abnutzung. Menschen haben natürliche Proportionen und eine feine Mimik. Das Licht folgt realen Quellen und der Tageszeit, mit atmosphärischer Streuung, volumetrischem Nebel und natürlicher Belichtung. Die Bildgestaltung ist filmisch, mit Verdeckungen im Vordergrund, geringer Tiefenschärfe und einem klaren Blickzentrum. Das Color Grading ist zurückhaltend mit sauberen Schwarztönen, und die Farbe dient der Stimmung. Die UI ist minimal und transparent. Vermeiden Sie Überschärfung, Plastikhaut, ständige Lens Flares und unplausible Beleuchtung."
+ },
+ "muted-cinematic-3d": {
+  "name": "Gedämpftes Bühnenlicht",
+  "prompt": "Entsättigte 3D-Game-Art, beleuchtet wie eine Bühne. Die Formen sind vereinfacht und schlicht, fast ohne Textur, und den Figuren fehlen klare Gesichtszüge. Graublau, Graugrün oder Braungrau dominieren, mit einem einzigen Akzent wie einem roten Hemd oder einer gelben Lampe. Ein Lichtstrahl schneidet von oben oder von der Seite durch den Nebel, um den Helden und die Route zu zeigen, und der Rest versinkt in Dunkelheit. Die Kamera steht seitlich und weit entfernt, und der Raum ist riesig und still. Das Licht verändert sich langsam. Die UI tritt kaum in Erscheinung. Vermeiden Sie lebhafte Paletten, gleichmäßige Beleuchtung und aufwendige Verzierung."
+ },
+ "monochrome-dither-3d": {
+  "name": "Monochromes Dithering-3D",
+  "prompt": "Monochromes 3D mit Dithering. Das gesamte Bild hat nur zwei Farben, eine dunkle und eine helle, wie ein früher Schwarzweiß-Computerbildschirm. Jeder Tonwertübergang ist ein geordnetes Punktmuster oder ein Blue-Noise-Muster ohne Grautöne. Die Perspektive ist korrekt, und Kanten und Flächenknicke sind als klare durchgezogene Linien gezeichnet, damit die Form die Punkte übersteht. Große dunkle Flächen bleiben geschlossen, und das Muster bleibt ruhig, ohne zu flimmern. Die UI besteht aus 1-Bit-Pixelschrift und dünnen Linienrahmen. Vermeiden Sie eine dritte Farbe, glatte Verläufe und übermäßig dichtes Rauschen."
+ },
+ "luminous-layered-painting": {
+  "name": "Leuchtende Ebenenwelten",
+  "prompt": "Leuchtende, in Ebenen gestaffelte Umgebungen. Vorne sitzt ein fast schwarzer Rahmen aus Ästen, in der Mitte eine klar erkennbare begehbare Ebene und dahinter mehrere gemalte Ebenen mit Luftperspektive. Der Held strahlt Licht aus und ist der hellste Punkt, der nahe Pflanzen, Sporen und Wasser erhellt. Traumhafte Farbe baut auf Tiefblau, Petrol und Violett auf, mit goldenen oder weißen Lichtpunkten. Das Detail ähnelt feiner Illustration mit weichen Kanten. Lichtstrahlen, schwebende Partikel und Dunst treiben langsam dahin. Die UI besteht aus kleinen leuchtenden Formen. Vermeiden Sie eine generelle Überbelichtung, harte Flächenfarben und ein Motiv, das nicht heller ist als sein Hintergrund."
+ }
+}

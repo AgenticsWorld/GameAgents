@@ -1,0 +1,8 @@
+{
+  "writes": [
+    "game/qa/playtest.json",
+    "game/qa/report.json",
+    "qa/defects/DEF-*.json",
+    "qa/defects/DEF-p12-gameqa-*.json"
+  ]
+}

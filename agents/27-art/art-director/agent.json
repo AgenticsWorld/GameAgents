@@ -1,0 +1,7 @@
+{
+  "writes": [
+    "game/art/art_bible.md",
+    "game/art/asset_list.json",
+    "qa/defects/DEF-*.json"
+  ]
+}

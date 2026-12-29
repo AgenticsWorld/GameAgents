@@ -1,0 +1,8 @@
+{
+  "writes": [
+    "game/app/assets/audio/voice/**",
+    "game/assets/manifest.json",
+    "game/audio/casting.json",
+    "qa/defects/DEF-*.json"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "writes": [
+    "game/audio/audio_bible.md",
+    "game/audio/sound_list.json",
+    "qa/defects/DEF-*.json"
+  ]
+}

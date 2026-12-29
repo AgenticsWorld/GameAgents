@@ -1,0 +1,266 @@
+# workflow.yaml — 网页游戏开发 DAG(机器可读)
+# WORKFLOW.md 是人读权威,本文件是宿主实例化项目 DAG 的输入:
+#   python3 code/webgame.py dag init --project <slug>            按 settings.json#project 生成 runs/dag.json
+#   python3 code/webgame.py dag apply-systems --project <slug>   按 game/systems/architecture.json 跳过停用的系统
+#   python3 code/webgame.py dag expand --project <slug> --dimension level|chapter_batch|character|scene
+# 不要手写 dag.json,也不要手工复制节点。
+# 约定:
+#   when      条件列表,全部成立才执行,否则节点置 skipped(下游视为依赖已满足):
+#             novel            项目来源 = 小说 / 世界观(settings.json#project.source)
+#             standard | full  项目规模不低于该档(settings.json#project.scale:small < standard < full)
+#             system:<名字>    该玩法系统启用。立项时未知,先记为待定;p6-architecture 完成后由 apply-systems 裁定
+#             engine:<名字>    渲染引擎(auto 时在 p8-arch 定稿后裁定)
+#   for_each  扇出维度。索引产物定稿后用 dag expand 展开;小游戏(small)的 level 不展开,一个节点做完全部关卡
+#   validation.auto  机检名;带 webgame: 前缀的由 code/webgame.py 执行,其余由承接工位按 SOUL 自检并写进回执
+#   validation.rubric / qa  评分表 / 会签 QA;是否执行以项目「审核设置」为准
+#   gate      闸门;human: true 需用户签字(dispatch.py --confirm --sign)
+
+version: 1
+defaults:
+  eval_threshold: 80
+  max_retries: 3
+  on_fail: escalate_human
+  run_record: [result.json, eval.json, meta.json]
+  gate_auto: [open_blocker_major_defects_zero_or_waived, due_gate_defects_closed,
+              qa_hold_requires_waiver, human_checks_executed_or_waived]
+
+phases:
+  - id: p0
+    name: 立项
+    tasks:
+      - { id: p0-init, agent: 00-orchestration/workflow-orchestrator, outputs: [runs/dag.json],
+          validation: { auto: [dag_acyclic, paths_valid] } }
+      - { id: p0-tools, agent: 00-orchestration/workflow-orchestrator, depends_on: [p0-init], outputs: [game/tech/toolchain.json],
+          validation: { auto: ["webgame:doctor"] } }
+      - { id: p0-bible-init, agent: 00-orchestration/memory-bible, when: [novel], depends_on: [p0-init], outputs: [bible/],
+          validation: { auto: [bible_skeleton_ok, ascii_filename] } }
+      - { id: p0-scan, agent: 01-story/novel-parser, when: [novel], depends_on: [p0-init], outputs: [story/chapter_manifest.json],
+          validation: { auto: [schema, chapter_files_coverage_100, batch_word_count_in_range] } }
+      - { id: p0-parse, agent: 01-story/novel-parser, when: [novel], for_each: chapter_batch, depends_on: [p0-scan],
+          outputs: [story/structured_story/], validation: { auto: [schema, batch_chapter_coverage_100], rubric: extraction_v1, threshold: 85 } }
+      - { id: p0-merge, agent: 01-story/novel-parser, when: [novel], depends_on: [p0-parse], outputs: [story/structured_story.json],
+          validation: { auto: [schema, chapter_coverage_100, ids_unique_across_shards] } }
+      - { id: p0-rights, agent: 11-qa/copyright, when: [novel], depends_on: [p0-merge], outputs: [game/narrative/adaptation_constraints.json],
+          validation: { auto: [schema] } }
+      - { id: p0-sensitivity, agent: 11-qa/content-safety, when: [novel], depends_on: [p0-rights], outputs: [game/narrative/adaptation_constraints.json],
+          validation: { auto: [schema] } }
+      - { id: g0, gate: true, depends_on: [p0-init, p0-tools, p0-bible-init, p0-merge, p0-sensitivity] }
+
+  - id: p1
+    name: 剧情理解
+    depends_on: [g0]
+    tasks:
+      - { id: p1-structure, agent: 01-story/story-structure, when: [novel], outputs: [story/story_graph.json],
+          validation: { auto: [chapter_refs_valid], rubric: analysis_v1, qa: [11-qa/logic-qa] } }
+      - { id: p1-events, agent: 01-story/event, when: [novel], outputs: [story/events.json],
+          validation: { auto: [event_ids_unique, required_fields], rubric: extraction_v1 } }
+      - { id: p1-timeline, agent: 01-story/timeline-story, when: [novel], depends_on: [p1-events], outputs: [story/story_timeline.json],
+          validation: { auto: [no_temporal_conflicts], qa: [11-qa/timeline-qa] } }
+      - { id: g1, gate: true, when: [novel], depends_on: [p1-structure, p1-events, p1-timeline] }
+
+  - id: p2
+    name: 世界观
+    depends_on: [g1]
+    tasks:
+      - { id: p2-world, agent: 02-worldbuilding/world, when: [novel], outputs: [bible/world.json] }
+      - { id: p2-timeline, agent: 02-worldbuilding/timeline, when: [novel], outputs: [bible/timeline.json] }
+      - { id: p2-geography, agent: 02-worldbuilding/geography, when: [novel], outputs: [bible/geography.json] }
+      - { id: p2-religion, agent: 02-worldbuilding/religion, when: [novel, standard], outputs: [bible/religion.json] }
+      - { id: p2-culture, agent: 02-worldbuilding/culture, when: [novel, standard], outputs: [bible/culture.json] }
+      - { id: p2-political, agent: 02-worldbuilding/political, when: [novel, standard], outputs: [bible/politics.json] }
+      - { id: p2-economy, agent: 02-worldbuilding/economy, when: [novel, standard], outputs: [bible/economy.json] }
+      - { id: p2-magic, agent: 02-worldbuilding/magic-cultivation, when: [novel], outputs: [bible/cultivation.json],
+          validation: { auto: [rank_order_acyclic] } }
+      - { id: p2-dictionary, agent: 02-worldbuilding/dictionary, when: [novel], outputs: [bible/dictionary.json],
+          validation: { auto: [terms_unique] } }
+      - { id: p2-merge, agent: 00-orchestration/memory-bible, when: [novel],
+          depends_on: [p2-world, p2-timeline, p2-geography, p2-religion, p2-culture, p2-political, p2-economy, p2-magic, p2-dictionary],
+          outputs: [bible/], validation: { auto: [cross_refs_valid_all_namespaces, no_unknown_placeholder], qa: [11-qa/world-consistency-qa, 11-qa/timeline-qa] } }
+      - { id: p2-items, agent: 20-world-ext/item-lore, when: [novel], depends_on: [p2-merge], outputs: [game/bible/items_lore.json],
+          validation: { auto: [ids_unique, source_refs_required], rubric: extraction_v1 } }
+      - { id: p2-rules, agent: 20-world-ext/rule-formalizer, when: [novel], depends_on: [p2-merge], outputs: [game/bible/game_rule_bible.json],
+          validation: { auto: [schema, source_refs_required], rubric: extraction_v1 } }
+      - { id: g2, gate: true, when: [novel], depends_on: [p2-items, p2-rules] }
+
+  - id: p3
+    name: 角色与场景
+    depends_on: [g2]
+    tasks:
+      - { id: p3-char-index, agent: 03-characters/character-manager, when: [novel], outputs: [bible/characters/index.json],
+          validation: { auto: [ids_unique, alias_unambiguous], qa: [11-qa/character-consistency-qa] } }
+      - { id: p3-appearance, agent: 03-characters/appearance, when: [novel], for_each: character, depends_on: [p3-char-index],
+          outputs: ["bible/characters/{id}/appearance.json"], validation: { rubric: extraction_v1 } }
+      - { id: p3-growth, agent: 03-characters/character-growth, when: [novel, full], for_each: character, depends_on: [p3-appearance],
+          outputs: ["bible/characters/{id}/age_versions.json"], validation: { auto: [timeline_spans_valid] } }
+      - { id: p3-personality, agent: 03-characters/personality, when: [novel], for_each: character, depends_on: [p3-char-index],
+          outputs: ["bible/characters/{id}/personality.json"], validation: { rubric: analysis_v1, qa: [11-qa/logic-qa] } }
+      - { id: p3-relationship, agent: 03-characters/relationship, when: [novel], depends_on: [p3-char-index],
+          outputs: [bible/characters/relationship.json], validation: { auto: [edge_ids_valid] } }
+      - { id: p3-voice, agent: 03-characters/voiceprint, when: [novel, full], for_each: character, depends_on: [p3-personality, p3-appearance],
+          outputs: ["bible/characters/{id}/voice.json"] }
+      - { id: p3-dialogue-style, agent: 03-characters/dialogue-style, when: [novel, standard], for_each: character, depends_on: [p3-char-index],
+          outputs: ["bible/characters/{id}/dialogue_style.json"], validation: { rubric: analysis_v1 } }
+      - { id: p3-creature, agent: 04-creatures/creature, when: [novel], outputs: [bible/creatures/creature.json] }
+      - { id: p3-mount, agent: 04-creatures/mount, when: [novel, standard], depends_on: [p3-creature], outputs: [bible/creatures/mount.json] }
+      - { id: p3-scene-index, agent: 05-scenes/scene, when: [novel], outputs: [bible/scenes/index.json],
+          validation: { auto: [ids_unique, geography_refs_valid] } }
+      - { id: p3-environment, agent: 05-scenes/environment, when: [novel, standard], for_each: scene, depends_on: [p3-scene-index],
+          outputs: ["bible/scenes/{id}/environment.json"], validation: { auto: [season_time_consistent] } }
+      - { id: p3-world-map, agent: 20-world-ext/world-map-graph, when: [novel], depends_on: [p3-scene-index], outputs: [game/bible/world_map_graph.json],
+          validation: { auto: [node_ids_exist, graph_connected], rubric: extraction_v1 } }
+      - { id: p3-codex, agent: 20-world-ext/lore-codex, when: [novel, standard], depends_on: [p3-relationship, p3-creature, p3-world-map],
+          outputs: [game/bible/codex.json], validation: { auto: [refs_exist], rubric: extraction_v1 } }
+      - { id: g3, gate: true, human: true, checkpoint: GH0-世界与角色确认, when: [novel],
+          depends_on: [p3-appearance, p3-growth, p3-personality, p3-relationship, p3-voice, p3-dialogue-style, p3-mount, p3-environment, p3-world-map, p3-codex],
+          validation: { auto: [all_refs_resolve, no_unknown_placeholder], qa: [11-qa/character-consistency-qa] } }
+
+  - id: p4
+    name: 游戏策划
+    depends_on: [g0, g3]
+    tasks:
+      - { id: p4-reference, agent: 22-design/reference-analysis, outputs: [game/design/reference_report.md], validation: { rubric: game_design_v1 } }
+      - { id: p4-opportunity, agent: 22-design/opportunity-mining, when: [novel], outputs: [game/design/gameplay_opportunities.json],
+          validation: { auto: [schema, source_refs_required], rubric: game_design_v1 } }
+      - { id: p4-concept, agent: 22-design/game-concept, depends_on: [p4-reference, p4-opportunity], outputs: [game/design/concept.md],
+          validation: { rubric: game_design_v1 } }
+      - { id: p4-loop, agent: 22-design/core-loop, depends_on: [p4-concept], outputs: [game/design/core_loop.md], validation: { rubric: game_design_v1 } }
+      - { id: p4-genre, agent: 22-design/genre-design, depends_on: [p4-loop], outputs: [game/design/genre_spec.md], validation: { rubric: game_design_v1 } }
+      - { id: g4, gate: true, human: true, checkpoint: GH1-概念与核心循环确认, depends_on: [p4-concept, p4-loop, p4-genre] }
+
+  - id: p5
+    name: 叙事设计
+    depends_on: [g4]
+    tasks:
+      - { id: p5-adaptation, agent: 21-narrative/adaptation-strategy, when: [novel],
+          outputs: [game/narrative/adaptation_strategy.md, game/narrative/canon_locks.json], validation: { rubric: game_design_v1 } }
+      - { id: p5-narrative, agent: 21-narrative/narrative-designer, depends_on: [p5-adaptation], outputs: [game/narrative/narrative_graph.json],
+          validation: { auto: [graph_reachable], rubric: game_design_v1 } }
+      - { id: p5-branching, agent: 21-narrative/branching-narrative, when: [standard], depends_on: [p5-narrative],
+          outputs: [game/narrative/narrative_state_graph.json], validation: { auto: [endings_reachable, variables_used], rubric: game_design_v1 } }
+      - { id: p5-quest, agent: 21-narrative/quest-design, when: [standard], depends_on: [p5-narrative, p5-branching],
+          outputs: [game/narrative/quest_database.json], validation: { auto: [prerequisites_acyclic], rubric: game_design_v1 } }
+      - { id: p5-event, agent: 21-narrative/event-design, when: [standard], depends_on: [p5-quest], outputs: [game/narrative/event_definitions.json],
+          validation: { auto: [refs_exist], rubric: game_design_v1 } }
+
+  - id: p6
+    name: 玩法系统
+    depends_on: [g4]
+    tasks:
+      # p6-architecture 交付后立即运行 webgame.py dag apply-systems,再派本阶段其余节点
+      - { id: p6-architecture, agent: 23-systems/gameplay-systems-architect, depends_on: [p5-narrative],
+          outputs: [game/systems/architecture.json, game/systems/architecture.md], validation: { auto: ["webgame:systems"], rubric: game_design_v1 } }
+      - { id: p6-control, agent: 23-systems/player-control, depends_on: [p6-architecture], outputs: [game/systems/control.json], validation: { rubric: game_design_v1 } }
+      - { id: p6-level-system, agent: 23-systems/level-system, depends_on: [p6-architecture, p5-quest], outputs: [game/systems/level_system.json],
+          validation: { auto: [ids_unique, unlock_acyclic], rubric: game_design_v1 } }
+      - { id: p6-combat, agent: 23-systems/combat-system, when: ["system:combat"], depends_on: [p6-architecture, p6-control], outputs: [game/systems/combat.json], validation: { rubric: game_design_v1 } }
+      - { id: p6-skill, agent: 23-systems/skill-system, when: ["system:skill"], depends_on: [p6-architecture, p6-combat], outputs: [game/systems/skills.json], validation: { rubric: game_design_v1 } }
+      - { id: p6-progression, agent: 23-systems/character-progression, when: ["system:progression"], depends_on: [p6-architecture], outputs: [game/systems/progression.json], validation: { rubric: game_design_v1 } }
+      - { id: p6-item, agent: 23-systems/item-system, when: ["system:item"], depends_on: [p6-architecture], outputs: [game/systems/items.json], validation: { rubric: game_design_v1 } }
+      - { id: p6-inventory, agent: 23-systems/inventory, when: ["system:inventory"], depends_on: [p6-item], outputs: [game/systems/inventory.json], validation: { rubric: game_design_v1 } }
+      - { id: p6-crafting, agent: 23-systems/crafting, when: ["system:crafting"], depends_on: [p6-item], outputs: [game/systems/crafting.json], validation: { rubric: game_design_v1 } }
+      - { id: p6-economy, agent: 23-systems/economy, when: ["system:economy"], depends_on: [p6-item], outputs: [game/systems/economy.json], validation: { rubric: game_design_v1 } }
+      - { id: p6-reward, agent: 23-systems/reward-system, when: ["system:reward"], depends_on: [p6-architecture, p5-quest, p6-item, p6-economy], outputs: [game/systems/rewards.json], validation: { rubric: game_design_v1 } }
+      - { id: p6-puzzle, agent: 23-systems/puzzle-design, when: ["system:puzzle"], depends_on: [p6-architecture, p6-control], outputs: [game/systems/puzzles.json], validation: { rubric: game_design_v1 } }
+      - { id: p6-ai, agent: 23-systems/ai-gameplay, when: ["system:ai"], depends_on: [p6-architecture, p6-control, p6-combat], outputs: [game/systems/ai_behavior.json], validation: { rubric: game_design_v1 } }
+      - { id: p6-social, agent: 23-systems/social-system, when: ["system:social"], depends_on: [p6-architecture], outputs: [game/systems/social.json], validation: { rubric: game_design_v1 } }
+      - { id: p6-achievement, agent: 23-systems/achievement, when: ["system:achievement"], depends_on: [p6-architecture, p6-level-system], outputs: [game/systems/achievements.json], validation: { rubric: game_design_v1 } }
+      - { id: p6-tutorial, agent: 23-systems/tutorial, when: ["system:tutorial"], depends_on: [p6-control, p6-level-system], outputs: [game/systems/tutorial.json], validation: { rubric: game_design_v1 } }
+      - { id: g6, gate: true, depends_on: [p5-event, p6-control, p6-level-system, p6-combat, p6-skill, p6-progression, p6-item, p6-inventory, p6-crafting,
+                                           p6-economy, p6-reward, p6-puzzle, p6-ai, p6-social, p6-achievement, p6-tutorial],
+          validation: { auto: ["webgame:data"] } }
+
+  - id: p7
+    name: 关卡设计
+    depends_on: [g6]
+    tasks:
+      - { id: p7-difficulty, agent: 24-level/difficulty-curve, outputs: [game/levels/difficulty_curve.json], validation: { rubric: game_design_v1 } }
+      - { id: p7-procedural, agent: 24-level/procedural-generation, when: ["system:procedural"], outputs: [game/levels/procedural.json], validation: { rubric: game_design_v1 } }
+      - { id: p7-blueprint, agent: 24-level/level-designer, for_each: level, depends_on: [p7-difficulty], outputs: ["game/levels/{id}/blueprint.json"], validation: { rubric: game_design_v1 } }
+      - { id: p7-map, agent: 24-level/map-layout, for_each: level, depends_on: [p7-blueprint], outputs: ["game/levels/{id}/map.json"], validation: { auto: ["webgame:data"] } }
+      - { id: p7-encounter, agent: 24-level/encounter-design, when: ["system:ai"], for_each: level, depends_on: [p7-map], outputs: ["game/levels/{id}/encounters.json"], validation: { auto: [refs_exist] } }
+      - { id: p7-spawn, agent: 24-level/spawn-system, when: ["system:ai"], depends_on: [p7-encounter], outputs: [game/levels/spawn_rules.json], validation: { auto: [refs_exist] } }
+      - { id: p7-population, agent: 24-level/content-population, for_each: level, depends_on: [p7-map, p7-encounter], outputs: ["game/levels/{id}/population.json"], validation: { auto: [refs_exist] } }
+      - { id: p7-navigation, agent: 24-level/navigation, when: ["system:ai"], for_each: level, depends_on: [p7-map], outputs: ["game/levels/{id}/navigation.json"] }
+      - { id: p7-checkpoint, agent: 24-level/checkpoint, for_each: level, depends_on: [p7-map], outputs: ["game/levels/{id}/checkpoints.json", game/levels/save_schema.json] }
+      - { id: p7-gdd, agent: 22-design/game-concept,
+          depends_on: [p7-procedural, p7-spawn, p7-population, p7-navigation, p7-checkpoint], outputs: [game/design/gdd.md], validation: { rubric: game_design_v1 } }
+      - { id: g7, gate: true, human: true, checkpoint: GH2-设计冻结, depends_on: [p7-gdd], validation: { auto: ["webgame:data"] } }
+
+  - id: p8
+    name: 技术与灰盒
+    depends_on: [g7]
+    tasks:
+      - { id: p8-arch, agent: 25-dev/web-game-architect, outputs: [game/tech/architecture.md, game/tech/data_contract.json], validation: { rubric: game_tech_v1 } }
+      - { id: p8-scaffold, agent: 25-dev/game-developer, depends_on: [p8-arch], outputs: [game/app/], validation: { auto: ["webgame:check"] } }
+      - { id: p8-greybox, agent: 25-dev/game-developer, depends_on: [p8-scaffold], outputs: [game/app/, game/dist/],
+          validation: { auto: ["webgame:check", "webgame:build", "webgame:test"], rubric: game_code_v1 } }
+      - { id: g8, gate: true, human: true, checkpoint: GH3-可玩灰盒确认, depends_on: [p8-greybox], validation: { auto: ["webgame:test"] } }
+
+  - id: p9
+    name: 美术与音频
+    depends_on: [g8]
+    tasks:
+      - { id: p9-art-bible, agent: 27-art/art-director, outputs: [game/art/art_bible.md, game/art/asset_list.json], validation: { rubric: creative_v1 } }
+      - { id: p9-style, agent: 27-art/visual-style, depends_on: [p9-art-bible], outputs: [game/art/style.json, game/art/style_boards/], validation: { rubric: creative_v1 } }
+      - { id: g9, gate: true, human: true, checkpoint: GH4-美术方向确认, depends_on: [p9-style] }
+      - { id: p9-character, agent: 27-art/character-concept, depends_on: [g9], outputs: [game/app/assets/characters/, game/assets/manifest.json], validation: { auto: ["webgame:assets"], rubric: visual_gen_v1 } }
+      - { id: p9-environment, agent: 27-art/environment-concept, depends_on: [g9], outputs: [game/app/assets/environment/, game/assets/manifest.json], validation: { auto: ["webgame:assets"], rubric: visual_gen_v1 } }
+      - { id: p9-creature, agent: 27-art/creature-design, when: ["system:ai"], depends_on: [g9], outputs: [game/app/assets/creatures/, game/assets/manifest.json], validation: { auto: ["webgame:assets"], rubric: visual_gen_v1 } }
+      - { id: p9-prop, agent: 27-art/prop-design, depends_on: [g9], outputs: [game/app/assets/props/, game/assets/manifest.json], validation: { auto: ["webgame:assets"], rubric: visual_gen_v1 } }
+      - { id: p9-ui, agent: 27-art/ui-visual, depends_on: [g9], outputs: [game/art/ui_style.json, game/app/assets/ui/], validation: { rubric: creative_v1 } }
+      - { id: p9-audio-bible, agent: 28-audio/audio-director, outputs: [game/audio/audio_bible.md, game/audio/sound_list.json], validation: { rubric: game_audio_v1 } }
+      - { id: p9-music, agent: 28-audio/music, depends_on: [p9-audio-bible], outputs: [game/app/assets/audio/music/], validation: { auto: ["webgame:assets"], rubric: game_audio_v1 } }
+      - { id: p9-adaptive, agent: 28-audio/adaptive-music, when: [standard], depends_on: [p9-music], outputs: [game/audio/music_states.json] }
+      - { id: p9-sfx, agent: 28-audio/sound-effect, depends_on: [p9-audio-bible], outputs: [game/app/assets/audio/sfx/], validation: { auto: ["webgame:assets"], rubric: game_audio_v1 } }
+      - { id: p9-ambience, agent: 28-audio/ambience, when: [standard], depends_on: [p9-audio-bible], outputs: [game/app/assets/audio/ambience/], validation: { auto: ["webgame:assets"], rubric: game_audio_v1 } }
+      - { id: p9-assets-ready, gate: true, depends_on: [p9-character, p9-environment, p9-creature, p9-prop, p9-ui, p9-music, p9-adaptive, p9-sfx, p9-ambience],
+          validation: { auto: ["webgame:assets"] } }
+
+  - id: p10
+    name: 完整开发
+    depends_on: [g8]
+    tasks:
+      - { id: p10-systems, agent: 25-dev/game-developer, outputs: [game/app/src/, game/app/data/], validation: { auto: ["webgame:check", "webgame:test"], rubric: game_code_v1 } }
+      - { id: p10-npc, agent: 26-npc/npc-runtime, when: ["system:npc"], depends_on: [p10-systems], outputs: [game/app/src/npc/, game/app/data/npc.json], validation: { auto: ["webgame:check", "webgame:test"], rubric: game_code_v1 } }
+      - { id: p10-enemy, agent: 26-npc/enemy-ai, when: ["system:ai"], depends_on: [p10-systems], outputs: [game/app/src/enemy/], validation: { auto: ["webgame:check", "webgame:test"], rubric: game_code_v1 } }
+      - { id: p10-dialogue, agent: 26-npc/dynamic-dialogue, when: ["system:npc"], depends_on: [p10-npc], outputs: [game/app/src/dialogue/, game/app/data/dialogue.json], validation: { auto: ["webgame:check"], rubric: game_code_v1 } }
+      - { id: p10-voice, agent: 28-audio/voice, when: ["system:voice"], depends_on: [p10-dialogue, p9-audio-bible], outputs: [game/app/assets/audio/voice/, game/audio/casting.json], validation: { auto: ["webgame:assets"], rubric: game_audio_v1 } }
+      - { id: p10-director, agent: 26-npc/ai-director, when: ["system:ai", full], depends_on: [p10-enemy], outputs: [game/app/src/director/, game/app/data/director.json], validation: { auto: ["webgame:check", "webgame:test"], rubric: game_code_v1 } }
+      - { id: p10-levels, agent: 25-dev/game-developer, depends_on: [p10-systems, p10-enemy, p10-npc], outputs: [game/app/data/levels/], validation: { auto: ["webgame:check", "webgame:test"], rubric: game_code_v1 } }
+      - { id: p10-integrate, agent: 25-dev/game-developer, depends_on: [p10-levels, p10-dialogue, p10-voice, p10-director, p9-assets-ready], outputs: [game/app/, game/dist/],
+          validation: { auto: ["webgame:check", "webgame:build", "webgame:test"], rubric: game_code_v1 } }
+      - { id: g10, gate: true, depends_on: [p10-integrate], validation: { auto: ["webgame:test"] } }
+
+  - id: p11
+    name: 数值平衡
+    depends_on: [g10]
+    tasks:
+      - { id: p11-simulation, agent: 30-balance/simulation, outputs: [game/balance/simulation.json], validation: { auto: [seed_reproducible], rubric: game_balance_v1 } }
+      - { id: p11-combat, agent: 30-balance/combat-balance, when: ["system:combat"], depends_on: [p11-simulation], outputs: [game/balance/combat.json], validation: { rubric: game_balance_v1 } }
+      - { id: p11-economy, agent: 30-balance/economy-balance, when: ["system:economy"], depends_on: [p11-simulation], outputs: [game/balance/economy.json], validation: { rubric: game_balance_v1 } }
+      - { id: p11-progression, agent: 30-balance/progression-balance, when: ["system:progression"], depends_on: [p11-simulation], outputs: [game/balance/progression.json], validation: { rubric: game_balance_v1 } }
+      - { id: p11-reward, agent: 30-balance/reward-balance, when: ["system:reward"], depends_on: [p11-simulation], outputs: [game/balance/rewards.json], validation: { rubric: game_balance_v1 } }
+      - { id: p11-exploit, agent: 30-balance/exploit-detection, when: [standard], depends_on: [p11-simulation], outputs: [game/balance/exploits.json], validation: { rubric: game_balance_v1 } }
+      - { id: p11-balance, agent: 30-balance/game-balance, depends_on: [p11-combat, p11-economy, p11-progression, p11-reward, p11-exploit],
+          outputs: [game/balance/report.md, game/app/data/, game/dist/], validation: { auto: ["webgame:build", "webgame:test"], rubric: game_balance_v1 } }
+
+  - id: p12
+    name: 测试
+    depends_on: [p11-balance]
+    tasks:
+      - { id: p12-game-qa, agent: 11-qa/game-qa, outputs: [game/qa/playtest.json, game/qa/report.json], validation: { auto: ["webgame:test"], rubric: game_qa_v1 } }
+      - { id: p12-performance, agent: 11-qa/performance-qa, outputs: [game/qa/performance.json], validation: { rubric: game_qa_v1 } }
+      - { id: p12-consistency, agent: 11-qa/world-consistency-qa, when: [novel], outputs: [qa/reports/game-world-consistency.json] }
+      - { id: p12-copyright, agent: 11-qa/copyright, outputs: [qa/reports/game-copyright.json] }
+      - { id: p12-safety, agent: 11-qa/content-safety, outputs: [qa/reports/game-content-safety.json] }
+      - { id: p12-fix, agent: 25-dev/game-developer, depends_on: [p12-game-qa, p12-performance, p12-consistency, p12-copyright, p12-safety], outputs: [game/app/, game/dist/],
+          validation: { auto: ["webgame:check", "webgame:build", "webgame:test"] } }
+      - { id: g12, gate: true, depends_on: [p12-fix], validation: { auto: [open_blocker_major_defects_zero_or_waived] } }
+
+  - id: p13
+    name: 发布
+    depends_on: [g12]
+    tasks:
+      - { id: p13-package, agent: 29-release/web-release, outputs: [game/release/release.json, game/release/store.md, game/release/credits.md],
+          validation: { auto: ["webgame:package"], rubric: game_release_v1 } }
+      - { id: g13, gate: true, human: true, checkpoint: GH5-发布版确认, depends_on: [p13-package], validation: { auto: ["webgame:package"] } }

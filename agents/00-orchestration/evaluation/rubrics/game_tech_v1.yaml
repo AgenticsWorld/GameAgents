@@ -1,0 +1,17 @@
+# game_tech_v1 — 技术架构评分表
+rubric: game_tech_v1
+threshold: 80
+dimensions:
+  - name: 选型有据
+    weight: 30
+    check: 理由对应 GDD 的具体需求,而不是个人偏好
+  - name: 边界清楚
+    weight: 30
+    check: 模块职责单一,数据与逻辑分离,契约完整
+  - name: 性能可达
+    weight: 25
+    check: 预算有数字,手机端可行
+  - name: 风险与兜底
+    weight: 15
+    check: 写明主要风险和退路
+feedback_required: true

@@ -1,0 +1,476 @@
+[
+ {
+  "id": "pixel-3d-hybrid",
+  "name": "像素与三维融合风",
+  "category": "像素与复古",
+  "prompt": "二维像素角色站在三维场景里的游戏画面。角色和道具是清晰的点阵精灵,保留硬边像素;地形、建筑和水面有真实纵深,表面贴像素纹理。镜头带移轴式景深,前景和远景虚化,中间一带最清楚。暖色灯火、体积光、水面反射和飘浮的光尘照到精灵上。界面用细金属边和衬线字。避免把像素抹糊、精灵与场景像素密度差太多。",
+  "image": "images/pixel-3d-hybrid.webp",
+  "games": [
+   "OCTOPATH TRAVELER II",
+   "TRIANGLE STRATEGY",
+   "LIVE A LIVE"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/pixel-3d-hybrid/"
+ },
+ {
+  "id": "8bit-pixel",
+  "name": "八位复古像素风",
+  "category": "像素与复古",
+  "prompt": "八位主机时代的像素游戏画面。整体颜色很少,每个精灵只用三四种颜色,轮廓是硬边台阶,没有抗锯齿。小尺寸角色,靠头盔、披风、武器这类大特征辨认。场景由重复瓦片拼成,背景多为纯黑或单色,远景只有简单图案。明暗用一两级色阶和少量抖点。界面是等宽像素字和格子血条,特效是几帧闪烁的小块。避免渐变、半透明、柔光和过细纹理。",
+  "image": "images/8bit-pixel.webp",
+  "games": [
+   "Shovel Knight: Treasure Trove",
+   "VVVVVV",
+   "Axiom Verge",
+   "The Messenger"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/8bit-pixel/"
+ },
+ {
+  "id": "monochrome-pixel",
+  "name": "黑白主导像素风",
+  "category": "像素与复古",
+  "prompt": "黑白为主的像素游戏画面。基本只有纯黑和纯白两色,像素硬边,没有灰阶。靠大块黑白和负空间分出角色、平台和背景;角色通常是黑底上的白色剪影。纹理很克制,用少量点和线暗示砖石、草和水。最多加一种强调色,只给危险、道具或可交互物。界面同样是黑白像素字。避免灰色过渡、杂乱抖点和多种颜色。",
+  "image": "images/monochrome-pixel.webp",
+  "games": [
+   "Gato Roboto",
+   "Minit",
+   "Downwell"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/monochrome-pixel/"
+ },
+ {
+  "id": "16bit-pixel",
+  "name": "十六位复古像素风",
+  "category": "像素与复古",
+  "prompt": "十六位主机时代的像素游戏画面。颜色鲜艳饱和,每种材质用四到六级色阶塑出圆润体积,高光明确。前景瓦片有规律图案,远处是多层视差的山、云、海和瀑布。角色轮廓活泼,动作帧多,奔跑和跳跃有弹性。天空可用分段色带渐变。界面是带描边的彩色像素字,特效有亮星和拖影。避免真渐变、模糊、柔光后期和灰暗色调。",
+  "image": "images/16bit-pixel.webp",
+  "games": [
+   "Sonic Mania",
+   "Freedom Planet",
+   "Spark the Electric Jester"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/16bit-pixel/"
+ },
+ {
+  "id": "detailed-pixel",
+  "name": "高密度精细像素风",
+  "category": "像素与复古",
+  "prompt": "高密度的精细像素游戏画面。像素点小而多,用成簇像素细致描写石头、木纹、苔藓、布料和金属。色阶丰富,阴影带色相偏移,边缘有选择地手工抗锯齿。背景和角色同样讲究,有空气透视和局部光源。角色动画细腻,小幅待机动作也有重量。主体周围降低细节,保证看得清。界面是精致的像素雕花。避免自动缩放造成的脏点、混用像素尺寸和模糊滤镜。",
+  "image": "images/detailed-pixel.webp",
+  "games": [
+   "Owlboy",
+   "Blasphemous",
+   "Children of Morta"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/detailed-pixel/"
+ },
+ {
+  "id": "luminous-pixel",
+  "name": "霓虹高对比像素风",
+  "category": "像素与复古",
+  "prompt": "霓虹高对比的像素游戏画面。大片深蓝、深紫的平色块里,品红、青色和亮橙像光源一样发亮。像素硬边,形体简洁,发光边缘带一圈柔和光晕。用亮色带引导视线和路线,巨大遗迹或城市剪影衬出渺小的主角。角色细节少,靠一抹亮色披风或武器辨认。界面极简发光,特效是干脆的光刃和色块残影。避免满屏都亮、灰脏中间色和写实纹理。",
+  "image": "images/luminous-pixel.webp",
+  "games": [
+   "Hyper Light Drifter",
+   "Narita Boy",
+   "Katana ZERO"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/luminous-pixel/"
+ },
+ {
+  "id": "topdown-tile-pixel",
+  "name": "俯视瓦片像素风",
+  "category": "像素与复古",
+  "prompt": "俯视角瓦片像素游戏画面。地面从上往下看,人物、树和房屋则露出正面,站在同一张瓦片网格上。草地、泥路、水岸和台阶用无缝瓦片拼接,边缘有过渡块。高低靠崖壁、台阶和前后遮挡表达,物体脚下有小块阴影。颜色清新,季节和时间改变整体色调。可走区域干净,道具和入口醒目。界面是木框或格子背包。避免透视消失点、不对齐网格和杂乱地面。",
+  "image": "images/topdown-tile-pixel.webp",
+  "games": [
+   "CrossCode",
+   "Eastward",
+   "Stardew Valley"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/topdown-tile-pixel/"
+ },
+ {
+  "id": "coarse-pixel",
+  "name": "粗颗粒低像素风",
+  "category": "像素与复古",
+  "prompt": "粗颗粒的低像素游戏画面。像素块很大,一个人物只有十几格高,没有五官,靠姿势和一两处颜色认人。场景只画必要的轮廓和色块,大量留黑或留空,让玩家自己想象。每个画面三到六种颜色,明暗分界直接。气氛靠构图、光斑和缓慢的动作建立。界面是大号像素字和简单方框。避免补充小细节、混入高分辨率元素和任何平滑效果。",
+  "image": "images/coarse-pixel.webp",
+  "games": [
+   "The Last Door — Collector’s Edition",
+   "Undertale",
+   "FAITH: The Unholy Trinity"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/coarse-pixel/"
+ },
+ {
+  "id": "expressionist-painting",
+  "name": "表现主义油画风",
+  "category": "绘画与线条",
+  "prompt": "表现主义油画质感的游戏画面。笔触方向明显、颜料厚薄不一,色块边缘破碎并互相咬合。用偏离自然的冷暖对撞表达情绪,肤色里可以出现青、赭和暗紫。人物面部有取舍地夸张变形,眼睛、手和可交互物保持清楚,次要背景溶进笔触。角色、建筑、道具和界面边框用同一套颜料质感,特效像甩出的笔触。避免光滑塑料感、机械的轮廓线和统一套上的油画滤镜。",
+  "image": "images/expressionist-painting.webp",
+  "games": [
+   "Disco Elysium - The Final Cut"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/expressionist-painting/"
+ },
+ {
+  "id": "bold-comic-illustration",
+  "name": "高对比漫画手绘风",
+  "category": "绘画与线条",
+  "prompt": "高对比的手绘漫画风游戏画面。轮廓线粗而有力、粗细有变化,大块纯黑压住暗部,明暗交界是硬边。底色深沉,用高饱和的红、金、翠绿点亮角色和危险物。体型夸张、剪影一眼可认,建筑和道具同样有棱角和装饰。界面用厚边框和醒目图标,特效是锋利的色块和弧线。避免灰蒙蒙的渐变、细弱线条和写实贴图。",
+  "image": "images/bold-comic-illustration.webp",
+  "games": [
+   "Hades",
+   "Pyre",
+   "Battle Chasers: Nightwar"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/bold-comic-illustration/"
+ },
+ {
+  "id": "watercolor-wash",
+  "name": "水彩晕染风",
+  "category": "绘画与线条",
+  "prompt": "水彩晕染风的游戏画面。透明颜色一层层叠加,边缘有水渍和自然扩散,纸纹透出来。大面积留白参与构图,主体只用少量纤细墨线收住。配色轻柔,同一场景以一两种主色变化浓淡,重点处加一点更饱和的颜色。角色剪影简洁,和留白或浅色区拉开对比。界面轻薄,转场和特效像颜料在湿纸上散开。避免厚重黑边、均匀平涂和硬阴影。",
+  "image": "images/watercolor-wash.webp",
+  "games": [
+   "GRIS",
+   "Dordogne",
+   "Child of Light"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/watercolor-wash/"
+ },
+ {
+  "id": "illuminated-manuscript",
+  "name": "古籍彩绘插画风",
+  "category": "绘画与线条",
+  "prompt": "中世纪彩绘手抄本风格的游戏画面。构图像书页,空间扁平,人物和建筑平铺排列,不讲究透视。墨线清楚,内部平涂矿物颜料色:朱红、群青、铜绿、土黄,重点贴金。四周有卷草、小动物和花体首字母装饰,泛黄羊皮纸上带污渍和磨损。文字是画面的一部分。界面做成页边、书签和批注,动作像纸上的画动了起来。避免现代透视、柔光渐变和立体渲染。",
+  "image": "images/illuminated-manuscript.webp",
+  "games": [
+   "Pentiment",
+   "Inkulinati"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/illuminated-manuscript/"
+ },
+ {
+  "id": "rubber-hose-animation",
+  "name": "橡皮管动画风",
+  "category": "绘画与线条",
+  "prompt": "三十年代橡皮管动画风格的游戏画面。角色头圆身圆,四肢像没有关节的软管,戴白手套,眼睛是带缺口的黑圆。动作夸张伸缩、随节奏弹动。角色用均匀墨线和平涂,背景是柔和的水彩布景。色调偏旧胶片,或直接黑白,画面有颗粒、划痕和轻微抖动。界面用复古手写标题和圆形边框。避免写实解剖、现代数码渐变和僵硬动作。",
+  "image": "images/rubber-hose-animation.webp",
+  "games": [
+   "Cuphead",
+   "MOUSE: P.I. For Hire"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/rubber-hose-animation/"
+ },
+ {
+  "id": "pencil-hatching",
+  "name": "铅笔排线素描风",
+  "category": "绘画与线条",
+  "prompt": "铅笔素描风的游戏画面。形体和暗部都用排线堆出来,线条方向跟着结构走,越暗叠得越密。能看到纸纹、石墨颗粒、擦痕和不完全闭合的轮廓。颜色限制在灰阶或棕灰,最多加一种很淡的强调色。光源明确,亮部直接留纸白。角色和可交互物轮廓更重,背景线条更松。界面像写生本上的手写批注。避免平滑渐变、纯色填充和干净的矢量线。",
+  "image": "images/pencil-hatching.webp",
+  "games": [
+   "Mundaun",
+   "The Bridge",
+   "Neverending Nightmares"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/pencil-hatching/"
+ },
+ {
+  "id": "gothic-contour",
+  "name": "哥特装饰线描风",
+  "category": "绘画与线条",
+  "prompt": "哥特装饰线描风的游戏画面。角色轮廓干净、五官极简,常是浅色面孔配深色身体,很小也能认出。环境布满卷曲藤蔓、尖拱、铁艺和虫壳般的有机曲线。前景是近黑的剪影,中景清楚,远景逐层变淡并泛着雾光。配色以蓝灰、墨绿或暗紫为主,一处柔光引导视线。界面用细铁艺花边。避免高饱和杂色、写实纹理和满屏同样清晰的细节。",
+  "image": "images/gothic-contour.webp",
+  "games": [
+   "Hollow Knight",
+   "Hollow Knight: Silksong"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/gothic-contour/"
+ },
+ {
+  "id": "lush-painted-worlds",
+  "name": "幻想手绘厚涂风",
+  "category": "绘画与线条",
+  "prompt": "浓郁的幻想手绘厚涂游戏画面。不透明颜料层层叠加,局部能看到笔触,形体有明确体积。色彩丰富,暖光配冷影,植物、石材和布料各有细腻的色相变化。场景细节密集,但按主次分层,通路和角色周围更干净。造型略夸张,边缘有绘画感,少用黑线。界面像彩绘木牌和羊皮卷,特效是发光的颜料。避免照片贴图、单一色调和平淡的均匀光。",
+  "image": "images/lush-painted-worlds.webp",
+  "games": [
+   "Bastion",
+   "Transistor",
+   "Dust: An Elysian Tail"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/lush-painted-worlds/"
+ },
+ {
+  "id": "decorative-storybook",
+  "name": "装饰绘本插画风",
+  "category": "绘画与线条",
+  "prompt": "装饰感的绘本插画风游戏画面。轮廓柔和圆润,叶子、花、屋瓦和衣料都画成重复的图案。空间由一层层平面叠出,像立体书,植物常伸进画面做边框。颜色温和,低饱和底色配几种明快点缀,笔触带细微纸感。角色比例可爱,表情简单亲切。界面像手绘标签、布贴和植物花边。避免写实透视、强烈明暗和冰冷的科技感。",
+  "image": "images/decorative-storybook.webp",
+  "games": [
+   "Wytchwood",
+   "Cozy Grove",
+   "Spiritfarer"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/decorative-storybook/"
+ },
+ {
+  "id": "classical-painting-collage",
+  "name": "古典油画拼贴风",
+  "category": "绘画与线条",
+  "prompt": "用古典油画元素拼贴成的游戏画面。人物、建筑和云天像从不同的文艺复兴画作里剪下来重新组合,保留清漆的暖黄、龟裂和细腻笔触。剪贴边缘看得出来,比例和光向允许有些不一致,带荒诞幽默。角色像纸偶,关节分段转动。色调统一在棕、赭、暗绿和深红里。界面用画框、铭牌和旧书字体。素材需为原创或公有领域画作。避免现代物件的写实渲染和流畅的三维动作。",
+  "image": "images/classical-painting-collage.webp",
+  "games": [
+   "Four Last Things",
+   "The Procession to Calvary",
+   "Death of the Reprobate"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/classical-painting-collage/"
+ },
+ {
+  "id": "detailed-doodle",
+  "name": "细线涂鸦风",
+  "category": "绘画与线条",
+  "prompt": "细线手绘涂鸦风的游戏画面。全部用粗细一致、略微抖动的细黑线画成,少填色或不填色,背景是白纸或单一浅色。画面里塞满微小的人物、房屋、树木和小事件,俯瞰或侧面并置,每处都有可看的东西。几乎不用阴影和体积。要找的目标靠独特形状区分,重点可加一处平涂颜色。界面同样是手画的线框。避免写实光影、粗重描边和大面积留空。",
+  "image": "images/detailed-doodle.webp",
+  "games": [
+   "Hidden Folks",
+   "Hidden Through Time"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/detailed-doodle/"
+ },
+ {
+  "id": "black-figure-pottery",
+  "name": "黑绘陶器风",
+  "category": "绘画与线条",
+  "prompt": "古希腊黑绘陶器风的游戏画面。人物、动物和建筑是纯黑剪影,内部用细细的刻线画出肌肉、衣褶和铠甲。底色是陶土的赭橙,只加黑、米白和暗红。人物多为侧面,动作舒展,沿横向条带排列。上下用回纹、棕榈叶和波浪纹分隔。表面有釉裂、剥落和陶土颗粒。界面放在纹饰带和圆形徽章里。避免透视纵深、渐变光影和多余颜色。",
+  "image": "images/black-figure-pottery.webp",
+  "games": [
+   "Apotheon"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/black-figure-pottery/"
+ },
+ {
+  "id": "heavy-ink-shadows",
+  "name": "暗色墨线风",
+  "category": "绘画与线条",
+  "prompt": "浓重墨影风的游戏画面。大块纯黑吞掉形体的一半,眼窝和衣褶直接陷进阴影。轮廓粗粝不规则,暗部边缘带排线和飞白。颜色压得很低,用土黄、铁灰和脏绿,只让火光、鲜血或危险物亮起来。光从低处或一侧打来,环境压抑狭窄。角色疲惫粗犷,剪影有重量。界面像旧铁和烧焦的纸。避免明亮均匀的光、圆润可爱的造型和干净细线。",
+  "image": "images/heavy-ink-shadows.webp",
+  "games": [
+   "Darkest Dungeon",
+   "Darkest Dungeon II",
+   "Don't Starve"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/heavy-ink-shadows/"
+ },
+ {
+  "id": "paper-craft",
+  "name": "折纸与纸艺场景风",
+  "category": "图形与材质",
+  "prompt": "用折纸和剪纸搭成的游戏画面。每样东西都是有厚度的纸片,折线、切口、插槽和白色纸边清楚可见。场景像立体书,一层层纸片前后排开,层间有柔和投影。纸面有纤维纹理,颜色是染色纸的素雅平色,可带和纸花纹。角色是折出来的几何小形,动作是翻折、展开和抽拉。界面像纸签和信封。避免光滑塑料、弯曲柔软的有机体和没有厚度的平面图形。",
+  "image": "images/paper-craft.webp",
+  "games": [
+   "Tengami",
+   "Paper Trail",
+   "Lumino City"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/paper-craft/"
+ },
+ {
+  "id": "layered-silhouette",
+  "name": "层叠剪影风",
+  "category": "图形与材质",
+  "prompt": "层叠剪影风的游戏画面。前景、角色和机关都是实心黑色剪影,只靠轮廓交代形状。背后是由深到浅的多层远景,越远越亮越模糊,像晨雾或黄昏的光。颜色接近单色,或一组同色渐变。角色身上最多留一两个亮点,比如眼睛。危险物的轮廓尖锐,和安全的圆缓形状区分。画面有轻微颗粒和暗角。界面极少。避免剪影内部加细节、前后层亮度相近和杂色。",
+  "image": "images/layered-silhouette.webp",
+  "games": [
+   "LIMBO",
+   "BADLAND",
+   "NightSky"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/layered-silhouette/"
+ },
+ {
+  "id": "minimal-geometric",
+  "name": "极简几何色块风",
+  "category": "图形与材质",
+  "prompt": "极简几何色块风的游戏画面。角色、平台和障碍都是矩形、圆和三角形,边缘干净,没有纹理和描边。每个场景只用三到五种颜色,靠色相和明度区分功能。大面积留白,比例和间距严格对齐,可用一道长长的斜影增加空间感。个性由尺寸、颜色和运动节奏表达,而不是五官。界面只有简洁的无衬线字。避免装饰细节、写实光影和多余颜色。",
+  "image": "images/minimal-geometric.webp",
+  "games": [
+   "Thomas Was Alone",
+   "140",
+   "Super Hexagon"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/minimal-geometric/"
+ },
+ {
+  "id": "neon-vector",
+  "name": "霓虹矢量线框风",
+  "category": "图形与材质",
+  "prompt": "霓虹矢量线框风的游戏画面。近黑的底上,物体只由发光线条勾出,内部是空的。线条明亮纤细,带外发光,青、品红、黄绿和橙各代表一类对象。背景是会随冲击起伏的细网格。形状抽象,用菱形、环和星形组合。爆炸散成大量发光粒子和拖尾,但玩家始终最亮。界面是发光细字和线框仪表。避免实体填充、写实材质和让光晕淹没轮廓。",
+  "image": "images/neon-vector.webp",
+  "games": [
+   "Geometry Wars 3: Dimensions Evolved",
+   "Geometry Wars: Retro Evolved",
+   "Waves"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/neon-vector/"
+ },
+ {
+  "id": "faceted-low-poly",
+  "name": "切面低多边形风",
+  "category": "三维与渲染",
+  "prompt": "切面低多边形的三维游戏画面。模型由看得见的三角面和平面构成,每个面一个颜色,用平直着色,不加细节贴图。轮廓简练,山体、树冠和角色都概括成几块大形。色彩干净,靠面的朝向产生深浅,远处用雾和渐变天空拉开层次。光线柔和,阴影带颜色。界面简洁,图标同样是切面几何。避免平滑法线、写实材质和杂乱小零件。",
+  "image": "images/faceted-low-poly.webp",
+  "games": [
+   "AER Memories of Old",
+   "Grow Home",
+   "The First Tree"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/faceted-low-poly/"
+ },
+ {
+  "id": "sculpted-clay",
+  "name": "黏土雕塑与定格风",
+  "category": "三维与渲染",
+  "prompt": "手捏黏土与定格动画质感的游戏画面。物体表面有指纹、压痕和不均匀的接缝,轮廓略歪,边角圆钝。颜色像真实的彩泥,饱和但不发亮,少量混色纹路。布景像桌面上的小舞台,用一两盏柔光灯打出真实的投影和遮蔽。角色造型古怪可爱,动作一帧一帧跳动。界面元素也像捏出来或剪出来的。避免光滑完美的曲面、金属反光和流畅的插值动画。",
+  "image": "images/sculpted-clay.webp",
+  "games": [
+   "Hylics 2",
+   "The Dream Machine",
+   "Armikrog"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/sculpted-clay/"
+ },
+ {
+  "id": "voxel-worlds",
+  "name": "体素方块风",
+  "category": "三维与渲染",
+  "prompt": "由体素方块搭成的三维游戏画面。所有物体都由同一尺寸的小立方体堆出,曲线和斜面呈台阶状,边缘锋利。细节靠方块的颜色变化和缺口表现,不贴纹理。整体造型厚实好认,可以被打碎或搭建。光照较真实,有柔和遮蔽、体积光、发光方块和湿地反光,和简单的方块形成对比。界面用方正图标。避免圆滑曲面、方块大小混乱和高清写实贴图。",
+  "image": "images/voxel-worlds.webp",
+  "games": [
+   "Teardown",
+   "Cloudpunk",
+   "Riverbond"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/voxel-worlds/"
+ },
+ {
+  "id": "low-resolution-3d",
+  "name": "低分辨率复古三维风",
+  "category": "三维与渲染",
+  "prompt": "早期三维主机质感的游戏画面。模型面数少,轮廓有明显折角,贴图分辨率低、像素可见。整张画面以低分辨率输出,带颜色抖点、轻微锯齿和扫描线。镜头常固定或从高处斜看,雾和黑暗收住远处。光照可以更现代:一束手电、红色警示灯、硬阴影。配色灰冷,留一个强调色。界面是像素字和旧显示器绿或红。避免高清贴图、平滑模型和干净的抗锯齿。",
+  "image": "images/low-resolution-3d.webp",
+  "games": [
+   "SIGNALIS",
+   "Crow Country",
+   "Dread Delusion"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/low-resolution-3d/"
+ },
+ {
+  "id": "anime-cel-3d",
+  "name": "动画赛璐璐三维风",
+  "category": "三维与渲染",
+  "prompt": "看起来像手绘动画的三维游戏画面。模型用两到三级硬边阴影,阴影形状经过设计,不随法线乱跳。轮廓线粗细可控,头发、眼睛和衣褶有内部线条。肤色和服装颜色鲜明,高光是干净的色块。镜头透视夸张,动作按关键姿势停顿,打击有速度线和闪白。背景可更有绘画感,但光色一致。界面大胆倾斜,字体有力。避免柔和渐变阴影、写实皮肤和匀速动作。",
+  "image": "images/anime-cel-3d.webp",
+  "games": [
+   "GUILTY GEAR -STRIVE-",
+   "DRAGON BALL FighterZ",
+   "Hi-Fi RUSH"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/anime-cel-3d/"
+ },
+ {
+  "id": "inked-comic-3d",
+  "name": "墨线漫画三维风",
+  "category": "三维与渲染",
+  "prompt": "墨线漫画风的三维游戏画面。模型外圈有粗黑轮廓,表面贴图上画着刻线、划痕、排线和墨点,像上了色的漫画稿。形体有真实体积和投影,但比例夸张:大手、大枪、大靴子。颜色偏荒漠的橙黄和天蓝,金属带手绘磨损。稀有物品和危险用醒目颜色区分。界面像漫画分格和贴纸,拟声字可以出现。避免写实材质、无线条的光滑表面和灰暗单调。",
+  "image": "images/inked-comic-3d.webp",
+  "games": [
+   "Borderlands 2",
+   "Borderlands 3",
+   "Roboquest"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/inked-comic-3d/"
+ },
+ {
+  "id": "miniature-diorama",
+  "name": "微缩模型场景风",
+  "category": "三维与渲染",
+  "prompt": "像桌面微缩模型的游戏画面。从高处斜看或等距视角,一小块场地完整地摆在画面中央,周围干净。房屋、树和小路简化但做工精致,边角圆润,材质像木头、石膏和绒草。暖阳配柔和的接触阴影,轻微移轴虚化让它更像小物件。色彩温暖自然,没有刺眼对比。摆放和生长的动画轻快有弹性。界面很少,图标圆润。避免真人尺度的透视、脏污写实和压抑气氛。",
+  "image": "images/miniature-diorama.webp",
+  "games": [
+   "Tiny Glade",
+   "Dorfromantik",
+   "Townscaper"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/miniature-diorama/"
+ },
+ {
+  "id": "painterly-3d",
+  "name": "绘画质感三维风",
+  "category": "三维与渲染",
+  "prompt": "带绘画质感的三维游戏画面。贴图概括成笔触和色块,只在视线焦点保留细节,不追求照片级材质。人物和建筑比例经过设计:手大、脸有棱角、街道倾斜高耸。光线有方向感,像油画那样安排明暗,阴影里有冷色,亮部偏暖。远景逐渐松散成色块。整体色彩统一在几种主色关系里。界面用做旧的印刷品质感。避免扫描级写实、均匀的高清细节和黑色描边。",
+  "image": "images/painterly-3d.webp",
+  "games": [
+   "Dishonored",
+   "Dishonored 2",
+   "Eastshade"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/painterly-3d/"
+ },
+ {
+  "id": "cinematic-realism",
+  "name": "电影写实风",
+  "category": "三维与渲染",
+  "prompt": "电影级写实的游戏画面。材质可信:皮肤、皮革、泥土、金属和湿地各有正确的粗糙度和磨损。人物比例自然,表情细微。光照遵循真实光源和时间,有大气散射、体积雾和自然曝光。取景像电影,用前景遮挡、浅景深和明确的视觉重心。调色克制,黑位干净,颜色服务情绪。界面尽量少而透明。避免过度锐化、塑料皮肤、满屏镜头光晕和不合理的打光。",
+  "image": "images/cinematic-realism.webp",
+  "games": [
+   "Red Dead Redemption 2",
+   "Cyberpunk 2077",
+   "Hellblade II: Senua’s Saga",
+   "Call of Duty: Modern Warfare (2019)"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/cinematic-realism/"
+ },
+ {
+  "id": "muted-cinematic-3d",
+  "name": "低饱和舞台光影风",
+  "category": "三维与渲染",
+  "prompt": "低饱和、舞台式打光的三维游戏画面。造型简化平整,几乎没有纹理,人物没有清楚的五官。画面以灰蓝、灰绿或褐灰为主,只留一处强调色,比如红衣或一盏黄灯。一束光从高处或侧面切进雾里,照出主角和路线,其余沉入暗处。镜头侧向、距离较远,空间巨大而安静。声光变化缓慢。界面几乎不出现。避免鲜艳配色、均匀照明和繁复装饰。",
+  "image": "images/muted-cinematic-3d.webp",
+  "games": [
+   "INSIDE",
+   "Little Nightmares",
+   "Somerville"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/muted-cinematic-3d/"
+ },
+ {
+  "id": "monochrome-dither-3d",
+  "name": "单色抖动三维风",
+  "category": "三维与渲染",
+  "prompt": "单色抖动的三维游戏画面。整张画面只有深浅两种颜色,像早期黑白电脑屏幕。明暗过渡全部用规则或蓝噪声点阵表现,没有灰阶。三维透视准确,物体边缘和结构转折用清楚的实线勾出,让形体在点阵里仍能读懂。大片暗部保持纯色,点阵贴着画面或表面稳定不闪烁。界面是一位像素字和细线框。避免第三种颜色、平滑渐变和过密的噪点。",
+  "image": "images/monochrome-dither-3d.webp",
+  "games": [
+   "Return of the Obra Dinn",
+   "Who's Lila?"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/monochrome-dither-3d/"
+ },
+ {
+  "id": "luminous-layered-painting",
+  "name": "发光层叠绘景风",
+  "category": "三维与渲染",
+  "prompt": "发光的多层绘景游戏画面。前景是近黑的枝叶框,中间是清楚的可走层,背后有多层绘景和空气透视。主角自身发光,是画面最亮处,周围植物、孢子和水面被它照亮。色彩梦幻,深蓝、青绿和紫色为底,配金色或白色光点。细节像精绘插画,边缘柔和。光束、漂浮粒子和雾慢慢移动。界面是小巧的发光图形。避免全局过曝、硬边平涂和主体与背景一样亮。",
+  "image": "images/luminous-layered-painting.webp",
+  "games": [
+   "Ori and the Blind Forest: Definitive Edition",
+   "Ori and the Will of the Wisps",
+   "Trine 4: The Nightmare Prince"
+  ],
+  "source": "https://gameartstyle.loopyhop.com/styles/luminous-layered-painting/"
+ }
+]

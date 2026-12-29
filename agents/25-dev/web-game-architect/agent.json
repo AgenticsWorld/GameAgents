@@ -1,0 +1,7 @@
+{
+  "writes": [
+    "game/tech/architecture.md",
+    "game/tech/data_contract.json",
+    "qa/defects/DEF-*.json"
+  ]
+}

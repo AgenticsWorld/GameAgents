@@ -1,0 +1,7 @@
+{
+  "writes": [
+    "game/art/style.json",
+    "game/art/style_boards/**",
+    "qa/defects/DEF-*.json"
+  ]
+}

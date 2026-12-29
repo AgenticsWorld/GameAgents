@@ -1,0 +1,7 @@
+{
+  "writes": [
+    "game/app/data/npc.json",
+    "game/app/src/npc/**",
+    "qa/defects/DEF-*.json"
+  ]
+}

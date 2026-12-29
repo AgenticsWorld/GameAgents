@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>工作流预览 · GameAgents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2054%2054%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M27.0003%2011.417C29.1569%2011.417%2031.6501%2011.6093%2034.0189%2011.8652C34.1395%2011.8783%2034.2587%2011.8917%2034.3763%2011.9043C37.2021%2012.2081%2039.1789%2012.4205%2040.931%2013.4863C42.4071%2014.3844%2043.7298%2015.8578%2044.4642%2017.4219C45.3361%2019.2791%2045.335%2021.3999%2045.3333%2024.4561V29.5439C45.335%2032.6001%2045.3361%2034.7209%2044.4642%2036.5781C43.7298%2038.1422%2042.4071%2039.6156%2040.931%2040.5137C39.1789%2041.5795%2037.2021%2041.7919%2034.3763%2042.0957C34.2587%2042.1083%2034.1395%2042.1217%2034.0189%2042.1348C31.6501%2042.3907%2029.1569%2042.583%2027.0003%2042.583C24.8437%2042.583%2022.3506%2042.3907%2019.9818%2042.1348C19.8611%2042.1217%2019.742%2042.1084%2019.6243%2042.0957C16.7982%2041.7919%2014.8209%2041.5797%2013.0687%2040.5137C11.5925%2039.6155%2010.2698%2038.1422%209.53547%2036.5781C8.66357%2034.721%208.66469%2032.6001%208.66633%2029.5439C8.6664%2029.4098%208.6673%2029.2736%208.6673%2029.1357V24.8643C8.6673%2024.7264%208.6664%2024.5902%208.66633%2024.4561C8.66469%2021.3999%208.66357%2019.279%209.53547%2017.4219C10.2698%2015.8578%2011.5925%2014.3845%2013.0687%2013.4863C14.8209%2012.4203%2016.7982%2012.2081%2019.6243%2011.9043C19.742%2011.8916%2019.8611%2011.8783%2019.9818%2011.8652C22.3506%2011.6093%2024.8437%2011.417%2027.0003%2011.417ZM27.0003%2015.083C25.0334%2015.083%2022.6877%2015.2609%2020.3753%2015.5107C17.0484%2015.8702%2015.9447%2016.0291%2014.9749%2016.6191C14.1142%2017.1428%2013.283%2018.0685%2012.8548%2018.9805C12.3747%2020.0032%2012.3333%2021.2326%2012.3333%2024.8643V29.1357C12.3333%2032.7674%2012.3747%2033.9968%2012.8548%2035.0195C13.283%2035.9315%2014.1142%2036.8572%2014.9749%2037.3809C15.9447%2037.9709%2017.0484%2038.1298%2020.3753%2038.4893C22.6877%2038.7391%2025.0334%2038.917%2027.0003%2038.917C28.9671%2038.917%2031.3121%2038.7391%2033.6243%2038.4893C36.9515%2038.1298%2038.0558%2037.9709%2039.0257%2037.3809C39.8863%2036.8572%2040.7177%2035.9314%2041.1458%2035.0195C41.6259%2033.9969%2041.6673%2032.7673%2041.6673%2029.1357V24.8643C41.6673%2021.2327%2041.6258%2020.0031%2041.1458%2018.9805C40.7177%2018.0686%2039.8863%2017.1428%2039.0257%2016.6191C38.0558%2016.0291%2036.9515%2015.8702%2033.6243%2015.5107C31.3121%2015.2609%2028.9671%2015.083%2027.0003%2015.083ZM23.3333%2021.1338C24.5989%2021.1338%2025.6252%2022.1592%2025.6253%2023.4248V28.0918C25.6252%2029.3574%2024.5989%2030.3838%2023.3333%2030.3838C22.0678%2030.3837%2021.0414%2029.3573%2021.0413%2028.0918V23.4248C21.0414%2022.1593%2022.0678%2021.1339%2023.3333%2021.1338ZM36.1663%2021.1338C37.4319%2021.1338%2038.4582%2022.1592%2038.4583%2023.4248V28.0918C38.4582%2029.3574%2037.4319%2030.3838%2036.1663%2030.3838C34.9009%2030.3835%2033.8754%2029.3572%2033.8753%2028.0918V23.4248C33.8754%2022.1594%2034.9009%2021.134%2036.1663%2021.1338Z%22%20fill%3D%22%232f66ff%22%2F%3E%3C%2Fsvg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/static/i18n/i18n.js"></script>
+<script src="/static/harness-live.js" defer></script>
+<script src="/static/edit-popup.js?v=20261209-va"></script>
+<script>
+/* 兜底:i18n 运行时未加载(如服务端未挂 /static)时保持中文界面可用 */
+if(!window.I18N){
+  window.I18N={lang:'zh',langs:{zh:'中文'},t:function(s){return s},
+    f:function(s,p){p=p||{};return String(s).replace(/\{(\w+)\}/g,function(m,k){return k in p?p[k]:m})},
+    setLang:function(){return Promise.resolve()}};
+  window.t=function(s){return s};window.I18N_DICT={};
+}
+</script>
+<style>
+:root{
+  --bg:#0f1117; --panel:#161a23; --panel2:#1c2130; --border:#2a3040;
+  --text:#dde3ee; --dim:#8b93a7; --accent:#d87757; --link:#fb923c; --green:#4ade80;
+  --red:#f87171; --yellow:#fbbf24; --purple:#c084fc; --cyan:#22d3ee; --orange:#fb923c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+a{color:var(--link)}
+body{background:var(--bg);color:var(--text);font:14px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--panel)}
+header h1{font-size:15px;font-weight:600}
+header a.back{color:var(--dim);text-decoration:none;font-size:13px;border:1px solid var(--border);border-radius:6px;padding:3px 10px;line-height:1.4}
+header a.back:hover{color:var(--accent);border-color:var(--accent)}
+header .spacer{flex:1}
+button{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 12px;cursor:pointer;font-size:13px}
+button:hover{border-color:var(--accent)}
+header select{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 8px;font-size:13px;cursor:pointer}
+header select:hover{border-color:var(--accent)}
+/* 汇总条 */
+#summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 16px;border-bottom:1px solid var(--border);background:var(--panel);font-size:12.5px}
+#summary .bar{width:180px;height:8px;border-radius:5px;background:var(--panel2);overflow:hidden;border:1px solid var(--border)}
+#summary .bar>i{display:block;height:100%;background:var(--green)}
+#summary .st{color:var(--dim)}
+#summary .st b{color:var(--text);font-weight:600}
+#summary .sig{color:var(--yellow);border:1px solid var(--yellow);border-radius:5px;padding:0 7px;cursor:pointer}
+#sumStats{display:contents}
+/* 全自动模式勾选:汇总条最右侧,不随 10s 轮询重绘 */
+#autoBox{margin-left:auto;display:flex;align-items:center;gap:6px;position:relative}
+#autoBox label{display:flex;align-items:center;gap:5px;cursor:pointer;user-select:none}
+#autoBox input{accent-color:var(--yellow);cursor:pointer;margin:0}
+#autoBox.on label{color:var(--yellow)}
+#autoBox .infobtn{width:18px;height:18px;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--dim);font-size:11px;line-height:16px;text-align:center;cursor:pointer;padding:0;flex:none}
+#autoBox .infobtn:hover,#autoBox .infobtn.on{color:var(--text);border-color:var(--text)}
+#autoMsg{font-size:12px;color:var(--dim)}
+#autoMsg.err{color:var(--red)}
+#autoTip{display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:20;width:min(440px,calc(100vw - 32px));background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:12.5px;line-height:1.7;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#autoTip.open{display:block}
+#autoTip h4{font-size:13px;margin-bottom:2px}
+#autoTip p{color:var(--dim);margin:5px 0 0}
+main{flex:1;display:flex;min-height:0}
+#flow{flex:1;overflow:auto;padding:16px 20px 60px}
+#canvas{position:relative;min-width:600px}
+#edges{position:absolute;inset:0;pointer-events:none;overflow:visible}
+/* 图例:与汇总条一样固定在滚动区外,始终可见 */
+#legend{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--dim);font-size:11.5px;padding:6px 16px;border-bottom:1px solid var(--border);background:var(--panel)}
+#legend:empty{display:none}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+/* 阶段泳道 */
+.phase{border:1px solid var(--border);border-radius:12px;margin:0 0 18px;background:var(--panel)}
+.phase>h3{display:flex;align-items:center;gap:10px;padding:8px 14px;font-size:13.5px;cursor:pointer;user-select:none;flex-wrap:wrap}
+.phase>h3::before{content:'▾';color:var(--dim)}
+.phase.closed>h3::before{content:'▸'}
+.phase.closed>.ph-body{display:none}
+.phase>h3 .pid{color:var(--accent);font-weight:700}
+.phase>h3 .prog{color:var(--dim);font-weight:400;font-size:12px}
+.phase>h3 .est{margin-left:auto;color:var(--dim);font-weight:400;font-size:12px}
+.phase>h3 .pbar{display:inline-block;width:96px;height:6px;border-radius:3px;background:var(--bg);overflow:hidden}
+.phase>h3 .pbar>i{display:block;height:100%;background:var(--green)}
+.ph-body{padding:8px 14px 14px;position:relative}
+.lvl{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px;position:relative}
+.lvl:last-child{margin-bottom:2px}
+/* 任务节点 */
+.nodechip{position:relative;z-index:2;background:var(--panel2);border:1px solid var(--border);border-radius:9px;padding:6px 10px;min-width:150px;max-width:250px;cursor:pointer;font-size:12px}
+.nodechip:hover{border-color:var(--accent)}
+.nodechip.sel{outline:2px solid var(--accent)}
+.nodechip .nm{display:flex;align-items:center;gap:6px;font-weight:600;font-size:12.5px}
+.nodechip .nm .tid{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nodechip .ag{color:var(--dim);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nodechip .tc{color:var(--dim);font-size:11px;display:flex;gap:8px;flex-wrap:wrap}
+.nodechip .mini{height:5px;border-radius:3px;background:var(--bg);margin:4px 0 3px;overflow:hidden;display:flex}
+.nodechip .mini>i{display:block;height:100%}
+.badge{font-size:10px;border-radius:4px;padding:0 4px;flex:none;border:1px solid var(--border);color:var(--dim)}
+.badge.gate{border-color:var(--purple);color:var(--purple)}
+.badge.human{border-color:var(--yellow);color:var(--yellow)}
+.badge.cnt{border-color:var(--accent);color:var(--accent)}
+/* 状态着色 */
+.s-done{border-left:4px solid var(--green)}
+.s-running{border-left:4px solid var(--accent);animation:pulse 1.6s ease-in-out infinite}
+.s-review{border-left:4px solid var(--orange)}
+.s-dispatched{border-left:4px solid var(--cyan)}
+.s-pending{border-left:4px solid #4b4e55}
+.s-failed{border-left:4px solid var(--red);border-color:var(--red)}
+.s-blocked{border-left:4px solid var(--orange)}
+.s-skipped{border-left:4px solid var(--va-steel,#3a4152);opacity:.55}
+.s-partial{border-left:4px solid var(--yellow)}
+.s-template{border-left:4px solid var(--purple);opacity:.7;border-style:dashed}
+.s-waitsign{border-left:4px solid var(--yellow);animation:glow 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(216,119,87,.45)}50%{box-shadow:0 0 0 7px rgba(216,119,87,0)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,.5)}50%{box-shadow:0 0 0 7px rgba(251,191,36,0)}}
+/* 详情侧栏 */
+#detail{width:360px;border-left:1px solid var(--border);background:var(--panel);overflow-y:auto;padding:14px 16px;display:none}
+#detail.open{display:block}
+#detail h2{font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;word-break:break-all}
+#detail .close{margin-left:auto;color:var(--dim);cursor:pointer;font-size:16px;border:none;background:none;padding:0 4px}
+#detail .close:hover{color:var(--red)}
+dl.kv{display:grid;grid-template-columns:minmax(72px,max-content) 1fr;gap:3px 12px;font-size:12.5px;margin:10px 0}
+dl.kv>dt{color:var(--dim)}
+dl.kv>dd{min-width:0;word-break:break-all}
+.editbtn{font-size:11px;padding:2px 8px;flex:none;background:var(--panel2);border:1px solid var(--border);border-radius:5px;color:var(--dim);cursor:pointer}
+.editbtn:hover{color:var(--accent);border-color:var(--accent)}
+.member{border:1px solid var(--border);border-radius:8px;padding:6px 9px;margin:6px 0;font-size:12px;background:var(--panel2)}
+.member .row1{display:flex;align-items:center;gap:6px}
+.member .tid{font-weight:600;word-break:break-all;flex:1}
+.member .meta{color:var(--dim);font-size:11px;margin-top:2px}
+.member .note{color:var(--dim);font-size:11px;margin-top:3px;white-space:pre-wrap}
+.empty{color:var(--dim);text-align:center;margin-top:60px}
+.deps{font-size:11.5px;color:var(--dim);word-break:break-all}
+.deps a{color:var(--link);cursor:pointer;text-decoration:none}
+</style>
+<link rel="stylesheet" href="/static/va-theme.css?v=20261211b">
+</head>
+<body>
+<header class="va-stage" style="--tone:0.02">
+  <a class="back" href="/" onclick="if(history.length>1){history.back();return false}" title="后退">&lt;</a>
+  <a class="back" href="/">控制台</a>
+  <h1>🧭 工作流预览</h1>
+  <div class="spacer"></div>
+  <input type="hidden" id="project">
+  <select id="pvnav" title="切换预览页"></select>
+  <button id="reload">刷新</button>
+</header>
+<div id="summary"><span id="sumStats"></span>
+  <span id="autoBox">
+    <span id="autoMsg"></span>
+    <label title="勾选后不再需要你签字,主创自动完成所有选择"><input type="checkbox" id="fullAuto"><span>全自动模式</span></label>
+    <button type="button" class="infobtn" id="autoInfo" title="说明">i</button>
+    <div id="autoTip">
+      <h4>全自动模式</h4>
+      <p>勾选后本项目不再需要你签字:世界与角色、核心玩法、设计冻结、可玩原型、美术方向和发布版本都由系统自动签字,重跑等确认也按默认选项自动答复。</p>
+      <p>原本要你裁决或选择的地方,由主创自行决定:优先沿用已定稿的设定和素材,选最稳妥、返工最少的方案,并在汇报里写明选了什么、为什么。</p>
+      <p>质量检查照常进行:原型和发布版本必须先通过浏览器测试才会自动签字;没通过时由主创修好再继续,重跑次数仍按「制作高级设置 → 重跑次数」。</p>
+      <p>不会替你改设置、开启额外收费的选项或换引擎;只能由你亲手完成的操作仍会如实上报。</p>
+      <p>勾选时会立即处理正在等你的签字和确认,并唤醒主创继续推进;空闲时自动续跑请同时打开运行面板的 🤖 自动运行。取消勾选后恢复人工签字,已代签的不撤回。</p>
+    </div>
+  </span>
+</div>
+<div id="legend"></div>
+<main>
+  <div id="flow"><div id="canvas"><div class="empty">加载中…</div></div></div>
+  <div id="detail"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let DATA=null, UNITS=new Map(), SEL=null, TIMER=null;
+
+const PHASE_NAMES={p0:'立项',p1:'剧情理解',p2:'世界观',p3:'角色与场景',p4:'游戏策划',p5:'叙事设计',p6:'玩法系统',p7:'关卡设计',
+  p8:'技术与灰盒',p9:'美术与音频',p10:'完整开发',p11:'数值平衡',p12:'测试',p13:'发布',extra:'加派任务'};
+const DONE=new Set(['done','passed','passed_human_override']);
+const SKIP=new Set(['skipped','cancelled','waived']);
+const STRUCT=new Set(['expanded','template']);   // 结构节点:已扇出的模板,本身不执行
+
+// 状态色走主题的 --st-* 变量(va-theme.css):进度从暗到亮(待执行 → 已派单 → 部分完成 → 已通过),执行中是蓝灯;括号里是没有主题时的旧色
+const SCOLOR={review:'var(--orange)',done:'var(--st-done,var(--green))',running:'var(--st-live,var(--accent))',dispatched:'var(--st-queued,var(--cyan))',
+  pending:'var(--st-idle,#4b4e55)',failed:'var(--red)',blocked:'var(--orange)',skipped:'var(--st-skip,#3a4152)',
+  partial:'var(--st-part,var(--yellow))',template:'var(--st-idle,var(--purple))',waitsign:'var(--st-sign,var(--yellow))'};
+const SLABEL={review:I18N.lang==='zh'?'待核对':'Needs review',done:'已通过',running:'执行中',dispatched:'已派单',pending:'待执行',
+  failed:'失败',blocked:'受阻',skipped:'跳过/取消',partial:'部分完成',
+  template:'待扇出模板',waitsign:'等待签字'};
+
+function fmtDur(s){
+  if(s==null)return '';
+  s=Math.round(s);
+  if(s<60)return s+'s';
+  if(s<3600)return Math.floor(s/60)+'m'+(s%60?String(s%60).padStart(2,'0')+'s':'');
+  return (s/3600).toFixed(1)+'h';
+}
+const fmtM=v=>v==null?'—':(v/1e6).toFixed(4)+'M';               // token 数按百万(M)为单位,保留 4 位小数
+
+/* 单节点显示状态(叠加"等待签字"派生态:human 节点依赖已满足但未签;依赖满足以服务端 deps_ready 为准——
+   dagcheck 口径,skipped/waived 依赖视同满足、依赖全是 skipped/waived 的闸门不算;旧服务端没有该字段时按全通过判) */
+function nodeState(n,doneSet){
+  if(DONE.has(n.state))return 'done';
+  if(SKIP.has(n.state))return 'skipped';
+  if(STRUCT.has(n.state))return 'template';
+  if(n.needs_review)return 'review';
+  if(n.state==='running')return 'running';
+  if(n.state==='dispatched')return 'dispatched';
+  if(n.state==='failed')return 'failed';
+  if(n.state==='blocked')return 'blocked';
+  if(n.human&&n.state==='pending'&&(DATA.frontier?.human_waiting?.includes(n.id)??n.deps_ready??(n.depends_on||[]).every(d=>doneSet.has(d))))return 'waitsign';
+  return 'pending';
+}
+
+/* 把节点按 family 聚合成渲染单元 */
+let FAMBYID=new Map();
+function buildUnits(){
+  UNITS=new Map();
+  FAMBYID=new Map(DATA.nodes.map(n=>[n.id,n.family]));
+  const doneSet=new Set(DATA.nodes.filter(n=>DONE.has(n.state)).map(n=>n.id));
+  for(const n of DATA.nodes){
+    n._st=nodeState(n,doneSet);
+    let u=UNITS.get(n.family);
+    if(!u){u={key:n.family,members:[],phase:n.phase};UNITS.set(n.family,u)}
+    u.members.push(n);
+  }
+  for(const u of UNITS.values()){
+    const base=u.members.find(m=>m.id===u.key);
+    u.base=base||null;
+    u.exec=u.members.filter(m=>!STRUCT.has(m.state));       // 实际执行的成员
+    u.phase=(base||u.members[0]).phase;
+    u.gate=u.members.some(m=>m.gate);
+    u.human=u.members.some(m=>m.human);
+    u.checkpoint=(u.members.find(m=>m.checkpoint)||{}).checkpoint||'';
+    u.agent=(u.members.find(m=>m.agent)||{}).agent||'';
+    // 单元级依赖(映射到 family,去掉指向自身的)
+    const dep=new Set();
+    u.members.forEach(m=>(m.depends_on||[]).forEach(d=>{
+      const f=(FAMBYID.get(d)||d);if(f!==u.key)dep.add(f)}));
+    u.deps=[...dep];
+    // 聚合状态
+    const st=u.exec.map(m=>m._st);
+    const has=x=>st.includes(x);
+    u.state=!st.length?'template'
+      :has('running')?'running':has('failed')?'failed':has('waitsign')?'waitsign'
+      :has('review')?'review':has('dispatched')?'dispatched':has('blocked')?'blocked'
+      :st.every(x=>x==='done'||x==='skipped')?(st.some(x=>x==='done')?'done':'skipped')
+      :has('done')?'partial':'pending';
+    // 时间:实际 Σ + 剩余估 Σ
+    // 实际耗时含已扇出母节点本身(批次单点名母节点、未列组号时归在母节点上)
+    u.actDur=u.members.reduce((a,m)=>a+(m.duration_s||0),0);
+    u.runCnt=u.members.reduce((a,m)=>a+(m.run_count||0),0);
+    u.estDur=u.exec.reduce((a,m)=>a+(m.est_duration_s||0),0);
+    u.doneCnt=st.filter(x=>x==='done'||x==='skipped').length;
+  }
+}
+
+/* 阶段内拓扑分层:同层=可并行,层与层=串行 */
+function levelize(units){
+  const byKey=new Map(units.map(u=>[u.key,u]));
+  const lvl=new Map();
+  const visit=(u,stack)=>{
+    if(lvl.has(u.key))return lvl.get(u.key);
+    if(stack.has(u.key))return 0;
+    stack.add(u.key);
+    let d=0;
+    for(const dep of u.deps){
+      const du=byKey.get(dep);
+      if(du)d=Math.max(d,visit(du,stack)+1);   // 只按同阶段依赖分层
+    }
+    stack.delete(u.key);
+    lvl.set(u.key,d);
+    return d;
+  };
+  units.forEach(u=>visit(u,new Set()));
+  const rows=[];
+  for(const u of units){
+    const d=lvl.get(u.key);
+    (rows[d]=rows[d]||[]).push(u);
+  }
+  return rows.filter(r=>r&&r.length);
+}
+
+function chipHtml(u){
+  const n=u.exec.length;
+  const multi=n>1;
+  const badges=(u.gate?`<span class="badge gate" title="${esc(t('闸门:全部依赖通过才放行'))}">${t('闸门')}</span>`:'')
+    +(u.human?`<span class="badge human" title="${esc(u.checkpoint||t('需用户签字'))}">✍️ ${t('签字')}</span>`:'')
+    +(multi?`<span class="badge cnt" title="${esc(t('扇出实例数'))}">×${n}</span>`:'');
+  let mini='';
+  if(multi){
+    const seg=(cnt,color)=>cnt?`<i style="width:${cnt/n*100}%;background:${color}"></i>`:'';
+    const c={};u.exec.forEach(m=>c[m._st]=(c[m._st]||0)+1);
+    mini=`<div class="mini">${seg(c.done,SCOLOR.done)}${seg(c.skipped,SCOLOR.skipped)}${seg((c.running||0)+(c.dispatched||0),SCOLOR.running)}${seg(c.review,SCOLOR.review)}${seg(c.failed,SCOLOR.failed)}${seg(c.blocked,SCOLOR.blocked)}${seg(c.waitsign,SCOLOR.waitsign)}</div>`;
+  }
+  const tc=[];
+  if(u.actDur)tc.push(`<span title="${esc(t('已发生的实际耗时'))}">✔ ${fmtDur(u.actDur)}</span>`);
+  if(u.estDur)tc.push(`<span title="${esc(t('剩余部分按历史均值预估'))}">≈ ${fmtDur(u.estDur)}</span>`);
+  const ag=u.agent?`<div class="ag" title="${esc(u.agent)}">${esc(u.agent.split('/').pop())}</div>`:'';
+  const prog=multi?` <span style="color:var(--dim);font-weight:400">${u.doneCnt}/${n}</span>`:'';
+  return `<div class="nodechip s-${u.state}${SEL===u.key?' sel':''}" data-key="${esc(u.key)}" title="${esc(SLABEL[u.state]?t(SLABEL[u.state]):u.state)}">
+    <div class="nm"><span class="dot" style="background:${SCOLOR[u.state]}"></span><span class="tid">${esc(u.key)}</span>${prog}${badges}</div>
+    ${ag}${mini}<div class="tc">${tc.join('')}</div></div>`;
+}
+
+function render(){
+  buildUnits();
+  // 阶段排序:pN 按数字,extra 最后
+  const phases=new Map();
+  for(const u of UNITS.values()){
+    if(!phases.has(u.phase))phases.set(u.phase,[]);
+    phases.get(u.phase).push(u);
+  }
+  const rank=ph=>{   // p0..p13 按数字 → 其它 → 加派任务
+    const m=/^p(\d+)/.exec(ph);
+    return m?+m[1]:ph==='extra'?1e6:1e5;
+  };
+  // 整个阶段都用不到(如没有导入小说时的剧情理解)就不显示
+  const order=[...phases.keys()].filter(k=>phases.get(k).some(u=>!u.exec.length||u.exec.some(m=>m._st!=='skipped'))).sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b));
+  const closed=new Set([...document.querySelectorAll('.phase.closed')].map(x=>x.dataset.ph));
+  const first=!document.querySelector('.phase');
+  let h='';
+  const staged=order.filter(ph=>/^p\d/.test(ph));   // 灰阶只排真正的阶段;「加派任务」等不占位
+  for(const ph of order){
+    const pi=staged.indexOf(ph);
+    const units=phases.get(ph);
+    const exec=units.flatMap(u=>u.exec);
+    const need=exec.filter(m=>m._st!=='skipped').length, done=exec.filter(m=>m._st==='done').length;
+    const allDone=need>0&&done===need;
+    const estD=units.reduce((a,u)=>a+u.estDur,0);
+    const actD=units.reduce((a,u)=>a+u.actDur,0);
+    // 首次渲染:全部完成的阶段默认折叠;之后保持用户的开合选择
+    const isClosed=first?allDone:closed.has(ph);
+    const est=[actD?`✔ ${fmtDur(actD)}`:'',
+               estD?`≈ ${t('剩余')} ${fmtDur(estD)}`:''].filter(Boolean).join(' · ');
+    const rows=levelize(units);
+    // 阶段键的灰度 = 该阶段在流水线里的先后(--tone 0…1,黑 → 白);一个任务都没完成的阶段,键是暗的(.idle);进度条露出同一条灰阶
+    const tone=pi<0?0:staged.length>1?0.1+0.9*pi/(staged.length-1):1, started=exec.some(m=>m._st!=='pending'&&m._st!=='template');
+    h+=`<div class="phase${isClosed?' closed':''}${started?'':' idle'}" data-ph="${esc(ph)}" style="--tone:${tone.toFixed(3)}">
+      <h3 onclick="this.parentNode.classList.toggle('closed');drawEdges()">
+        <span class="pid">${esc(ph)}</span> ${esc(t(PHASE_NAMES[ph]||''))}
+        <span class="pbar"><i style="width:${need?Math.round(done/need*100):0}%"></i></span>
+        <span class="prog">${done}/${need}</span><span class="est">${esc(est)}</span></h3>
+      <div class="ph-body">${rows.map(r=>`<div class="lvl">${r.map(chipHtml).join('')}</div>`).join('')}</div></div>`;
+  }
+  $('#legend').innerHTML=['done','running','dispatched','review','waitsign','pending','partial','failed','blocked','skipped','template']
+    .map(s=>`<span><span class="dot" style="background:${SCOLOR[s]}"></span>${t(SLABEL[s])}</span>`).join('')
+    +`<span>✍️=${t('需签字')} · ✔=${t('实际')} · ≈=${t('预估')}</span>`;
+  $('#canvas').innerHTML=`<svg id="edges"></svg>`+h
+    +(order.length?'':`<div class="empty">${t('该项目还没有 runs/dag.json(尚未立项)')}</div>`);
+  renderSummary();
+  requestAnimationFrame(drawEdges);
+}
+
+function renderSummary(){
+  const s=DATA.summary;
+  if(!s){$('#sumStats').innerHTML='';return}
+  const exec=[...UNITS.values()].flatMap(u=>u.exec);
+  const cnt=st=>exec.filter(m=>m._st===st).length;
+  const done=cnt('done'), total=exec.length-cnt('skipped');
+  const running=cnt('running')+cnt('dispatched'), failed=cnt('failed'), blocked=cnt('blocked');
+  const signs=exec.filter(m=>m._st==='waitsign');
+  const pct=total?Math.round(done/total*100):0;
+  $('#sumStats').innerHTML=
+    `<span class="bar" title="${done}/${total}"><i style="width:${pct}%"></i></span>`
+    +`<span class="st"><b>${pct}%</b> (${done}/${total})</span>`
+    +(running?`<span class="st" style="color:var(--accent)">▶ <b>${running}</b> ${t('执行中')}</span>`:'')
+    +(cnt('review')?'<span class="st" style="color:var(--orange)"><b>'+cnt('review')+'</b> '+SLABEL.review+'</span>':'')
+    +(failed?`<span class="st" style="color:var(--red)">✖ <b>${failed}</b> ${t('失败')}</span>`:'')
+    +(blocked?`<span class="st" style="color:var(--orange)">⛔ <b>${blocked}</b> ${t('受阻')}</span>`:'')
+    +signs.map(m=>`<span class="sig" data-key="${esc(m.family)}" title="${esc(m.id)}">✍️ ${esc(t(m.checkpoint||m.id))}</span>`).join('')
+    +`<span class="st" title="${esc(t('全部运行时段合并,并行重叠只算一次(含主创、重跑与出错结束的运行)'))}">${t('已花费:')}<b>${fmtDur(s.spent_duration_s)||'—'}</b></span>`
+    +`<span class="st" title="${esc(t('按历史均值预估'))}">${t('剩余预估:')}<b>${fmtDur(s.remaining_est_duration_s)||'—'}</b> (${s.remaining_count} ${t('个任务')})</span>`
+    +`<span class="st" title="${esc(t('剩余任务沿依赖链的最长估时(并行推进下的理论最短完成时间)'))}">${t('关键路径:')}<b>${fmtDur(s.critical_path_s)||'—'}</b></span>`
+    +`<span class="st" title="${esc(t('全部 Agent 会话输入+输出累计(含缓存读写)'))}">${t('消耗语言tokens')} <b>${fmtM(s.llm_tokens)}</b></span>`
+    +`<span class="st" title="${esc(t('项目累计,含重roll/探针/候选'))}">${t('消耗视频tokens')} <b>${fmtM(s.video_tokens)}</b></span>`
+    +`<span class="st" title="${esc(t('项目累计,含重roll/探针/候选'))}">${t('消耗图片tokens')} <b>${fmtM(s.image_tokens)}</b></span>`
+    +`<button class="editbtn" id="wfEdit" title="${esc(t('对整个工作流提修改意见,发消息给主创(由其编辑 runs/dag.json)'))}">✏️ ${esc(t('修改'))}</button>`;
+}
+
+/* 依赖连线:同屏可见的单元间画贝塞尔;选中单元的连线高亮 */
+function drawEdges(){
+  const svg=$('#edges');if(!svg)return;
+  const cv=$('#canvas'), cr=cv.getBoundingClientRect();
+  svg.setAttribute('width',cv.scrollWidth);svg.setAttribute('height',cv.scrollHeight);
+  const pos={};
+  document.querySelectorAll('.nodechip').forEach(el=>{
+    const r=el.getBoundingClientRect();
+    if(!r.width)return;                           // 折叠阶段里的节点不参与连线
+    pos[el.dataset.key]={t:[r.left+r.width/2-cr.left,r.top-cr.top],
+                         b:[r.left+r.width/2-cr.left,r.bottom-cr.top]};
+  });
+  let h='';
+  for(const u of UNITS.values()){
+    if(!pos[u.key])continue;
+    for(const d of u.deps){
+      if(!pos[d])continue;
+      const [x1,y1]=pos[d].b,[x2,y2]=pos[u.key].t;
+      if(y2<y1-4)continue;                        // 折叠/回指的线不画
+      const sel=SEL===u.key||SEL===d;
+      const my=(y1+y2)/2;
+      h+=`<path d="M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}" fill="none" `
+        +`stroke="${sel?'var(--accent)':'var(--va-rule-2,rgba(216,119,87,.22))'}" stroke-width="${sel?2:1.2}"/>`;
+    }
+  }
+  svg.innerHTML=h;
+}
+
+// 签字节点 → 看产物并签字的页面
+const GATE_PAGE=id=>({g3:'/preview/worldview',g4:'/preview/design',g7:'/preview/design',g8:'/preview/play',g9:'/preview/assets',g13:'/preview/play'})[(/^g\d+/.exec(id)||[])[0]]||'';
+function renderDetail(){
+  const box=$('#detail');
+  const u=SEL&&UNITS.get(SEL);
+  if(!u){box.className='';box.innerHTML='';return}
+  box.className='open';
+  const kv=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:'';
+  const editBtn=id=>`<button class="editbtn" data-task="${esc(id)}" title="${esc(t('对该任务提修改意见,发消息给主创'))}">✏️ ${esc(t('修改'))}</button>`;
+  const members=u.exec.length>1||!u.base?u.exec:[];
+  box.innerHTML=`<h2><span class="dot" style="background:${SCOLOR[u.state]}"></span>${esc(u.key)} ${editBtn(u.key)}<button class="close" title="${esc(t('关闭'))}">✕</button></h2>
+    <dl class="kv">
+      ${kv(t('状态'),`${esc(t(SLABEL[u.state]||u.state))}`)}
+      ${kv('Agent',esc(u.agent))}
+      ${kv(t('阶段'),esc(u.phase+' '+t(PHASE_NAMES[u.phase]||'')))}
+      ${kv(t('签字点'),esc(u.checkpoint)+(u.human&&GATE_PAGE(u.key)?` <a href="${GATE_PAGE(u.key)}?project=${encodeURIComponent($('#project').value)}" style="color:var(--link)">${esc(t('查看并签字 ↗'))}</a>`:''))}
+      ${kv(t('实际'),u.actDur?esc(fmtDur(u.actDur))+(u.runCnt?` <span style="color:var(--dim)">(${esc(I18N.f(t('{n} 次运行'),{n:u.runCnt}))})</span>`:''):'')}
+      ${kv(t('预估'),u.estDur?esc(fmtDur(u.estDur))+` <span style="color:var(--dim)">(${t('按历史均值')})</span>`:'')}
+      ${kv(t('依赖'),u.deps.length?`<span class="deps">${u.deps.map(d=>`<a data-key="${esc(d)}">${esc(d)}</a>`).join('、')}</span>`:'')}
+      ${kv(t('产出'),esc((u.base||u.members[0]).outputs.join('、')))}
+    </dl>
+    ${(u.base&&u.base.note)?`<div class="member"><div class="note">${esc(u.base.note)}</div></div>`:''}
+    ${members.length?`<div style="color:var(--dim);font-size:12px;margin:8px 0 2px">${I18N.f(t('实例(共 {n} 个)'),{n:members.length})}</div>`:''}
+    ${members.map(m=>`<div class="member">
+      <div class="row1"><span class="dot" style="background:${SCOLOR[m._st]}"></span><span class="tid">${esc(m.id)}</span>${editBtn(m.id)}</div>
+      <div class="meta">${esc(t(SLABEL[m._st]||m.state))}${m.attempt>1?` · ${esc(I18N.f(t('第 {n} 次尝试'),{n:m.attempt}))}`:''}
+        ${m.duration_s?` · ✔ ${fmtDur(m.duration_s)}`:''}
+        ${m.est_duration_s?` · ≈ ${fmtDur(m.est_duration_s)}`:''}</div>
+      ${m.note?`<div class="note">${esc(m.note)}</div>`:''}</div>`).join('')}`;
+}
+
+function select(key){
+  SEL=(SEL===key)?null:key;
+  document.querySelectorAll('.nodechip').forEach(el=>el.classList.toggle('sel',el.dataset.key===SEL));
+  renderDetail();drawEdges();
+}
+
+/* 全自动模式(按项目;POST /projects/<p>/full-auto,勾选时服务端当场代签正在等的签字卡并唤醒主创) */
+let AUTO_BUSY=false, AUTO_MSG_T=0;
+function syncAuto(on){
+  if(AUTO_BUSY)return;
+  $('#fullAuto').checked=!!on;
+  $('#autoBox').classList.toggle('on',!!on);
+}
+function autoMsg(text,err){
+  const m=$('#autoMsg');m.textContent=text||'';m.classList.toggle('err',!!err);
+  clearTimeout(AUTO_MSG_T);if(text)AUTO_MSG_T=setTimeout(()=>{m.textContent=''},err?15000:8000);
+}
+function autoTip(open){
+  $('#autoTip').classList.toggle('open',open);
+  $('#autoInfo').classList.toggle('on',open);
+}
+$('#fullAuto').onchange=async()=>{
+  const cb=$('#fullAuto'), on=cb.checked;
+  const proj=$('#project').value.trim()||'demo';
+  AUTO_BUSY=true;cb.disabled=true;autoMsg('');
+  try{
+    const r=await fetch('/api/v1/projects/'+encodeURIComponent(proj)+'/full-auto',
+      {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled:on})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.detail||r.status);
+    AUTO_BUSY=false;syncAuto(j.enabled);
+    const n=(j.answered||[]).length, b=(j.blocked||[]).length;
+    autoMsg([n?I18N.f(t('已代签 / 代答 {n} 张待处理的签字或确认卡'),{n}):'',
+             b?I18N.f(t('{n} 张签字卡被签字前置检查拦下,已交主创处理'),{n:b}):''].filter(Boolean).join(';'));
+  }catch(e){
+    AUTO_BUSY=false;syncAuto(!on);autoMsg(t('保存失败:')+e.message,true);
+  }finally{AUTO_BUSY=false;cb.disabled=false}
+};
+$('#autoInfo').onclick=e=>{e.stopPropagation();autoTip(!$('#autoTip').classList.contains('open'))};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')autoTip(false)});
+
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#autoTip'))autoTip(false);
+  if(e.target.closest('#wfEdit')){
+    const proj=$('#project').value.trim()||'demo';
+    EditPopup.open({project:proj,compose:t('调整整个工作流(编辑 runs/dag.json):')+'\n'+t('修改意见:')});   // 改 DAG 只有主创能做
+    return;
+  }
+  const eb=e.target.closest('.editbtn');
+  if(eb){
+    const proj=$('#project').value.trim()||'demo';
+    EditPopup.open({project:proj,compose:t('调整工作流任务:')+eb.dataset.task+'\n'+t('修改意见:')});
+    return;
+  }
+  if(e.target.closest('#detail .close')){select(SEL);return}
+  const dl=e.target.closest('.deps a, #summary .sig');
+  if(dl&&dl.dataset.key){
+    select(dl.dataset.key);
+    const el=document.querySelector(`.nodechip[data-key="${CSS.escape(dl.dataset.key)}"]`);
+    if(el){el.closest('.phase')?.classList.remove('closed');el.scrollIntoView({block:'center',behavior:'smooth'});drawEdges()}
+    return;
+  }
+  const chip=e.target.closest('.nodechip');
+  if(chip)select(chip.dataset.key);
+});
+
+async function load(){
+  const proj=$('#project').value.trim()||'demo';
+  history.replaceState(null,'','?project='+encodeURIComponent(proj));
+  try{
+    const r=await fetch('/api/v1/projects/'+encodeURIComponent(proj)+'/previews/workflow');
+    if(!r.ok)throw new Error((await r.json()).detail||r.status);
+    DATA=await r.json();
+  }catch(e){$('#canvas').innerHTML=`<div class="empty">${t('加载失败:')}${esc(e.message)}</div>`;$('#sumStats').innerHTML='';$('#legend').innerHTML='';return}
+  syncAuto(DATA.full_auto);
+  if(!DATA.nodes.length){
+    $('#canvas').innerHTML=`<div class="empty">${t('该项目还没有 runs/dag.json(尚未立项)')}</div>`;
+    $('#sumStats').innerHTML='';$('#legend').innerHTML='';return;
+  }
+  render();renderDetail();
+}
+$('#reload').onclick=load;
+window.addEventListener('resize',()=>drawEdges());
+$('#flow').addEventListener('scroll',()=>{},{passive:true});
+$('#project').value=new URLSearchParams(location.search).get('project')
+  ||(JSON.parse(localStorage.getItem('webui_prefs')||'{}').project)||'demo';
+load();
+TIMER=setInterval(()=>{if(!document.hidden)load()},10000);   // 任务状态自动刷新
+
+</script>
+<script src="/static/preview-pages.js"></script>
+</body>
+</html>

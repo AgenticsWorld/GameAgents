@@ -1,0 +1,7 @@
+{
+  "bindings": {
+    "keyboard": { "left": ["ArrowLeft", "KeyA"], "right": ["ArrowRight", "KeyD"] },
+    "touch": { "left": "hold:left-half", "right": "hold:right-half" },
+    "gamepad": { "move": "axis:0" }
+  }
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>游戏策划 · GameAgents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2054%2054%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M27.0003%2011.417C29.1569%2011.417%2031.6501%2011.6093%2034.0189%2011.8652C34.1395%2011.8783%2034.2587%2011.8917%2034.3763%2011.9043C37.2021%2012.2081%2039.1789%2012.4205%2040.931%2013.4863C42.4071%2014.3844%2043.7298%2015.8578%2044.4642%2017.4219C45.3361%2019.2791%2045.335%2021.3999%2045.3333%2024.4561V29.5439C45.335%2032.6001%2045.3361%2034.7209%2044.4642%2036.5781C43.7298%2038.1422%2042.4071%2039.6156%2040.931%2040.5137C39.1789%2041.5795%2037.2021%2041.7919%2034.3763%2042.0957C34.2587%2042.1083%2034.1395%2042.1217%2034.0189%2042.1348C31.6501%2042.3907%2029.1569%2042.583%2027.0003%2042.583C24.8437%2042.583%2022.3506%2042.3907%2019.9818%2042.1348C19.8611%2042.1217%2019.742%2042.1084%2019.6243%2042.0957C16.7982%2041.7919%2014.8209%2041.5797%2013.0687%2040.5137C11.5925%2039.6155%2010.2698%2038.1422%209.53547%2036.5781C8.66357%2034.721%208.66469%2032.6001%208.66633%2029.5439C8.6664%2029.4098%208.6673%2029.2736%208.6673%2029.1357V24.8643C8.6673%2024.7264%208.6664%2024.5902%208.66633%2024.4561C8.66469%2021.3999%208.66357%2019.279%209.53547%2017.4219C10.2698%2015.8578%2011.5925%2014.3845%2013.0687%2013.4863C14.8209%2012.4203%2016.7982%2012.2081%2019.6243%2011.9043C19.742%2011.8916%2019.8611%2011.8783%2019.9818%2011.8652C22.3506%2011.6093%2024.8437%2011.417%2027.0003%2011.417ZM27.0003%2015.083C25.0334%2015.083%2022.6877%2015.2609%2020.3753%2015.5107C17.0484%2015.8702%2015.9447%2016.0291%2014.9749%2016.6191C14.1142%2017.1428%2013.283%2018.0685%2012.8548%2018.9805C12.3747%2020.0032%2012.3333%2021.2326%2012.3333%2024.8643V29.1357C12.3333%2032.7674%2012.3747%2033.9968%2012.8548%2035.0195C13.283%2035.9315%2014.1142%2036.8572%2014.9749%2037.3809C15.9447%2037.9709%2017.0484%2038.1298%2020.3753%2038.4893C22.6877%2038.7391%2025.0334%2038.917%2027.0003%2038.917C28.9671%2038.917%2031.3121%2038.7391%2033.6243%2038.4893C36.9515%2038.1298%2038.0558%2037.9709%2039.0257%2037.3809C39.8863%2036.8572%2040.7177%2035.9314%2041.1458%2035.0195C41.6259%2033.9969%2041.6673%2032.7673%2041.6673%2029.1357V24.8643C41.6673%2021.2327%2041.6258%2020.0031%2041.1458%2018.9805C40.7177%2018.0686%2039.8863%2017.1428%2039.0257%2016.6191C38.0558%2016.0291%2036.9515%2015.8702%2033.6243%2015.5107C31.3121%2015.2609%2028.9671%2015.083%2027.0003%2015.083ZM23.3333%2021.1338C24.5989%2021.1338%2025.6252%2022.1592%2025.6253%2023.4248V28.0918C25.6252%2029.3574%2024.5989%2030.3838%2023.3333%2030.3838C22.0678%2030.3837%2021.0414%2029.3573%2021.0413%2028.0918V23.4248C21.0414%2022.1593%2022.0678%2021.1339%2023.3333%2021.1338ZM36.1663%2021.1338C37.4319%2021.1338%2038.4582%2022.1592%2038.4583%2023.4248V28.0918C38.4582%2029.3574%2037.4319%2030.3838%2036.1663%2030.3838C34.9009%2030.3835%2033.8754%2029.3572%2033.8753%2028.0918V23.4248C33.8754%2022.1594%2034.9009%2021.134%2036.1663%2021.1338Z%22%20fill%3D%22%232f66ff%22%2F%3E%3C%2Fsvg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/static/mini-md.js"></script>
+<script src="/static/i18n/i18n.js"></script>
+<script src="/static/harness-live.js" defer></script>
+<script src="/static/edit-popup.js?v=20261209-va"></script>
+<script>
+/* 兜底:i18n 运行时未加载(如服务端未挂 /static)时保持中文界面可用 */
+if(!window.I18N){
+  window.I18N={lang:'zh',langs:{zh:'中文'},t:function(s){return s},
+    f:function(s,p){p=p||{};return String(s).replace(/\{(\w+)\}/g,function(m,k){return k in p?p[k]:m})},
+    setLang:function(){return Promise.resolve()}};
+  window.t=function(s){return s};window.I18N_DICT={};
+}
+</script>
+<link rel="stylesheet" href="/static/game-page.css">
+<style>
+#list{width:270px;flex:none;border-right:1px solid var(--border);background:var(--panel);overflow-y:auto;padding:10px 0 20px}
+#list h2{font-size:12px;color:var(--dim);font-weight:600;padding:12px 14px 4px}
+.item{padding:6px 14px;cursor:pointer;border-left:2px solid transparent;font-size:13px;overflow-wrap:anywhere}
+.item:hover,.item.active{background:var(--panel2)}
+.item.active{border-left-color:var(--accent)}
+.item small{display:block;color:var(--dim);font-size:11px}
+#detail{flex:1;min-width:0;overflow-y:auto;padding:20px 26px 60px}
+#doc-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+#doc-head h2{font-size:18px;overflow-wrap:anywhere}
+#doc{max-width:860px;overflow-wrap:anywhere}
+#doc h1,#doc h2,#doc h3,#doc h4{margin:18px 0 8px;line-height:1.35} #doc h1{font-size:20px} #doc h2{font-size:17px} #doc h3{font-size:15px}
+#doc p,#doc ul,#doc ol,#doc blockquote,#doc pre{margin:8px 0} #doc ul,#doc ol{padding-left:22px}
+#doc table{border-collapse:collapse;margin:10px 0;font-size:13px;display:block;overflow-x:auto} #doc th,#doc td{border:1px solid var(--border);padding:5px 9px;text-align:left;vertical-align:top}
+#doc code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px} #doc pre{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;overflow-x:auto}
+#doc details{border-left:1px solid var(--border);padding-left:12px;margin:4px 0} #doc summary{cursor:pointer;color:var(--dim)} #doc summary b{color:var(--text);font-weight:600}
+#doc .kv{display:grid;grid-template-columns:minmax(90px,max-content) 1fr;gap:3px 14px;margin:3px 0} #doc .kv>span:nth-child(odd){color:var(--dim)}
+@media(max-width:760px){main{flex-direction:column}#list{width:auto;max-height:34vh;border-right:0;border-bottom:1px solid var(--border)}#detail{padding:16px}}
+</style>
+<link rel="stylesheet" href="/static/va-theme.css?v=20261211b">
+</head>
+<body>
+<header class="va-stage" style="--tone:0.02">
+  <a class="back" href="/" onclick="if(history.length>1){history.back();return false}" title="后退">&lt;</a>
+  <a class="back" href="/">控制台</a>
+  <h1>📐 游戏策划</h1>
+  <div class="spacer"></div>
+  <input type="hidden" id="project">
+  <select id="pvnav" title="切换预览页"></select>
+  <button id="reload">刷新</button>
+</header>
+<main>
+  <nav id="list" aria-label="文档"></nav>
+  <div id="detail"><div id="gates"></div><div id="doc-head"></div><div id="doc"><div class="empty">加载中…</div></div></div>
+</main>
+<script src="/static/game-page.js"></script>
+<script>
+let DATA=null,CUR=new URLSearchParams(location.search).get('file')||'';
+const KIND={design:'design',bible:'worldview',narrative:'narrative',systems:'system',levels:'level',tech:'game',balance:'system'};
+const files=()=>(DATA?.sections||[]).flatMap(s=>s.files.map(f=>({...f,sec:s.key})));
+/* JSON 设定按表格 / 键值 / 可折叠层级显示,不直接给原文 */
+function jv(v,open){
+  if(v===null||v===undefined||v==='')return '<span class="dim">—</span>';
+  if(typeof v!=='object')return esc(typeof v==='boolean'?(v?'✓':'✗'):v);
+  if(Array.isArray(v)){
+    if(!v.length)return '<span class="dim">—</span>';
+    if(v.every(x=>x===null||typeof x!=='object'))return esc(v.join(' · '));
+    const keys=[...new Set(v.flatMap(x=>x&&typeof x==='object'&&!Array.isArray(x)?Object.keys(x):[]))];
+    if(keys.length&&keys.length<=8&&v.every(x=>x&&!Array.isArray(x)&&Object.values(x).every(y=>y===null||typeof y!=='object'||(Array.isArray(y)&&y.every(z=>typeof z!=='object')))))
+      return `<table><tr>${keys.map(k=>`<th>${esc(k)}</th>`).join('')}</tr>${v.map(r=>`<tr>${keys.map(k=>`<td>${jv(r[k])}</td>`).join('')}</tr>`).join('')}</table>`;
+    return v.map((x,i)=>`<details${open?' open':''}><summary><b>${esc(x&&(x.name||x.title||x.id)||'#'+(i+1))}</b></summary>${jv(x)}</details>`).join('');
+  }
+  const flat=[],deep=[];
+  Object.entries(v).forEach(([k,x])=>{if(k.includes('schema_version'))return;(x&&typeof x==='object'&&(!Array.isArray(x)||x.some(y=>y&&typeof y==='object'))?deep:flat).push([k,x])});
+  return (flat.length?`<div class="kv">${flat.map(([k,x])=>`<span>${esc(k)}</span><span>${jv(x)}</span>`).join('')}</div>`:'')
+    +deep.map(([k,x])=>`<details${open?' open':''}><summary><b>${esc(k)}</b></summary>${jv(x)}</details>`).join('');
+}
+async function show(path){
+  CUR=path;
+  const f=files().find(x=>x.path===path);
+  document.querySelectorAll('.item').forEach(el=>el.classList.toggle('active',el.dataset.path===path));
+  if(!f)return;
+  history.replaceState(null,'','?project='+encodeURIComponent(proj())+'&file='+encodeURIComponent(path));
+  $('#doc-head').innerHTML=`<h2 data-no-i18n>${esc(f.name)}</h2><span class="dim">${esc(fmtTime(f.updated))}</span><button class="editbtn">✏️ ${esc(t('修改'))}</button>`;
+  $('#doc-head button').onclick=()=>revise({kind:KIND[f.sec]||'design',file:f.path,label:f.name});
+  try{
+    const r=await fetch(f.url,{cache:'no-store'});if(!r.ok)throw new Error(r.status);
+    const txt=await r.text();
+    if(CUR!==path)return;
+    let html;
+    if(f.kind==='md')html=MiniMD.render(txt);
+    else try{html=jv(JSON.parse(txt),true)}catch(e){html='<pre>'+esc(txt)+'</pre>'}
+    $('#doc').innerHTML=`<div data-no-i18n>${html}</div>`;
+  }catch(e){if(CUR===path)$('#doc').innerHTML=`<div class="empty bad">${esc(t('加载失败:'))}${esc(e.message)}</div>`}
+}
+async function load(){
+  try{DATA=await call(P()+'/previews/design')}
+  catch(e){$('#doc').innerHTML=`<div class="empty bad">${esc(t('加载失败:'))}${esc(e.message)}</div>`;return}
+  renderGates($('#gates'),DATA.gates,load);
+  $('#list').innerHTML=DATA.sections.map(s=>`<h2>${esc(t(s.title))}</h2>`+s.files.map(f=>`<div class="item" tabindex="0" role="button" data-path="${esc(f.path)}" data-no-i18n>${esc(f.name)}<small>${esc(fmtTime(f.updated))}</small></div>`).join('')).join('');
+  document.querySelectorAll('.item').forEach(el=>{el.onclick=()=>show(el.dataset.path);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(el.dataset.path)}}});
+  const all=files();
+  if(!all.length){$('#doc-head').innerHTML='';$('#doc').innerHTML=`<div class="empty">${esc(t('还没有策划文档。主创完成游戏策划阶段后,设计支柱、玩法系统、关卡和数值都会出现在这里。'))}</div>`;return}
+  show(all.some(f=>f.path===CUR)?CUR:all[0].path);
+}
+$('#reload').onclick=load;load();
+</script>
+<script src="/static/preview-pages.js"></script>
+</body>
+</html>

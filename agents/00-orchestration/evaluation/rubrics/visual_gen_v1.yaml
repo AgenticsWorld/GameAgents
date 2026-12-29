@@ -1,0 +1,17 @@
+# visual_gen_v1 — 游戏图像与 3D 素材评分表
+rubric: visual_gen_v1
+threshold: 80
+dimensions:
+  - name: 游戏内可读
+    weight: 35
+    check: 缩到实际显示尺寸仍能认出;与背景、危险物、可互动物区分清楚
+  - name: 风格一致
+    weight: 25
+    check: 对照 game/art/style.json 与已确认的样张,色板、线条、光照一致
+  - name: 技术质量
+    weight: 30
+    check: 透明边缘干净、帧尺寸一致、无裁切、瓦片无缝、模型面数与贴图在预算内
+  - name: 登记与授权
+    weight: 10
+    check: manifest 已登记,来源、prompt、授权齐全
+feedback_required: true

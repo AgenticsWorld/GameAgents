@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 services/runtime/dispatch.py:*)",
+      "Bash(python services/runtime/dispatch.py:*)",
+      "Bash(python3 services/runtime/dagcheck.py:*)",
+      "Bash(python services/runtime/dagcheck.py:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/orchestrator_guard.py"
+          }
+        ]
+      }
+    ]
+  }
+}

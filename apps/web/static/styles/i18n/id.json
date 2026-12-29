@@ -1,0 +1,150 @@
+{
+ "pixel-3d-hybrid": {
+  "name": "Sprite piksel di dunia 3D",
+  "prompt": "Karakter piksel 2D berdiri di dunia 3D. Karakter dan properti berupa sprite tajam dengan tepi piksel keras; medan, bangunan, dan air punya kedalaman nyata serta permukaan bertekstur piksel. Depth of field tilt-shift mengaburkan latar depan dan kejauhan serta menjaga bagian tengah tetap tajam. Lampu hangat, cahaya volumetrik, pantulan air, dan butiran melayang jatuh pada sprite. UI memakai bingkai logam tipis dan huruf berkait. Hindari mengaburkan piksel atau membiarkan kepadatan piksel sprite dan adegan terlalu berbeda."
+ },
+ "8bit-pixel": {
+  "name": "Pixel art gaya 8-bit",
+  "prompt": "Pixel art bersemangat konsol 8-bit. Jumlah warna keseluruhan sangat sedikit, tiga atau empat per sprite, dengan tepi bertangga yang keras dan tanpa anti-aliasing. Karakter kecil dikenali dari satu ciri besar seperti helm, jubah, atau senjata. Adegan disusun dari tile berulang di atas latar hitam atau satu warna dengan pola kejauhan yang sederhana. Pembayangan memakai satu atau dua tingkat warna dan sedikit dithering. UI memiliki huruf piksel monospace dan bar nyawa berkotak; efek berupa bentuk kecil yang berkedip selama beberapa frame. Hindari gradasi, transparansi, pendar lembut, dan tekstur yang terlalu halus."
+ },
+ "monochrome-pixel": {
+  "name": "Pixel art dominan hitam-putih",
+  "prompt": "Pixel art yang didominasi hitam dan putih. Hampir semuanya hitam murni atau putih murni dengan tepi piksel keras dan tanpa abu-abu. Bidang luas dan ruang negatif memisahkan karakter, platform, dan latar; karakter biasanya berupa siluet putih di atas hitam. Teksturnya ditahan: beberapa titik dan garis mengisyaratkan bata, rumput, dan air. Paling banyak satu warna aksen disediakan untuk bahaya, item, atau objek interaktif. UI juga berupa huruf piksel hitam-putih. Hindari transisi abu-abu, dithering yang berisik, dan banyak warna."
+ },
+ "16bit-pixel": {
+  "name": "Pixel art gaya 16-bit",
+  "prompt": "Pixel art bersemangat konsol 16-bit. Warna cerah dan jenuh, dengan empat hingga enam tingkat warna per material yang membentuk volume bulat dan sorot cahaya jelas. Tile latar depan membawa pola teratur; di belakangnya lapisan parallax menampilkan gunung, awan, laut, dan air terjun. Karakter bergaris tepi hidup dengan banyak frame, berlari dan melompat dengan lentur. Langit boleh berganti melalui jalur-jalur warna. UI berupa huruf piksel berwarna bergaris tepi; efek memakai bintang terang dan jejak gerak. Hindari gradasi asli, blur, filter pendar lembut, dan warna kusam."
+ },
+ "detailed-pixel": {
+  "name": "Pixel art padat detail",
+  "prompt": "Pixel art yang padat detail. Piksel kecil dan banyak dikelompokkan menjadi gugus cermat yang menggambarkan batu, serat kayu, lumut, kain, dan logam. Tingkat warnanya kaya, bayangan bergeser rona, dan tepi diberi anti-aliasing manual di tempat yang membantu. Latar digarap secermat karakter, dengan perspektif atmosfer dan cahaya lokal. Animasinya halus, dan bahkan gerak diam pun terasa berbobot. Detail mereda di sekitar subjek agar tetap terbaca. UI berupa ornamen piksel yang diukir halus. Hindari kotoran akibat penskalaan otomatis, ukuran piksel campuran, dan filter blur."
+ },
+ "luminous-pixel": {
+  "name": "Pixel art berpendar",
+  "prompt": "Pixel art berpendar dengan kontras tinggi. Magenta, sian, dan jingga terang bersinar seperti sumber cahaya di dalam bidang datar luas berwarna biru tua dan ungu. Piksel tetap bertepi keras dan bentuk sederhana, dengan halo lembut di sekitar tepi yang berpendar. Jalur terang menuntun mata dan rute, dan reruntuhan raksasa atau siluet kota membuat sang pahlawan tampak kecil. Karakter minim detail dan dikenali dari satu jubah atau senjata terang. UI minimal dan berpendar; efek berupa bilah cahaya tajam dan bayangan gerak berwarna. Hindari terang di mana-mana, warna tengah yang keruh, dan tekstur realistis."
+ },
+ "topdown-tile-pixel": {
+  "name": "Pixel tile tampak atas",
+  "prompt": "Pixel art berbasis tile dengan sudut pandang dari atas. Tanah dilihat dari atas sementara orang, pohon, dan rumah memperlihatkan bagian depannya, semuanya pada satu grid tile. Rumput, jalan tanah, pantai, dan anak tangga menyambung mulus dengan tile transisi. Ketinggian ditunjukkan lewat dinding tebing, tangga, dan tumpang tindih, dan tiap objek punya bayangan kecil di dasarnya. Warnanya segar, dan musim atau waktu menggeser seluruh palet. Area yang bisa dilalui tetap bersih; item dan pintu masuk menonjol. UI memakai bingkai kayu atau inventaris berkotak. Hindari perspektif titik hilang, penempatan di luar grid, dan tanah yang ramai."
+ },
+ "coarse-pixel": {
+  "name": "Pixel art kasar minimal",
+  "prompt": "Pixel art yang kasar dan minimal. Pikselnya besar: seorang manusia hanya setinggi belasan kotak, tanpa wajah, dan dikenali dari postur serta satu atau dua warna. Adegan hanya menggambar garis tepi dan blok warna yang perlu, menyisakan banyak area hitam atau kosong untuk dibayangkan pemain. Tiap gambar memakai tiga hingga enam warna dengan pembagian terang-gelap yang tegas. Suasana lahir dari komposisi, bercak cahaya, dan gerak lambat. UI berupa huruf piksel besar dan kotak polos. Hindari menambahkan detail kecil, mencampur elemen resolusi tinggi, dan penghalusan apa pun."
+ },
+ "expressionist-painting": {
+  "name": "Lukisan ekspresionis",
+  "prompt": "Seni game bertekstur lukisan minyak ekspresionis. Sapuan kuas berarah, ketebalan cat tidak rata, dan bidang warna bertepi pecah yang saling mengunci. Warna hangat dan dingin berbenturan, lepas dari warna alami demi membawa suasana hati; kulit boleh mengandung hijau toska gelap, oker, dan ungu kusam. Wajah didistorsi secara selektif, sedangkan mata, tangan, dan objek interaktif tetap jelas dan latar minor melebur menjadi sapuan. Karakter, bangunan, properti, dan bingkai UI berbagi satu permukaan cat, dan efek terbaca seperti sapuan yang dilemparkan. Hindari plastik mengilap, garis tepi mekanis, dan filter cat minyak yang menyelimuti semuanya."
+ },
+ "bold-comic-illustration": {
+  "name": "Komik kontras tinggi",
+  "prompt": "Seni game komik bertinta tangan dengan kontras tinggi. Garis tepi tegas dengan ketebalan bervariasi, bidang hitam pekat luas menahan bayangan, dan batas terang-gelap yang keras. Warna dasar yang dalam diterangi merah, emas, dan zamrud jenuh pada karakter serta bahaya. Tubuh dilebih-lebihkan dengan siluet yang langsung terbaca; bangunan dan properti sama bersudut dan berornamennya. UI memakai bingkai tebal dan ikon mencolok; efek berupa bentuk warna dan busur yang tajam. Hindari gradasi keruh, garis tipis yang lemah, dan tekstur realistis."
+ },
+ "watercolor-wash": {
+  "name": "Sapuan cat air",
+  "prompt": "Seni game cat air. Warna transparan dibangun berlapis, dengan noda air, rembesan alami di tepi, dan serat kertas yang tembus terlihat. Area kertas kosong yang luas menjadi bagian komposisi, dan hanya beberapa garis tinta halus yang menahan subjek. Palet lembut memvariasikan satu atau dua rona utama per adegan, dengan sentuhan lebih jenuh di titik fokus. Siluet karakter yang sederhana menonjol di atas area putih atau pucat. UI ringan; transisi dan efek menyebar seperti cat di kertas basah. Hindari garis tepi hitam tebal, warna datar yang merata, dan bayangan keras."
+ },
+ "illuminated-manuscript": {
+  "name": "Iluminasi naskah kuno",
+  "prompt": "Seni game bergaya naskah beriluminasi abad pertengahan. Komposisi tersusun seperti halaman buku dengan ruang datar, sosok dan bangunan dijajarkan tanpa perspektif. Garis tinta jelas membingkai warna mineral datar: merah vermilion, biru ultramarin, hijau tembaga, dan oker, dengan daun emas di titik fokus. Sulur merambat, hewan kecil, dan inisial berhias membingkai perkamen tua bernoda dan aus. Tulisan menjadi bagian dari gambar. UI menjadi margin, pembatas buku, dan catatan pinggir, dan gerak tampak seperti gambar yang hidup. Hindari perspektif modern, gradasi lembut, dan render 3D."
+ },
+ "rubber-hose-animation": {
+  "name": "Animasi rubber hose",
+  "prompt": "Animasi rubber hose tahun 1930-an. Karakter berkepala dan bertubuh bulat, berlengan dan berkaki seperti selang tanpa sendi, bersarung tangan putih, dan bermata hitam berpotongan seperti irisan pai. Gerak meregang, memipih, dan memantul mengikuti irama. Karakter memakai garis tinta rata dan warna datar di atas latar cat air yang lembut. Warnanya condong ke pita film lama atau hitam-putih polos, dengan grain, goresan, dan getaran halus. UI memakai judul lettering tangan antik dan bingkai bulat. Hindari anatomi realistis, gradasi digital modern, dan gerak kaku."
+ },
+ "pencil-hatching": {
+  "name": "Sketsa pensil berarsir",
+  "prompt": "Seni game gambar pensil. Bentuk dan bayangan dibangun dari arsiran yang mengikuti struktur dan makin rapat saat makin gelap. Serat kertas, butiran grafit, noda gosokan, dan garis tepi yang tidak tertutup tetap terlihat. Warna dibatasi pada abu-abu atau abu kecokelatan, dengan paling banyak satu aksen samar. Sumber cahayanya jelas dan bagian terang adalah kertas kosong. Karakter dan objek interaktif bergaris tepi lebih tebal, latar bergaris lebih longgar. UI tampak seperti catatan tangan di buku sketsa. Hindari gradasi halus, blok warna penuh, dan garis vektor yang bersih."
+ },
+ "gothic-contour": {
+  "name": "Garis ornamen gotik",
+  "prompt": "Seni garis ornamental gotik. Karakter bergaris tepi bersih dengan raut wajah minimal, sering berupa wajah pucat di atas tubuh gelap, terbaca bahkan saat sangat kecil. Lingkungan dipenuhi sulur melingkar, lengkung lancip, besi tempa, dan kurva organik mirip cangkang. Latar depan berupa siluet nyaris hitam, latar tengah jelas, dan kejauhan memudar lapis demi lapis ke dalam cahaya berkabut. Abu kebiruan, hijau tua, atau ungu gelap mendominasi, dengan satu pendar lembut yang menuntun mata. UI memakai bingkai besi tempa halus. Hindari warna jenuh yang bertebaran, tekstur realistis, dan detail yang sama tajam di mana-mana."
+ },
+ "lush-painted-worlds": {
+  "name": "Lukisan fantasi nan kaya",
+  "prompt": "Seni game fantasi lukisan tangan yang kaya. Cat opak dibangun berlapis dengan sapuan lokal yang terlihat dan volume yang jelas. Warnanya berlimpah: cahaya hangat dengan bayangan dingin, serta pergeseran rona halus pada tanaman, batu, dan kain. Adegan padat detail tetapi diatur menurut tingkat kepentingan, dengan ruang lebih bersih di sekitar jalur dan karakter. Bentuknya agak dilebih-lebihkan dengan tepi bernuansa lukisan dan sedikit garis hitam. UI menyerupai papan lukis dan gulungan kertas; efek tampak seperti pigmen berpendar. Hindari tekstur foto, satu warna yang menyelimuti semuanya, dan cahaya rata yang datar."
+ },
+ "decorative-storybook": {
+  "name": "Ilustrasi buku cerita dekoratif",
+  "prompt": "Ilustrasi buku cerita yang dekoratif. Garis bentuknya lembut dan membulat; daun, bunga, genting, dan kain menjadi pola berulang. Ruang dibentuk dari lapisan datar bertumpuk seperti buku pop-up, dengan tanaman yang menjulur masuk untuk membingkai pandangan. Warna dasar yang lembut berjenuh rendah bertemu beberapa aksen cerah, dan sapuannya terasa sedikit seperti kertas. Karakter berproporsi menggemaskan dengan wajah sederhana dan ramah. UI tampak seperti label gambar tangan, tambalan kain, dan bingkai bunga. Hindari perspektif realistis, pencahayaan keras, dan teknologi yang dingin."
+ },
+ "classical-painting-collage": {
+  "name": "Kolase lukisan klasik",
+  "prompt": "Seni game kolase dari lukisan para maestro lama. Sosok, bangunan, dan langit tampak digunting dari berbagai lukisan Renaisans lalu dirangkai ulang, dengan pernis hangat, retakan halus, dan sapuan kuas rinci yang dipertahankan. Tepi guntingan tetap terlihat, dan skala serta arah cahaya boleh sedikit tidak selaras demi humor absurd. Karakter bergerak seperti wayang kertas dengan sendi bersegmen. Cokelat, oker, hijau tua, dan merah pekat menyatukan semuanya. UI memakai bingkai lukisan, plakat, dan huruf antik. Bahan sumber harus karya orisinal atau domain publik. Hindari render realistis benda modern dan gerak 3D yang luwes."
+ },
+ "detailed-doodle": {
+  "name": "Doodle garis halus",
+  "prompt": "Doodle gambar tangan bergaris halus. Semuanya digambar dengan garis hitam tipis berketebalan rata yang sedikit bergoyang, sedikit atau tanpa isian warna, di kertas putih atau satu warna pucat. Pandangan dipenuhi orang, rumah, pohon, dan peristiwa mungil, dilihat dari atas atau berdampingan, sehingga setiap sudut layak diamati. Hampir tidak ada bayangan atau volume. Target menonjol lewat bentuk yang khas, dan satu warna datar boleh menandai fokus. UI juga berupa wireframe gambar tangan. Hindari cahaya realistis, garis tepi tebal, dan area kosong yang luas."
+ },
+ "black-figure-pottery": {
+  "name": "Tembikar figur hitam",
+  "prompt": "Seni game bergaya tembikar figur hitam Yunani kuno. Manusia, hewan, dan bangunan berupa siluet hitam pekat dengan garis gores halus untuk otot, lipatan kain, dan zirah. Latarnya jingga terakota, hanya ditemani hitam, krem, dan merah tua. Sosok umumnya tampil dari samping dengan gestur terbuka, disusun sepanjang jalur horizontal. Pola meander, palmet, dan ombak membagi gambar. Permukaan memperlihatkan glasir retak, gompal, dan butiran tanah liat. UI ditempatkan dalam pita ornamen dan medali bundar. Hindari kedalaman perspektif, pencahayaan bergradasi, dan warna tambahan."
+ },
+ "heavy-ink-shadows": {
+  "name": "Tinta pekat dan bayangan",
+  "prompt": "Seni game bertinta pekat dan berbayang tebal. Bidang hitam pekat yang luas menelan separuh tiap bentuk, dan rongga mata serta lipatan tenggelam langsung ke dalam gelap. Garis tepinya kasar dan tidak beraturan, dengan arsiran dan sapuan kuas kering di tepi bayangan. Warnanya redam, berupa kuning tanah, abu besi, dan hijau kotor; hanya nyala api, darah, atau bahaya yang menyala. Cahaya datang dari bawah atau samping di ruang sempit yang menyesakkan. Karakter tampak letih dan tangguh dengan siluet berbobot. UI tampak seperti besi tua dan kertas hangus. Hindari cahaya terang merata, bentuk bulat yang imut, dan garis tipis yang bersih."
+ },
+ "paper-craft": {
+  "name": "Lipatan & kerajinan kertas",
+  "prompt": "Seni game yang dibangun dari kertas lipat dan potong. Semuanya berupa lembaran berketebalan, sehingga lipatan, potongan, celah sambung, dan tepi kertas putih terlihat jelas. Adegan bekerja seperti buku pop-up, dengan lapisan berdiri berurutan ke belakang dan bayangan lembut di antaranya. Kertas bertekstur serat dan berwarna celup datar yang kalem, kadang dengan washi bermotif. Karakter berupa bentuk geometris lipat kecil yang bergerak dengan membalik, membuka lipatan, dan meluncur. UI tampak seperti label kertas dan amplop. Hindari plastik mengilap, tubuh organik yang lentur, dan grafis datar tanpa ketebalan."
+ },
+ "layered-silhouette": {
+  "name": "Siluet berlapis",
+  "prompt": "Seni game siluet berlapis. Latar depan, karakter, dan mesin berupa bentuk hitam pekat yang hanya dijelaskan oleh garis luarnya. Di belakangnya, lapisan kejauhan bergerak dari gelap ke terang, makin terang dan kabur seiring jarak, seperti kabut pagi atau senja. Warnanya mendekati monokrom atau satu rona bergradasi. Satu karakter mempertahankan paling banyak satu atau dua titik terang, seperti mata. Bentuk berbahaya tajam dan bentuk aman membulat. Grain halus dan vignette melengkapi gambar. UI minimal. Hindari detail di dalam siluet, kecerahan antarlapisan yang serupa, dan warna liar."
+ },
+ "minimal-geometric": {
+  "name": "Warna geometris minimal",
+  "prompt": "Warna geometris minimal. Karakter, platform, dan rintangan berupa persegi panjang, lingkaran, dan segitiga bertepi bersih tanpa tekstur atau garis tepi. Tiap adegan memakai tiga hingga lima warna, dengan rona dan terang-gelap yang menandakan fungsi. Area kosong luas serta proporsi dan jarak yang tersusun ketat memberi keteraturan, dan satu bayangan miring panjang boleh menambah kesan ruang. Kepribadian lahir dari ukuran, warna, dan ritme gerak, bukan wajah. UI hanya huruf sans-serif polos. Hindari detail dekoratif, cahaya realistis, dan warna tambahan."
+ },
+ "neon-vector": {
+  "name": "Grafis vektor neon",
+  "prompt": "Grafis neon bergaya vektor. Di atas latar nyaris hitam, objek hanya digambar dengan garis berpendar dan dibiarkan kosong di dalamnya. Garisnya tipis dan terang dengan pendar luar; sian, magenta, hijau limau, dan jingga masing-masing mewakili satu jenis objek. Latarnya grid halus yang beriak saat terkena benturan. Bentuknya berupa gabungan abstrak belah ketupat, cincin, dan bintang. Ledakan menyebar menjadi banyak partikel dan jejak berpendar, tetapi pemain tetap yang paling terang. UI berupa huruf tipis berpendar dan pengukur wireframe. Hindari isian penuh, material realistis, dan bloom yang menenggelamkan garis luar."
+ },
+ "faceted-low-poly": {
+  "name": "Low-poly bersegi",
+  "prompt": "Seni game 3D low-poly bersegi. Model dibangun dari segitiga dan bidang yang terlihat, satu warna per bidang, memakai flat shading tanpa tekstur detail. Bentuknya hemat: gunung, tajuk pohon, dan karakter disederhanakan menjadi beberapa bentuk besar. Warna bersih memperoleh terang dan gelap dari arah bidang, dan kabut dengan langit bergradasi memisahkan kejauhan. Cahayanya lembut dan bayangannya berwarna. UI sederhana dengan ikon geometris bersegi. Hindari normal yang dihaluskan, material realistis, dan bagian kecil yang rumit."
+ },
+ "sculpted-clay": {
+  "name": "Tanah liat & stop-motion",
+  "prompt": "Tanah liat bentukan tangan dengan nuansa stop-motion. Permukaannya memperlihatkan sidik jari, lekukan, dan sambungan tidak rata; garis bentuk agak miring dan sudutnya tumpul. Warnanya seperti lilin mainan sungguhan, jenuh tetapi tidak mengilap, dengan sedikit guratan campuran. Set menyerupai panggung kecil di atas meja yang diterangi satu atau dua lampu lembut dengan bayangan dan oklusi nyata. Karakternya ganjil tetapi menggemaskan dan bergerak patah-patah per frame. Elemen UI tampak dicetak atau dipotong dengan tangan. Hindari permukaan mulus sempurna, pantulan logam, dan gerak interpolasi yang luwes."
+ },
+ "voxel-worlds": {
+  "name": "Dunia voxel",
+  "prompt": "Dunia 3D yang dibangun dari voxel. Semuanya disusun dari kubus kecil berukuran sama, sehingga lengkungan dan lereng menjadi anak tangga bertepi tajam. Detail berasal dari perubahan warna dan kubus yang hilang, bukan tekstur. Bentuknya gempal, mudah dibaca, dan tampak bisa dihancurkan atau dibangun. Pencahayaannya cukup realistis, dengan oklusi lembut, cahaya volumetrik, kubus berpendar, dan pantulan basah yang kontras dengan balok polos. UI memakai ikon persegi. Hindari lengkungan mulus, ukuran kubus yang campur aduk, dan tekstur realistis beresolusi tinggi."
+ },
+ "low-resolution-3d": {
+  "name": "3D retro resolusi rendah",
+  "prompt": "Seni game 3D bernuansa konsol awal. Model memiliki sedikit poligon dan garis luar yang tampak bersudut, dengan tekstur resolusi rendah yang pikselnya terlihat. Seluruh gambar dikeluarkan pada resolusi rendah dengan dithering warna, sedikit gerigi, dan scanline. Kamera sering tetap atau menyudut dari atas, dan kabut atau kegelapan menutup kejauhan. Pencahayaannya boleh lebih modern: sorot senter, lampu peringatan merah, bayangan keras. Warnanya abu dingin dengan satu aksen. UI memakai huruf piksel hijau atau merah monitor lawas. Hindari tekstur HD, model mulus, dan anti-aliasing yang bersih."
+ },
+ "anime-cel-3d": {
+  "name": "3D cel shading anime",
+  "prompt": "Seni game 3D yang terbaca sebagai animasi gambar tangan. Model memakai dua atau tiga tingkat bayangan bertepi keras yang bentuknya dirancang, bukan diserahkan pada normal mentah. Ketebalan garis tepi terkendali, dengan garis dalam pada rambut, mata, dan lipatan. Warna kulit dan kostum hidup, dan sorot cahaya berupa bentuk yang bersih. Kamera melebih-lebihkan perspektif, gerak tertahan pada pose kunci, dan pukulan diberi garis kecepatan serta kilatan putih. Latar boleh lebih bernuansa lukisan tetapi berbagi warna cahaya. UI berani dan miring dengan huruf yang kuat. Hindari bayangan bergradasi lembut, kulit realistis, dan gerak berkecepatan rata."
+ },
+ "inked-comic-3d": {
+  "name": "3D komik bertinta",
+  "prompt": "Seni game 3D bergaya komik bertinta. Model bergaris tepi hitam tebal, dan teksturnya digambar dengan garis gores, baret, arsiran, dan titik tinta seperti halaman komik berwarna. Bentuknya punya volume nyata dan bayangan jatuh tetapi proporsinya dilebih-lebihkan: tangan besar, senjata besar, sepatu bot besar. Warnanya condong ke jingga gurun dan biru langit, dengan keausan gambar tangan pada logam. Item langka dan bahaya mendapat warna mencolok. UI menyerupai panel komik dan stiker, dan kata tiruan bunyi boleh muncul. Hindari material realistis, permukaan mulus tanpa garis, dan kesuraman yang monoton."
+ },
+ "miniature-diorama": {
+  "name": "Diorama miniatur",
+  "prompt": "Seni game seperti miniatur di atas meja. Dilihat menyudut dari tempat tinggi atau secara isometrik, satu petak kecil berada utuh di tengah dengan ruang bersih di sekelilingnya. Rumah, pohon, dan jalan setapak disederhanakan tetapi dibuat halus, dengan sudut membulat dan material seperti kayu, plester, dan rumput tabur. Matahari hangat bertemu bayangan kontak yang lembut, dan sedikit blur tilt-shift membuatnya terasa kecil. Warnanya hangat dan alami tanpa kontras keras. Animasi meletakkan dan menumbuhkan terasa ringan dan kenyal. UI hemat dengan ikon membulat. Hindari perspektif seukuran manusia, realisme yang kumuh, dan suasana muram."
+ },
+ "painterly-3d": {
+  "name": "3D bernuansa lukisan",
+  "prompt": "Seni game 3D dengan permukaan lukisan. Tekstur diringkas menjadi sapuan dan bercak warna, detail hanya dipertahankan di titik fokus alih-alih mengejar material fotografis. Manusia dan bangunan berproporsi rancangan: tangan besar, wajah bersudut, jalanan tinggi yang miring. Cahayanya berarah dan ditata seperti lukisan minyak, dengan bayangan dingin dan terang hangat. Kejauhan mengurai menjadi bidang-bidang warna. Beberapa rona yang berkerabat menyatukan keseluruhan. UI bernuansa cetakan usang. Hindari realisme setingkat pemindaian, detail resolusi tinggi yang merata, dan garis tepi hitam."
+ },
+ "cinematic-realism": {
+  "name": "Realisme sinematik",
+  "prompt": "Seni game realistis bergaya sinematik. Materialnya meyakinkan: kulit manusia, kulit samak, lumpur, logam, dan tanah basah masing-masing punya kekasaran dan keausan yang tepat. Manusia berproporsi alami dengan ekspresi halus. Cahaya mengikuti sumber nyata dan waktu, dengan hamburan atmosfer, kabut volumetrik, dan eksposur alami. Pembingkaiannya seperti film, memakai oklusi latar depan, depth of field dangkal, dan pusat perhatian yang jelas. Color grading ditahan dengan hitam yang bersih, dan warna melayani suasana. UI minimal dan transparan. Hindari penajaman berlebih, kulit seperti plastik, lens flare terus-menerus, dan pencahayaan yang tidak masuk akal."
+ },
+ "muted-cinematic-3d": {
+  "name": "Cahaya panggung redam",
+  "prompt": "Seni game 3D berdesaturasi dengan pencahayaan seperti panggung. Bentuknya disederhanakan dan polos, hampir tanpa tekstur, dan sosok tidak berwajah jelas. Abu kebiruan, abu kehijauan, atau abu kecokelatan mendominasi, dengan satu aksen seperti baju merah atau satu lampu kuning. Seberkas cahaya menembus kabut dari atas atau samping untuk memperlihatkan sang pahlawan dan rute, dan sisanya tenggelam dalam gelap. Kamera berada di samping dan jauh, dan ruangnya luas serta sunyi. Cahaya berubah perlahan. UI nyaris tidak muncul. Hindari palet mencolok, pencahayaan rata, dan ornamen rumit."
+ },
+ "monochrome-dither-3d": {
+  "name": "3D dithering monokrom",
+  "prompt": "3D dithering monokrom. Seluruh gambar hanya memiliki dua warna, satu gelap dan satu terang, seperti layar komputer hitam-putih generasi awal. Setiap transisi nada berupa pola titik teratur atau blue noise tanpa abu-abu. Perspektifnya akurat, dan tepi serta belokan struktur digambar sebagai garis utuh yang jelas agar bentuk tetap terbaca di antara titik. Bidang gelap luas tetap pekat, dan polanya bertahan stabil tanpa berkedip. UI berupa huruf piksel 1-bit dan kotak bergaris tipis. Hindari warna ketiga, gradasi halus, dan noise yang terlalu rapat."
+ },
+ "luminous-layered-painting": {
+  "name": "Lanskap berlapis berpendar",
+  "prompt": "Lingkungan berlapis yang berpendar. Bingkai ranting nyaris hitam berada di depan, lapisan jalur yang jelas di tengah, dan beberapa lapisan lukisan dengan perspektif atmosfer di belakang. Sang pahlawan memancarkan cahaya dan menjadi titik paling terang, menyinari tanaman, spora, dan air di dekatnya. Warna bak mimpi dibangun di atas biru tua, toska, dan ungu dengan titik cahaya emas atau putih. Detailnya menyerupai ilustrasi halus bertepi lembut. Berkas cahaya, partikel melayang, dan kabut bergerak perlahan. UI berupa bentuk kecil berpendar. Hindari overexposure menyeluruh, warna datar yang keras, dan subjek yang tidak lebih terang daripada latarnya."
+ }
+}

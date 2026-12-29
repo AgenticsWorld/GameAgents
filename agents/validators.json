@@ -1,0 +1,99 @@
+{
+  "_doc": "产物路径 → 宿主机检 登记表(提交闸 services/runtime/commit_gate.py 在运行结束时按本次改动命中的条目执行)。cmd[0] 必须是仓库内脚本;占位符 {project} 是项目名。只登记只读、退出码 0=通过 的机检。",
+  "validators": [
+    {
+      "id": "dag_structure",
+      "paths": [
+        "runs/dag.json"
+      ],
+      "cmd": [
+        "services/runtime/dagcheck.py",
+        "--project",
+        "{project}"
+      ],
+      "timeout": 60
+    },
+    {
+      "id": "bible_skeleton_ok",
+      "paths": [
+        "bible/*.json",
+        "bible/*/index.json",
+        "bible/changelog.md"
+      ],
+      "cmd": [
+        "code/check_bible_skeleton.py",
+        "--project",
+        "{project}"
+      ],
+      "timeout": 120
+    },
+    {
+      "id": "scene_int_ext_match",
+      "paths": [
+        "bible/scenes/index.json"
+      ],
+      "cmd": [
+        "code/check_scene_int_ext.py",
+        "--project",
+        "{project}"
+      ],
+      "timeout": 60
+    },
+    {
+      "id": "game_systems",
+      "paths": [
+        "game/systems/*.json"
+      ],
+      "cmd": [
+        "code/webgame.py",
+        "systems",
+        "--project",
+        "{project}"
+      ],
+      "timeout": 60
+    },
+    {
+      "id": "game_data",
+      "paths": [
+        "game/systems/*.json",
+        "game/levels/**/*.json",
+        "game/narrative/*.json",
+        "game/app/data/**"
+      ],
+      "cmd": [
+        "code/webgame.py",
+        "data",
+        "--project",
+        "{project}"
+      ],
+      "timeout": 60
+    },
+    {
+      "id": "game_assets",
+      "paths": [
+        "game/assets/manifest.json",
+        "game/app/assets/**"
+      ],
+      "cmd": [
+        "code/webgame.py",
+        "assets",
+        "--project",
+        "{project}"
+      ],
+      "timeout": 120
+    },
+    {
+      "id": "game_code",
+      "paths": [
+        "game/app/**"
+      ],
+      "cmd": [
+        "code/webgame.py",
+        "check",
+        "--project",
+        "{project}"
+      ],
+      "timeout": 120
+    }
+  ]
+}

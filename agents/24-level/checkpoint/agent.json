@@ -1,0 +1,7 @@
+{
+  "writes": [
+    "game/levels/*/checkpoints.json",
+    "game/levels/save_schema.json",
+    "qa/defects/DEF-*.json"
+  ]
+}

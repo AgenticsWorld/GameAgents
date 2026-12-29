@@ -1,0 +1,7 @@
+{
+  "writes": [
+    "game/design/concept.md",
+    "game/design/gdd.md",
+    "qa/defects/DEF-*.json"
+  ]
+}

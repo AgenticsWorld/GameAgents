@@ -1,0 +1,17 @@
+# game_audio_v1 — 音频评分表
+rubric: game_audio_v1
+threshold: 80
+dimensions:
+  - name: 反馈清楚
+    weight: 35
+    check: 关键动作和危险一听就懂,且不只靠声音传达
+  - name: 风格统一
+    weight: 25
+    check: 乐器、质感、响度一致
+  - name: 技术质量
+    weight: 25
+    check: 循环无缝、无削波、无头部静音、体积合适
+  - name: 授权清楚
+    weight: 15
+    check: 来源与授权可用于发布
+feedback_required: true

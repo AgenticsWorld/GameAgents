@@ -1,0 +1,6 @@
+{
+  "writes": [
+    "game/bible/game_rule_bible.json",
+    "qa/defects/DEF-*.json"
+  ]
+}

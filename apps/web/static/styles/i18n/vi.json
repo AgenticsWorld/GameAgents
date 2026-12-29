@@ -1,0 +1,150 @@
+{
+ "pixel-3d-hybrid": {
+  "name": "Sprite pixel trong thế giới 3D",
+  "prompt": "Nhân vật pixel 2D đứng trong thế giới 3D. Nhân vật và đạo cụ là sprite sắc nét với cạnh pixel cứng; địa hình, công trình và mặt nước có chiều sâu thật với bề mặt phủ texture pixel. Độ sâu trường ảnh kiểu tilt-shift làm mờ tiền cảnh và viễn cảnh, giữ dải giữa sắc nét. Đèn ấm, ánh sáng thể tích, phản chiếu trên nước và hạt bụi trôi phủ lên sprite. Giao diện dùng khung kim loại mảnh và chữ có chân. Tránh làm nhòe pixel hoặc để mật độ pixel của sprite và cảnh lệch nhau quá xa."
+ },
+ "8bit-pixel": {
+  "name": "Pixel art phong cách 8-bit",
+  "prompt": "Pixel art theo tinh thần các máy console 8-bit. Tổng số màu rất ít, mỗi sprite ba hoặc bốn màu, cạnh bậc thang cứng và không khử răng cưa. Nhân vật nhỏ được nhận ra nhờ một đặc điểm lớn như mũ giáp, áo choàng hay vũ khí. Cảnh được ghép từ các ô gạch lặp lại trên nền đen hoặc đơn sắc với hoa văn xa đơn giản. Đổ bóng dùng một hai tông màu và chút dithering. Giao diện có chữ pixel đơn cách và thanh máu dạng ô; hiệu ứng là những hình nhỏ nhấp nháy trong vài khung hình. Tránh chuyển sắc, độ trong suốt, ánh sáng nhòe mềm và kết cấu quá mịn."
+ },
+ "monochrome-pixel": {
+  "name": "Pixel đen trắng chủ đạo",
+  "prompt": "Pixel art lấy đen trắng làm chủ đạo. Gần như mọi thứ là đen tuyền hoặc trắng tinh với cạnh pixel cứng và không có màu xám. Các mảng lớn và không gian âm tách nhân vật, bệ đứng và hậu cảnh; nhân vật thường là hình bóng trắng trên nền đen. Kết cấu tiết chế: vài chấm và vạch gợi gạch, cỏ và nước. Nhiều nhất một màu nhấn dành cho hiểm họa, vật phẩm hoặc vật thể tương tác được. Giao diện cũng là chữ pixel đen trắng. Tránh chuyển tiếp xám, dithering nhiễu và nhiều màu."
+ },
+ "16bit-pixel": {
+  "name": "Pixel art phong cách 16-bit",
+  "prompt": "Pixel art theo tinh thần các máy console 16-bit. Màu tươi và bão hòa, mỗi vật liệu có bốn đến sáu tông dựng khối tròn và điểm sáng rõ. Ô gạch tiền cảnh mang hoa văn đều đặn; phía sau, các lớp parallax hiện núi, mây, biển và thác nước. Nhân vật có đường viền sinh động và nhiều khung hình, chạy nhảy đầy độ nảy. Bầu trời có thể chuyển qua các dải màu phân bậc. Giao diện là chữ pixel màu có viền; hiệu ứng dùng ngôi sao sáng và vệt đuôi. Tránh chuyển sắc thật, làm mờ, bộ lọc phát sáng mềm và màu xỉn."
+ },
+ "detailed-pixel": {
+  "name": "Pixel art chi tiết dày đặc",
+  "prompt": "Pixel art chi tiết dày đặc. Những pixel nhỏ và nhiều được gom thành cụm tỉ mỉ để tả đá, vân gỗ, rêu, vải và kim loại. Tông màu phong phú, bóng đổ chuyển sắc độ, cạnh được khử răng cưa bằng tay ở chỗ cần thiết. Hậu cảnh được chăm chút như nhân vật, có phối cảnh khí quyển và ánh sáng cục bộ. Hoạt ảnh tinh tế, ngay cả động tác chờ cũng có sức nặng. Chi tiết giảm bớt quanh chủ thể để dễ nhìn. Giao diện là hoa văn pixel chạm khắc tinh xảo. Tránh vết bẩn do phóng thu tự động, lẫn lộn kích thước pixel và bộ lọc làm mờ."
+ },
+ "luminous-pixel": {
+  "name": "Pixel phát sáng tương phản cao",
+  "prompt": "Pixel art phát sáng tương phản cao. Màu đỏ cánh sen, xanh lơ và cam tươi tỏa sáng như nguồn đèn giữa những mảng phẳng lớn xanh đậm và tím. Pixel giữ cạnh cứng và hình khối đơn giản, quanh mép phát sáng có quầng mềm. Dải sáng dẫn mắt và chỉ đường, phế tích khổng lồ hoặc bóng thành phố khiến người hùng trông nhỏ bé. Nhân vật ít chi tiết, được nhận ra qua một chiếc áo choàng hoặc vũ khí rực màu. Giao diện tối giản và phát sáng; hiệu ứng là lưỡi sáng sắc gọn và dư ảnh màu. Tránh chỗ nào cũng sáng, tông trung đục bẩn và kết cấu tả thực."
+ },
+ "topdown-tile-pixel": {
+  "name": "Pixel ô gạch nhìn từ trên",
+  "prompt": "Pixel art dạng ô gạch nhìn từ trên xuống. Mặt đất được nhìn từ trên cao, còn người, cây và nhà lộ mặt trước, tất cả trên cùng một lưới ô. Cỏ, đường đất, bờ nước và bậc thềm nối liền mạch nhờ ô chuyển tiếp. Độ cao được thể hiện qua vách đá, bậc thang và che khuất, mỗi vật có một bóng nhỏ dưới chân. Màu sắc tươi mát, mùa hoặc thời điểm trong ngày đổi cả bảng màu. Khu vực đi lại được giữ gọn sạch; vật phẩm và lối vào nổi bật. Giao diện dùng khung gỗ hoặc túi đồ dạng lưới. Tránh phối cảnh điểm tụ, đặt lệch lưới và nền đất nhiễu."
+ },
+ "coarse-pixel": {
+  "name": "Pixel thô tối giản",
+  "prompt": "Pixel art thô và tối giản. Pixel rất to: một người chỉ cao chừng hơn chục ô, không có mặt, được nhận ra qua tư thế và một hai màu. Cảnh chỉ vẽ những đường viền và mảng màu cần thiết, để lại nhiều khoảng đen hoặc trống cho người chơi tưởng tượng. Mỗi hình dùng ba đến sáu màu với ranh giới sáng tối dứt khoát. Không khí đến từ bố cục, đốm sáng và chuyển động chậm. Giao diện là chữ pixel lớn và hộp đơn giản. Tránh thêm chi tiết nhỏ, trộn yếu tố độ phân giải cao và mọi kiểu làm mượt."
+ },
+ "expressionist-painting": {
+  "name": "Tranh biểu hiện",
+  "prompt": "Đồ họa game mang chất liệu tranh sơn dầu trường phái biểu hiện. Nét cọ có hướng rõ rệt, lớp sơn dày mỏng không đều, các mảng màu vỡ mép cài vào nhau. Màu nóng và lạnh va đập, tách khỏi tự nhiên để truyền tải cảm xúc; màu da có thể pha xanh mòng két, vàng đất và tím xỉn. Khuôn mặt bị bóp méo có chọn lọc, trong khi mắt, tay và vật thể tương tác được vẫn rõ ràng, còn hậu cảnh phụ tan vào nét cọ. Nhân vật, công trình, đạo cụ và khung giao diện dùng chung một bề mặt sơn, hiệu ứng trông như những nét cọ quăng ra. Tránh chất nhựa bóng, đường viền máy móc và bộ lọc sơn dầu phủ đồng loạt."
+ },
+ "bold-comic-illustration": {
+  "name": "Truyện tranh tương phản mạnh",
+  "prompt": "Đồ họa game truyện tranh đi mực bằng tay, tương phản cao. Đường viền đậm với độ dày biến đổi, những mảng đen tuyền lớn giữ vùng tối, ranh giới sáng tối sắc cạnh. Màu nền trầm được thắp sáng bằng đỏ, vàng kim và xanh ngọc lục bảo bão hòa trên nhân vật và mối nguy. Cơ thể phóng đại với hình bóng nhận ra ngay; công trình và đạo cụ cũng góc cạnh và cầu kỳ tương tự. Giao diện dùng khung dày và biểu tượng đậm; hiệu ứng là những mảng màu và đường cung sắc nét. Tránh chuyển sắc đục màu, nét mảnh yếu và texture tả thực."
+ },
+ "watercolor-wash": {
+  "name": "Màu nước loang",
+  "prompt": "Đồ họa game vẽ màu nước. Màu trong được chồng từng lớp, có vệt nước đọng, mép loang tự nhiên và thớ giấy lộ qua. Những khoảng giấy trắng lớn là một phần của bố cục, chỉ vài nét mực mảnh giữ lấy chủ thể. Bảng màu dịu biến tấu một hai sắc chủ đạo trong mỗi cảnh, thêm một điểm bão hòa hơn ở trọng tâm. Hình bóng nhân vật đơn giản nổi bật trên vùng trắng hoặc nhạt màu. Giao diện nhẹ nhàng; chuyển cảnh và hiệu ứng lan ra như màu trên giấy ướt. Tránh viền đen nặng nề, tô phẳng đều và bóng đổ gắt."
+ },
+ "illuminated-manuscript": {
+  "name": "Tranh thủ bản trung cổ",
+  "prompt": "Đồ họa game theo lối thủ bản trang trí thời trung cổ. Bố cục như trang sách với không gian phẳng, người và công trình đặt cạnh nhau không theo phối cảnh. Nét mực rõ bao lấy các màu khoáng tô phẳng: đỏ son, xanh ultramarine, xanh gỉ đồng và vàng đất, dát vàng lá ở trọng tâm. Dây leo cuộn, thú nhỏ và chữ cái đầu trang trí đóng khung tờ giấy da cũ ố vết và sờn mòn. Chữ viết là một phần của tranh. Giao diện trở thành lề trang, thẻ đánh dấu và lời chú, chuyển động như hình vẽ sống dậy. Tránh phối cảnh hiện đại, chuyển sắc mềm và dựng hình 3D."
+ },
+ "rubber-hose-animation": {
+  "name": "Hoạt hình tay chân ống mềm",
+  "prompt": "Hoạt hình kiểu ống cao su của thập niên 1930. Nhân vật có đầu và thân tròn, tay chân như ống mềm không khớp, găng tay trắng và mắt đen khuyết hình miếng bánh. Chuyển động co giãn, ép dẹt và nảy theo nhịp. Nhân vật dùng nét mực đều và màu tô phẳng trên phông nền màu nước dịu. Màu sắc ngả về phim cũ hoặc đen trắng thuần, có hạt nhiễu, vết xước và rung nhẹ. Giao diện dùng tiêu đề vẽ tay cổ điển và khung tròn. Tránh giải phẫu tả thực, chuyển sắc kỹ thuật số hiện đại và chuyển động cứng nhắc."
+ },
+ "pencil-hatching": {
+  "name": "Vẽ chì gạch nét",
+  "prompt": "Đồ họa game vẽ bằng bút chì. Hình khối và bóng được dựng bằng nét gạch bóng đi theo cấu trúc, càng tối càng dày. Thớ giấy, hạt than chì, vết nhòe và đường viền không khép kín vẫn hiện rõ. Màu giới hạn trong thang xám hoặc xám nâu, cùng lắm thêm một màu nhấn thật nhạt. Nguồn sáng rõ ràng và vùng sáng là giấy để trắng. Nhân vật và vật thể tương tác được có viền đậm hơn, hậu cảnh nét lỏng hơn. Giao diện trông như ghi chú viết tay trong sổ ký họa. Tránh chuyển sắc mượt, mảng tô đặc và nét vector sạch."
+ },
+ "gothic-contour": {
+  "name": "Nét viền trang trí Gothic",
+  "prompt": "Tranh nét trang trí kiểu Gothic. Nhân vật có đường viền gọn và ngũ quan tối giản, thường là mặt nhợt trên thân sẫm, nhìn rõ ngay cả khi rất nhỏ. Môi trường phủ đầy dây leo xoắn, vòm nhọn, sắt uốn và những đường cong hữu cơ như vỏ sò. Tiền cảnh là hình bóng gần như đen, trung cảnh rõ ràng, viễn cảnh mờ dần từng lớp vào ánh sáng sương. Xanh xám, xanh lục đậm hoặc tím sẫm chiếm chủ đạo, một quầng sáng dịu dẫn mắt nhìn. Giao diện dùng viền sắt uốn thanh mảnh. Tránh màu bão hòa vương vãi, kết cấu tả thực và chi tiết rõ đều khắp nơi."
+ },
+ "lush-painted-worlds": {
+  "name": "Fantasy vẽ tay dày màu",
+  "prompt": "Đồ họa game fantasy vẽ tay đậm đà. Màu đục được chồng thành lớp với nét cọ lộ rõ từng chỗ và khối hình mạch lạc. Màu sắc phong phú: sáng ấm, bóng lạnh, sắc độ biến chuyển tinh tế trên cây cỏ, đá và vải. Cảnh dày đặc chi tiết nhưng được xếp theo mức độ quan trọng, khoảng quanh lối đi và nhân vật thoáng hơn. Hình dáng hơi phóng đại, mép mang chất hội họa và ít nét đen. Giao diện giống biển gỗ vẽ và cuộn giấy; hiệu ứng trông như bột màu phát sáng. Tránh texture ảnh chụp, một tông màu phủ toàn bộ và ánh sáng đều phẳng."
+ },
+ "decorative-storybook": {
+  "name": "Minh họa sách tranh trang trí",
+  "prompt": "Minh họa sách tranh đậm tính trang trí. Đường nét mềm và tròn; lá, hoa, ngói và vải trở thành các hoa văn lặp lại. Không gian được tạo từ những lớp phẳng xếp chồng như sách pop-up, cây cối vươn vào đóng khung khung hình. Màu nền dịu, độ bão hòa thấp đi cùng vài điểm nhấn tươi sáng, nét vẽ mang chút cảm giác giấy. Nhân vật có tỉ lệ đáng yêu và gương mặt đơn giản, thân thiện. Giao diện trông như nhãn vẽ tay, miếng vải đắp và viền hoa lá. Tránh phối cảnh tả thực, ánh sáng gắt và công nghệ lạnh lẽo."
+ },
+ "classical-painting-collage": {
+  "name": "Cắt ghép tranh cổ điển",
+  "prompt": "Đồ họa game cắt ghép từ tranh sơn dầu cổ điển. Nhân vật, công trình và bầu trời như được cắt từ nhiều bức tranh Phục Hưng khác nhau rồi ghép lại, giữ nguyên lớp vecni ngả ấm, vết rạn và nét cọ tinh tế. Mép cắt vẫn lộ ra, tỉ lệ và hướng sáng có thể lệch đôi chút để tạo nét hài phi lý. Nhân vật cử động như rối giấy với các khớp rời. Nâu, vàng đất, xanh lục đậm và đỏ sẫm gắn kết mọi thứ. Giao diện dùng khung tranh, bảng tên và kiểu chữ cổ. Tư liệu nguồn phải là tác phẩm gốc tự tạo hoặc thuộc phạm vi công cộng. Tránh dựng tả thực đồ vật hiện đại và chuyển động 3D mượt mà."
+ },
+ "detailed-doodle": {
+  "name": "Doodle nét mảnh",
+  "prompt": "Tranh doodle vẽ tay nét mảnh. Mọi thứ được vẽ bằng nét đen mảnh, độ dày đều, hơi run, tô rất ít hoặc không tô, trên giấy trắng hoặc một màu nhạt. Khung hình chật kín người, nhà, cây và sự việc tí hon, nhìn từ trên xuống hoặc đặt cạnh nhau, nên chỗ nào cũng đáng ngắm. Hầu như không có bóng đổ hay khối. Mục tiêu nổi bật nhờ hình dạng đặc trưng, một mảng màu phẳng có thể đánh dấu trọng tâm. Giao diện cũng là khung dây vẽ tay. Tránh ánh sáng tả thực, viền đậm và khoảng trống lớn."
+ },
+ "black-figure-pottery": {
+  "name": "Gốm hình đen",
+  "prompt": "Đồ họa game theo phong cách gốm hình đen Hy Lạp cổ đại. Người, thú và công trình là hình bóng đen đặc với những nét khắc mảnh thể hiện cơ bắp, nếp vải và áo giáp. Nền màu cam đất nung, chỉ thêm đen, kem và đỏ sẫm. Nhân vật chủ yếu ở góc nghiêng với động tác khoáng đạt, sắp xếp dọc theo các dải ngang. Hoa văn hồi văn, lá cọ và sóng nước phân chia bức hình. Bề mặt có men rạn, vết sứt và hạt đất sét. Giao diện nằm trong dải hoa văn và huy hiệu tròn. Tránh chiều sâu phối cảnh, ánh sáng chuyển sắc và màu thừa."
+ },
+ "heavy-ink-shadows": {
+  "name": "Mực đậm bóng tối",
+  "prompt": "Đồ họa game với mực đậm và bóng tối dày. Những mảng đen tuyền lớn nuốt mất một nửa mỗi hình khối, hốc mắt và nếp gấp chìm thẳng vào tối. Đường viền thô ráp, không đều, có gạch bóng và nét cọ khô ở mép bóng. Màu tiết chế gồm vàng đất, xám sắt và xanh bẩn; chỉ ánh lửa, máu hay hiểm họa mới rực lên. Ánh sáng hắt từ dưới thấp hoặc một bên trong những không gian chật chội, ngột ngạt. Nhân vật mệt mỏi, phong trần với hình bóng nặng trịch. Giao diện trông như sắt cũ và giấy cháy sém. Tránh ánh sáng đều rực rỡ, hình tròn dễ thương và nét mảnh sạch."
+ },
+ "paper-craft": {
+  "name": "Giấy gấp & thủ công giấy",
+  "prompt": "Đồ họa game dựng từ giấy gấp và cắt. Mọi thứ đều là tờ giấy có độ dày, nên nếp gấp, vết cắt, khe cài và mép giấy trắng hiện rõ. Cảnh vận hành như sách pop-up, các lớp đứng nối sau nhau với bóng đổ mềm ở giữa. Giấy có thớ sợi và màu nhuộm phẳng trầm nhã, đôi khi điểm giấy washi có hoa văn. Nhân vật là những hình khối gấp nhỏ, di chuyển bằng cách lật, mở ra và trượt. Giao diện trông như thẻ giấy và phong bì. Tránh nhựa bóng, thân thể hữu cơ uốn mềm và đồ họa phẳng không có độ dày."
+ },
+ "layered-silhouette": {
+  "name": "Bóng hình nhiều lớp",
+  "prompt": "Đồ họa game bóng hình nhiều lớp. Tiền cảnh, nhân vật và máy móc là những hình đen đặc chỉ được diễn tả bằng đường viền. Phía sau, các lớp xa đi từ tối đến sáng, càng xa càng sáng và nhòe, như sương sớm hay hoàng hôn. Màu gần như đơn sắc hoặc một sắc chuyển độ. Mỗi nhân vật giữ nhiều nhất một hai điểm sáng, chẳng hạn đôi mắt. Hình nguy hiểm thì nhọn sắc, hình an toàn thì bo tròn. Hạt nhiễu nhẹ và tối góc hoàn thiện khung hình. Giao diện tối giản. Tránh chi tiết bên trong bóng hình, độ sáng giữa các lớp giống nhau và màu lạc lõng."
+ },
+ "minimal-geometric": {
+  "name": "Mảng màu hình học tối giản",
+  "prompt": "Mảng màu hình học tối giản. Nhân vật, bệ đứng và chướng ngại là hình chữ nhật, hình tròn và tam giác với cạnh gọn, không texture hay viền. Mỗi cảnh dùng ba đến năm màu, sắc độ và độ sáng cho biết chức năng. Khoảng trống lớn cùng tỉ lệ và khoảng cách căn chỉnh chặt chẽ tạo trật tự, một bóng đổ xiên dài có thể thêm không gian. Cá tính đến từ kích thước, màu sắc và nhịp chuyển động chứ không phải gương mặt. Giao diện chỉ là chữ không chân đơn giản. Tránh chi tiết trang trí, ánh sáng tả thực và màu thừa."
+ },
+ "neon-vector": {
+  "name": "Đồ họa vector neon",
+  "prompt": "Đồ họa neon kiểu vector. Trên nền gần như đen, vật thể chỉ được vẽ bằng đường phát sáng và để rỗng bên trong. Nét mảnh, sáng, có quầng ngoài; xanh lơ, đỏ cánh sen, xanh chanh và cam mỗi màu đại diện cho một loại đối tượng. Hậu cảnh là lưới mịn gợn sóng theo va chạm. Hình dạng là những tổ hợp trừu tượng của hình thoi, vòng tròn và ngôi sao. Vụ nổ tung thành vô số hạt sáng và vệt đuôi, nhưng người chơi vẫn sáng nhất. Giao diện là chữ mảnh phát sáng và đồng hồ đo khung dây. Tránh mảng tô đặc, vật liệu tả thực và hiệu ứng bloom nhấn chìm đường nét."
+ },
+ "faceted-low-poly": {
+  "name": "Low-poly vát mặt",
+  "prompt": "Đồ họa game 3D low-poly vát mặt. Mô hình được dựng từ những tam giác và mặt phẳng nhìn thấy rõ, mỗi mặt một màu, đổ bóng phẳng, không texture chi tiết. Hình khối tiết chế: núi, tán cây và nhân vật được giản lược thành vài khối lớn. Màu sạch tạo sáng tối theo hướng của mặt, sương mù cùng bầu trời chuyển sắc tách lớp phía xa. Ánh sáng mềm và bóng đổ có màu. Giao diện đơn giản với biểu tượng hình học vát mặt. Tránh pháp tuyến làm mượt, vật liệu tả thực và chi tiết nhỏ rối rắm."
+ },
+ "sculpted-clay": {
+  "name": "Đất sét nặn & stop-motion",
+  "prompt": "Đất sét nặn tay mang cảm giác hoạt hình stop-motion. Bề mặt hiện dấu vân tay, vết lõm và đường ghép không đều; đường nét hơi xiêu vẹo, góc cạnh bo tù. Màu trông như đất sét nặn thật, bão hòa nhưng không bóng, lẫn vài vệt pha màu. Bối cảnh giống sân khấu nhỏ trên mặt bàn, được chiếu bằng một hai đèn dịu tạo bóng đổ và che khuất chân thực. Nhân vật kỳ quặc mà đáng yêu, chuyển động giật theo từng khung hình. Thành phần giao diện trông như được nặn hoặc cắt bằng tay. Tránh bề mặt trơn hoàn hảo, phản chiếu kim loại và chuyển động nội suy mượt mà."
+ },
+ "voxel-worlds": {
+  "name": "Thế giới voxel",
+  "prompt": "Thế giới 3D dựng từ voxel. Mọi thứ được xếp từ những khối lập phương nhỏ cùng một kích thước, nên đường cong và mặt dốc thành bậc thang với cạnh sắc. Chi tiết đến từ thay đổi màu và khối khuyết, không phải texture. Hình khối chắc nịch, dễ đọc, trông như có thể phá vỡ hoặc xây dựng. Ánh sáng khá chân thực, với che khuất mềm, ánh sáng thể tích, khối phát sáng và phản chiếu ướt tương phản với những khối đơn giản. Giao diện dùng biểu tượng vuông vức. Tránh đường cong mượt, lẫn lộn kích thước khối và texture tả thực độ phân giải cao."
+ },
+ "low-resolution-3d": {
+  "name": "3D retro độ phân giải thấp",
+  "prompt": "Đồ họa game 3D mang cảm giác của các máy console đời đầu. Mô hình ít đa giác, đường viền góc cạnh rõ, texture độ phân giải thấp lộ pixel. Toàn bộ hình được xuất ở độ phân giải thấp, có dithering màu, răng cưa nhẹ và đường quét. Máy quay thường cố định hoặc nhìn chếch từ trên, sương mù hay bóng tối chặn tầm xa. Ánh sáng có thể hiện đại hơn: chùm đèn pin, đèn cảnh báo đỏ, bóng đổ gắt. Màu xám lạnh kèm một màu nhấn. Giao diện dùng chữ pixel màu xanh lục hoặc đỏ của màn hình cũ. Tránh texture HD, mô hình mượt và khử răng cưa sạch."
+ },
+ "anime-cel-3d": {
+  "name": "3D cel shading kiểu anime",
+  "prompt": "Đồ họa game 3D trông như hoạt hình vẽ tay. Mô hình dùng hai hoặc ba tông bóng cạnh cứng, hình dạng bóng được thiết kế chứ không phó mặc cho pháp tuyến thô. Độ dày đường viền được kiểm soát, có nét trong ở tóc, mắt và nếp gấp. Màu da và trang phục tươi rõ, điểm sáng là những hình gọn sạch. Máy quay phóng đại phối cảnh, chuyển động ngưng ở tư thế chính, đòn đánh có vạch tốc độ và chớp trắng. Hậu cảnh có thể giàu chất hội họa hơn nhưng chung màu ánh sáng. Giao diện táo bạo, nghiêng, kiểu chữ mạnh. Tránh bóng chuyển sắc mềm, da tả thực và chuyển động đều tốc độ."
+ },
+ "inked-comic-3d": {
+  "name": "3D truyện tranh đi mực",
+  "prompt": "Đồ họa game 3D kiểu truyện tranh đi mực. Mô hình có viền đen dày, texture được vẽ bằng nét khắc, vết xước, gạch bóng và chấm mực như một trang truyện tranh lên màu. Hình khối có thể tích và bóng đổ thật nhưng tỉ lệ phóng đại: tay to, súng to, ủng to. Màu ngả về cam sa mạc và xanh da trời, kim loại có vết mòn vẽ tay. Vật phẩm hiếm và hiểm họa mang màu chói. Giao diện giống khung truyện và nhãn dán, có thể xuất hiện chữ tượng thanh. Tránh vật liệu tả thực, bề mặt trơn không nét và đơn điệu xỉn màu."
+ },
+ "miniature-diorama": {
+  "name": "Sa bàn thu nhỏ",
+  "prompt": "Đồ họa game như mô hình thu nhỏ trên bàn. Nhìn chếch từ trên cao hoặc theo góc isometric, một mảnh đất nhỏ nằm trọn giữa khung hình với khoảng trống sạch xung quanh. Nhà, cây và lối đi được giản lược nhưng làm tinh xảo, góc bo tròn, chất liệu như gỗ, thạch cao và cỏ rắc. Nắng ấm đi cùng bóng tiếp xúc mềm, chút mờ tilt-shift khiến mọi thứ trông bé xinh. Màu ấm và tự nhiên, không tương phản gắt. Hoạt ảnh đặt xuống và lớn lên nhẹ nhàng, đàn hồi. Giao diện thưa thớt với biểu tượng bo tròn. Tránh phối cảnh tầm người, tả thực bụi bặm và không khí u ám."
+ },
+ "painterly-3d": {
+  "name": "3D chất hội họa",
+  "prompt": "Đồ họa game 3D với bề mặt vẽ tay. Texture được khái quát thành nét cọ và mảng màu, chỉ giữ chi tiết ở trọng tâm thay vì chạy theo chất liệu như ảnh chụp. Người và công trình có tỉ lệ được thiết kế: bàn tay to, mặt góc cạnh, phố cao nghiêng ngả. Ánh sáng có hướng và được sắp đặt như tranh sơn dầu, bóng lạnh và vùng sáng ấm. Phía xa tan dần thành các mảng màu. Vài sắc độ gần nhau thống nhất toàn bộ. Giao diện mang cảm giác ấn phẩm cũ sờn. Tránh độ thực như quét 3D, chi tiết độ phân giải cao dàn đều và viền đen."
+ },
+ "cinematic-realism": {
+  "name": "Tả thực điện ảnh",
+  "prompt": "Đồ họa game tả thực kiểu điện ảnh. Vật liệu đáng tin: da người, da thuộc, bùn, kim loại và mặt đất ướt đều có độ nhám và hao mòn đúng mực. Con người có tỉ lệ tự nhiên và biểu cảm tinh tế. Ánh sáng theo nguồn thật và thời điểm trong ngày, có tán xạ khí quyển, sương thể tích và phơi sáng tự nhiên. Khung hình mang chất phim, dùng tiền cảnh che khuất, độ sâu trường ảnh nông và trọng tâm rõ ràng. Chỉnh màu tiết chế với vùng đen sạch, màu sắc phục vụ cảm xúc. Giao diện tối giản và trong suốt. Tránh làm nét quá đà, da nhựa, lóa ống kính liên tục và ánh sáng phi lý."
+ },
+ "muted-cinematic-3d": {
+  "name": "Ánh sáng sân khấu trầm",
+  "prompt": "Đồ họa game 3D giảm bão hòa, chiếu sáng như sân khấu. Hình khối giản lược, mộc mạc, gần như không có texture, nhân vật không có nét mặt rõ. Xanh xám, lục xám hoặc nâu xám chiếm chủ đạo, chỉ một màu nhấn như chiếc áo đỏ hay một ngọn đèn vàng. Một luồng sáng xuyên sương từ trên hoặc bên cạnh để lộ người hùng và lối đi, phần còn lại chìm trong tối. Máy quay nhìn ngang và ở xa, không gian mênh mông, tĩnh lặng. Ánh sáng thay đổi chậm. Giao diện hầu như không xuất hiện. Tránh bảng màu rực rỡ, ánh sáng đều và trang trí cầu kỳ."
+ },
+ "monochrome-dither-3d": {
+  "name": "3D dithering đơn sắc",
+  "prompt": "3D dithering đơn sắc. Toàn bộ hình chỉ có hai màu, một tối một sáng, như màn hình máy tính đen trắng đời đầu. Mọi chuyển tiếp sắc độ là mẫu chấm có trật tự hoặc nhiễu xanh, không có màu xám. Phối cảnh chính xác, cạnh và chỗ chuyển cấu trúc được vẽ bằng đường liền rõ ràng để hình khối không bị chấm nuốt mất. Mảng tối lớn giữ đặc, mẫu chấm đứng yên ổn định, không nhấp nháy. Giao diện là chữ pixel 1-bit và hộp viền mảnh. Tránh màu thứ ba, chuyển sắc mượt và nhiễu quá dày."
+ },
+ "luminous-layered-painting": {
+  "name": "Cảnh vẽ nhiều lớp phát sáng",
+  "prompt": "Môi trường nhiều lớp phát sáng. Phía trước là khung cành lá gần như đen, giữa là lớp đi lại được rõ ràng, phía sau là nhiều lớp tranh vẽ có phối cảnh khí quyển. Người hùng tự phát sáng và là điểm sáng nhất, soi rọi cây cỏ, bào tử và mặt nước gần đó. Màu sắc mộng ảo dựng trên nền xanh đậm, xanh mòng két và tím, điểm các đốm sáng vàng hoặc trắng. Chi tiết giống tranh minh họa tinh xảo với cạnh mềm. Tia sáng, hạt lơ lửng và sương trôi chậm rãi. Giao diện là những hình nhỏ phát sáng. Tránh cháy sáng toàn cảnh, mảng tô phẳng cứng và chủ thể không sáng hơn hậu cảnh."
+ }
+}

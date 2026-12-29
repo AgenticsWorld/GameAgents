@@ -1,0 +1,7 @@
+{
+  "writes": [
+    "qa/defects/DEF-*-*.json",
+    "qa/reports/*.json",
+    "game/narrative/adaptation_constraints.json"
+  ]
+}

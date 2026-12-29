@@ -1,0 +1,7 @@
+{
+  "writes": [
+    "game/app/data/dialogue.json",
+    "game/app/src/dialogue/**",
+    "qa/defects/DEF-*.json"
+  ]
+}

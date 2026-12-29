@@ -1,0 +1,17 @@
+# game_balance_v1 — 数值平衡评分表
+rubric: game_balance_v1
+threshold: 80
+dimensions:
+  - name: 证据
+    weight: 35
+    check: 结论来自可复现的模拟或计算,假设写明
+  - name: 目标明确
+    weight: 25
+    check: 有可检验的目标区间,结论逐项对照
+  - name: 选择有意义
+    weight: 25
+    check: 没有永远最优或永远没用的选项
+  - name: 改动克制
+    weight: 15
+    check: 改动最小且可追溯
+feedback_required: true

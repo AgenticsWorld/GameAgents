@@ -1,0 +1,6 @@
+{
+  "writes": [
+    "game/audio/music_states.json",
+    "qa/defects/DEF-*.json"
+  ]
+}

@@ -1,0 +1,150 @@
+{
+ "pixel-3d-hybrid": {
+  "name": "Pixel sprites in 3D worlds",
+  "prompt": "2D pixel characters standing in a 3D world. Characters and props are crisp sprites with hard pixel edges; terrain, buildings and water have real depth and pixel-textured surfaces. A tilt-shift depth of field blurs foreground and distance and keeps a sharp middle band. Warm lamps, volumetric light, water reflections and drifting motes fall on the sprites. UI uses thin metallic frames and serif type. Avoid smearing the pixels or letting sprite and scene pixel density drift apart."
+ },
+ "8bit-pixel": {
+  "name": "8-bit-inspired pixel art",
+  "prompt": "Pixel art in the spirit of 8-bit consoles. Very few colours overall, three or four per sprite, with hard stepped edges and no anti-aliasing. Small characters are recognised by one big feature such as a helmet, cape or weapon. Scenes are built from repeating tiles over black or single-colour backgrounds with simple distant patterns. Shading uses one or two tones and a little dithering. UI has monospaced pixel type and block health bars; effects are small shapes flickering for a few frames. Avoid gradients, transparency, soft glow and overly fine texture."
+ },
+ "monochrome-pixel": {
+  "name": "Monochrome-led pixel art",
+  "prompt": "Pixel art led by black and white. Almost everything is pure black or pure white with hard pixel edges and no greys. Large areas and negative space separate character, platforms and background; the character is usually a white silhouette on black. Texture is restrained: a few dots and lines suggest brick, grass and water. At most one accent colour is reserved for danger, items or interactive objects. UI is black-and-white pixel type as well. Avoid grey transitions, noisy dithering and multiple colours."
+ },
+ "16bit-pixel": {
+  "name": "16-bit-inspired pixel art",
+  "prompt": "Pixel art in the spirit of 16-bit consoles. Bright saturated colour, with four to six tones per material modelling round volume and clear highlights. Foreground tiles carry regular patterns; behind them parallax layers show mountains, clouds, sea and waterfalls. Characters have lively outlines and many frames, with springy runs and jumps. Skies may step through colour bands. UI is outlined coloured pixel type; effects use bright stars and trails. Avoid true gradients, blur, soft glow filters and dull colour."
+ },
+ "detailed-pixel": {
+  "name": "Densely detailed pixel art",
+  "prompt": "Densely detailed pixel art. Small, plentiful pixels are grouped into careful clusters that describe stone, wood grain, moss, cloth and metal. Tones are rich, shadows shift in hue, and edges are anti-aliased by hand where it helps. Backgrounds get as much care as characters, with aerial perspective and local light. Animation is fine, and even idle motion has weight. Detail eases off around the subject so it stays readable. UI is finely carved pixel ornament. Avoid dirt from automatic scaling, mixed pixel sizes and blur filters."
+ },
+ "luminous-pixel": {
+  "name": "Luminous high-contrast pixel art",
+  "prompt": "Luminous high-contrast pixel art. Magenta, cyan and bright orange shine like light sources inside large flat areas of deep blue and violet. Pixels stay hard-edged and forms simple, with a soft halo around glowing edges. Bright bands lead the eye and the route, and giant ruins or city silhouettes make the hero look small. Characters have little detail and are known by one bright cape or weapon. UI is minimal and glowing; effects are crisp light blades and colour afterimages. Avoid brightness everywhere, muddy mid-tones and realistic texture."
+ },
+ "topdown-tile-pixel": {
+  "name": "Top-down tile-based pixel art",
+  "prompt": "Top-down tile-based pixel art. Ground is seen from above while people, trees and houses show their fronts, all on one tile grid. Grass, dirt paths, shores and steps join seamlessly with transition tiles. Height is told by cliff faces, steps and overlap, and each object has a small shadow at its base. Colours are fresh, and season or time of day shifts the whole palette. Walkable areas stay clean; items and entrances stand out. UI uses wooden frames or grid inventories. Avoid vanishing-point perspective, off-grid placement and noisy ground."
+ },
+ "coarse-pixel": {
+  "name": "Coarse minimal pixel art",
+  "prompt": "Coarse, minimal pixel art. Pixels are large: a person is only a dozen or so cells tall, faceless, and known by posture and one or two colours. Scenes draw only necessary outlines and colour blocks, leaving much black or empty for the player to imagine. Each picture uses three to six colours with direct light-dark divisions. Mood comes from composition, patches of light and slow movement. UI is large pixel type and plain boxes. Avoid adding small detail, mixing in high-resolution elements and any smoothing."
+ },
+ "expressionist-painting": {
+  "name": "Expressionist painting",
+  "prompt": "Game art with the texture of expressionist oil painting. Directional brushwork, uneven paint thickness, and broken-edged colour masses that lock into each other. Warm and cool colours clash away from nature to carry mood; skin may hold teal, ochre and dull violet. Faces are selectively distorted, while eyes, hands and interactive objects stay clear and minor background dissolves into strokes. Characters, buildings, props and UI frames share one paint surface, and effects read as flung strokes. Avoid glossy plastic, mechanical outlines and a blanket oil filter."
+ },
+ "bold-comic-illustration": {
+  "name": "Bold comic illustration",
+  "prompt": "High-contrast hand-inked comic game art. Strong outlines of varying weight, large pure blacks holding the shadows, and hard edges between light and dark. Deep base colours lit by saturated red, gold and emerald on characters and hazards. Exaggerated bodies with instantly readable silhouettes; buildings and props are equally angular and ornate. UI uses heavy frames and bold icons; effects are sharp colour shapes and arcs. Avoid muddy gradients, thin weak lines and realistic textures."
+ },
+ "watercolor-wash": {
+  "name": "Watercolor washes",
+  "prompt": "Watercolour game art. Transparent colour builds in layers, with water stains, natural bleeding at the edges and paper grain showing through. Large areas of bare paper are part of the composition, and only a few fine ink lines hold the subject. A gentle palette varies one or two main hues per scene, with a more saturated touch at the focus. Simple character silhouettes stand out against white or pale areas. UI is light; transitions and effects spread like paint on wet paper. Avoid heavy black outlines, even flat fills and hard shadows."
+ },
+ "illuminated-manuscript": {
+  "name": "Illuminated manuscript illustration",
+  "prompt": "Game art in the manner of a medieval illuminated manuscript. Compositions sit like book pages with flat space, figures and buildings laid side by side without perspective. Clear ink lines hold flat mineral colours: vermilion, ultramarine, verdigris and ochre, with gold leaf at the focus. Vine scrolls, small beasts and decorated initials frame aged parchment with stains and wear. Lettering is part of the picture. UI becomes margins, bookmarks and annotations, and motion looks like a drawing coming alive. Avoid modern perspective, soft gradients and 3D rendering."
+ },
+ "rubber-hose-animation": {
+  "name": "Rubber-hose animation",
+  "prompt": "Rubber-hose animation of the 1930s. Characters have round heads and bodies, jointless hose limbs, white gloves and black pie-cut eyes. Motion stretches, squashes and bounces to a beat. Characters use even ink lines and flat fills over soft watercolour backdrops. Colour leans to old film stock or plain black and white, with grain, scratches and slight jitter. UI uses vintage hand-lettered titles and round frames. Avoid realistic anatomy, modern digital gradients and stiff movement."
+ },
+ "pencil-hatching": {
+  "name": "Pencil and hatched drawing",
+  "prompt": "Pencil-drawn game art. Form and shadow are built from hatching that follows the structure and grows denser as it darkens. Paper grain, graphite specks, smudges and unclosed outlines stay visible. Colour is limited to greys or brown-greys, with at most one faint accent. The light source is clear and highlights are bare paper. Characters and interactive objects have heavier outlines and backgrounds looser lines. UI looks like handwritten sketchbook notes. Avoid smooth gradients, solid fills and clean vector lines."
+ },
+ "gothic-contour": {
+  "name": "Gothic ornamental linework",
+  "prompt": "Gothic ornamental line art. Characters have clean outlines and minimal features, often a pale face on a dark body, readable even when tiny. Environments fill with curling vines, pointed arches, ironwork and shell-like organic curves. The foreground is a near-black silhouette, the middle ground is clear, and the distance fades layer by layer into misty light. Blue-grey, deep green or dark violet dominate, with one soft glow leading the eye. UI uses fine wrought-iron borders. Avoid scattered saturated colours, realistic texture and equal detail everywhere."
+ },
+ "lush-painted-worlds": {
+  "name": "Lush painted worlds",
+  "prompt": "Rich hand-painted fantasy game art. Opaque paint builds up in layers with visible local strokes and clear volume. Colour is abundant: warm light with cool shadow, and subtle hue shifts across plants, stone and cloth. Scenes are dense with detail but ordered by importance, with cleaner space around paths and characters. Shapes are slightly exaggerated with painterly edges and few black lines. UI resembles painted signs and scrolls; effects look like glowing pigment. Avoid photo textures, a single overall tint and flat even light."
+ },
+ "decorative-storybook": {
+  "name": "Decorative storybook illustration",
+  "prompt": "Decorative storybook illustration. Outlines are soft and rounded; leaves, flowers, roof tiles and cloth become repeating patterns. Space is made from stacked flat layers like a pop-up book, with plants reaching in to frame the view. Gentle low-saturation base colours meet a few bright accents, and strokes carry a slight paper feel. Characters have endearing proportions and simple friendly faces. UI looks like hand-drawn labels, fabric patches and floral borders. Avoid realistic perspective, harsh lighting and cold technology."
+ },
+ "classical-painting-collage": {
+  "name": "Old-master painting collage",
+  "prompt": "Game art collaged from old-master painting. Figures, buildings and skies look cut from different Renaissance pictures and recombined, keeping warm varnish, craquelure and fine brushwork. Cut edges stay visible, and scale and light may disagree a little for absurd humour. Characters move like paper puppets with segmented joints. Brown, ochre, dark green and deep red tie everything together. UI uses picture frames, plaques and antique type. Source material must be original or public domain. Avoid realistic rendering of modern objects and fluid 3D motion."
+ },
+ "detailed-doodle": {
+  "name": "Fine-line doodle worlds",
+  "prompt": "Fine-line hand-drawn doodles. Everything is drawn in thin black line of even weight with a slight wobble, little or no fill, on white paper or one pale colour. The view is packed with tiny people, houses, trees and small events, seen from above or side by side, so every spot rewards a look. There is almost no shadow or volume. Targets stand out by distinctive shape, and one flat colour may mark the focus. UI is hand-drawn wireframe too. Avoid realistic light, heavy outlines and large empty areas."
+ },
+ "black-figure-pottery": {
+  "name": "Black-figure pottery",
+  "prompt": "Game art in the style of ancient Greek black-figure pottery. People, animals and buildings are solid black silhouettes with fine incised lines for muscle, drapery and armour. The ground is terracotta orange, joined only by black, cream and dark red. Figures appear mostly in profile with open gestures, arranged along horizontal bands. Meanders, palmettes and waves divide the picture. Surfaces show crazed glaze, chips and clay grain. UI sits in ornamental bands and round medallions. Avoid perspective depth, gradient lighting and extra colours."
+ },
+ "heavy-ink-shadows": {
+  "name": "Heavy ink and shadow",
+  "prompt": "Game art of heavy ink and shadow. Large pure blacks swallow half of each form, and eye sockets and folds sink straight into darkness. Outlines are rough and irregular, with hatching and dry-brush at the shadow edge. Colour is subdued earth yellow, iron grey and dirty green; only firelight, blood or danger glows. Light comes from low or one side in cramped, oppressive spaces. Characters are weary and rugged with weighty silhouettes. UI looks like old iron and scorched paper. Avoid bright even light, cute rounded shapes and clean thin lines."
+ },
+ "paper-craft": {
+  "name": "Folded paper & papercraft",
+  "prompt": "Game art built from folded and cut paper. Everything is a sheet with thickness, so creases, cuts, slots and white paper edges show clearly. Scenes work like a pop-up book, with layers standing one behind another and soft shadows between them. Paper has fibre texture and quiet flat dyed colours, sometimes with patterned washi. Characters are small folded geometric forms that move by flipping, unfolding and sliding. UI looks like paper tags and envelopes. Avoid glossy plastic, soft bending organic bodies and flat graphics without thickness."
+ },
+ "layered-silhouette": {
+  "name": "Layered silhouettes",
+  "prompt": "Layered silhouette game art. Foreground, characters and machinery are solid black shapes explained only by outline. Behind them, distant layers go from dark to light, brighter and blurrier with distance, like morning mist or dusk. Colour is close to monochrome or one graded hue. A character keeps at most one or two bright points, such as eyes. Dangerous shapes are sharp and safe ones rounded. Light grain and vignetting finish the picture. UI is minimal. Avoid detail inside silhouettes, similar brightness between layers and stray colours."
+ },
+ "minimal-geometric": {
+  "name": "Minimal geometric color",
+  "prompt": "Minimal geometric colour. Characters, platforms and obstacles are rectangles, circles and triangles with clean edges and no texture or outline. Each scene uses three to five colours, with hue and value telling function. Large empty areas and strictly aligned proportion and spacing give order, and one long slanted shadow may add space. Personality comes from size, colour and rhythm of movement rather than faces. UI is plain sans-serif type only. Avoid decorative detail, realistic light and extra colours."
+ },
+ "neon-vector": {
+  "name": "Neon vector-like graphics",
+  "prompt": "Neon vector-like graphics. On near-black, objects are drawn only by glowing lines and left hollow inside. Lines are thin and bright with an outer glow; cyan, magenta, lime and orange each stand for one kind of object. The background is a fine grid that ripples with impacts. Shapes are abstract combinations of diamonds, rings and stars. Explosions scatter into many glowing particles and trails, yet the player stays brightest. UI is thin glowing type and wireframe gauges. Avoid solid fills, realistic materials and bloom that drowns the outline."
+ },
+ "faceted-low-poly": {
+  "name": "Faceted low-poly",
+  "prompt": "Faceted low-poly 3D game art. Models are built from visible triangles and planes, one colour per face, flat shaded with no detail textures. Outlines are economical: mountains, tree crowns and characters reduce to a few large forms. Clean colour gets its light and dark from face direction, and fog with a gradient sky separates the distance. Light is soft and shadows are tinted. UI is simple with faceted geometric icons. Avoid smooth normals, realistic materials and fussy small parts."
+ },
+ "sculpted-clay": {
+  "name": "Sculpted clay & stop-motion",
+  "prompt": "Hand-modelled clay with a stop-motion feel. Surfaces show fingerprints, dents and uneven seams; outlines are slightly crooked and corners blunt. Colour looks like real modelling clay, saturated but not shiny, with a few mixed streaks. Sets resemble a small tabletop stage lit by one or two soft lamps with true shadows and occlusion. Characters are odd and endearing and move in stepped frames. UI pieces look moulded or cut by hand. Avoid perfect smooth surfaces, metallic reflections and fluid interpolated motion."
+ },
+ "voxel-worlds": {
+  "name": "Voxel worlds",
+  "prompt": "A 3D world built from voxels. Everything is stacked from small cubes of one size, so curves and slopes become steps with sharp edges. Detail comes from colour changes and missing cubes, not textures. Forms are chunky, easy to read, and look breakable or buildable. Lighting is fairly realistic, with soft occlusion, volumetric light, glowing cubes and wet reflections that contrast with the plain blocks. UI uses square icons. Avoid smooth curves, mixed cube sizes and high-resolution realistic textures."
+ },
+ "low-resolution-3d": {
+  "name": "Low-resolution retro 3D",
+  "prompt": "3D game art with the feel of early consoles. Models have few polygons and visibly angular outlines, with low-resolution textures whose pixels show. The whole picture is output at low resolution with colour dithering, slight jaggies and scanlines. The camera is often fixed or angled from above, and fog or darkness closes the distance. Lighting can be more modern: a torch beam, a red warning lamp, hard shadows. Colour is cold grey with one accent. UI uses pixel type in old-monitor green or red. Avoid HD textures, smooth models and clean anti-aliasing."
+ },
+ "anime-cel-3d": {
+  "name": "Anime cel-shaded 3D",
+  "prompt": "3D game art that reads as hand-drawn animation. Models use two or three hard-edged shadow tones whose shapes are designed rather than left to raw normals. Outline weight is controlled, with inner lines on hair, eyes and folds. Skin and costume colours are vivid, and highlights are clean shapes. The camera exaggerates perspective, motion holds on key poses, and hits get speed lines and white flashes. Backgrounds may be more painterly but share the light colour. UI is bold and slanted with strong type. Avoid soft gradient shadows, realistic skin and even-speed motion."
+ },
+ "inked-comic-3d": {
+  "name": "Inked comic-book 3D",
+  "prompt": "Inked comic-book 3D game art. Models carry thick black outlines, and their textures are drawn with incised lines, scratches, hatching and ink dots like a coloured comic page. Forms have true volume and cast shadows but exaggerated proportions: big hands, big guns, big boots. Colour leans to desert orange and sky blue, with hand-drawn wear on metal. Rare items and danger get loud colours. UI resembles comic panels and stickers, and sound words may appear. Avoid realistic materials, smooth surfaces without lines and dull monotony."
+ },
+ "miniature-diorama": {
+  "name": "Miniature dioramas",
+  "prompt": "Game art like a tabletop miniature. Seen from high at an angle or isometrically, one small plot sits complete in the centre with clean space around it. Houses, trees and paths are simplified but finely made, with rounded corners and materials like wood, plaster and flocked grass. Warm sun meets soft contact shadows, and a slight tilt-shift blur makes it feel small. Colour is warm and natural without harsh contrast. Placing and growing animations are light and springy. UI is sparse with rounded icons. Avoid human-scale perspective, gritty realism and gloom."
+ },
+ "painterly-3d": {
+  "name": "Painterly 3D",
+  "prompt": "3D game art with a painted surface. Textures are summarised into strokes and colour patches, keeping detail only at the focus rather than chasing photographic material. People and buildings have designed proportions: large hands, angular faces, tall leaning streets. Light is directional and arranged like an oil painting, with cool shadows and warm lights. The distance loosens into patches of colour. A few related hues unify the whole. UI has the feel of worn print. Avoid scan-level realism, even high-resolution detail and black outlines."
+ },
+ "cinematic-realism": {
+  "name": "Cinematic realism",
+  "prompt": "Cinematic realistic game art. Materials are believable: skin, leather, mud, metal and wet ground each have correct roughness and wear. People have natural proportions and subtle expression. Light follows real sources and time of day, with atmospheric scattering, volumetric fog and natural exposure. Framing is filmic, using foreground occlusion, shallow depth of field and a clear centre of attention. Grading is restrained with clean blacks, and colour serves mood. UI is minimal and transparent. Avoid oversharpening, plastic skin, constant lens flare and implausible lighting."
+ },
+ "muted-cinematic-3d": {
+  "name": "Muted theatrical lighting",
+  "prompt": "Desaturated 3D game art lit like a stage. Forms are simplified and plain with almost no texture, and figures lack clear features. Grey-blue, grey-green or brown-grey dominate, with a single accent such as a red shirt or one yellow lamp. A shaft of light cuts through fog from above or the side to show the hero and the route, and the rest sinks into darkness. The camera is side-on and distant, and the space huge and quiet. Light changes slowly. UI barely appears. Avoid vivid palettes, even lighting and elaborate ornament."
+ },
+ "monochrome-dither-3d": {
+  "name": "Monochrome dithered 3D",
+  "prompt": "Monochrome dithered 3D. The whole picture has just two colours, one dark and one light, like an early black-and-white computer screen. Every tonal transition is an ordered or blue-noise dot pattern with no greys. Perspective is accurate, and edges and structural turns are drawn as clear solid lines so form survives the dots. Large darks stay solid, and the pattern holds steady without shimmer. UI is one-bit pixel type and thin line boxes. Avoid a third colour, smooth gradients and overly dense noise."
+ },
+ "luminous-layered-painting": {
+  "name": "Luminous layered environments",
+  "prompt": "Luminous layered environments. A near-black frame of branches sits in front, a clear walkable layer in the middle, and several painted layers with aerial perspective behind. The hero gives off light and is the brightest point, illuminating nearby plants, spores and water. Dreamlike colour builds on deep blue, teal and violet with gold or white points of light. Detail resembles fine illustration with soft edges. Light shafts, floating particles and mist drift slowly. UI is small glowing shapes. Avoid overall overexposure, hard flat fills and a subject no brighter than its background."
+ }
+}

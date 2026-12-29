@@ -1,0 +1,8 @@
+{
+  "writes": [
+    "game/app/**",
+    "game/dist/**",
+    "game/tech/**",
+    "qa/defects/DEF-*.json"
+  ]
+}

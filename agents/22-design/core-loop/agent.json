@@ -1,0 +1,6 @@
+{
+  "writes": [
+    "game/design/core_loop.md",
+    "qa/defects/DEF-*.json"
+  ]
+}

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use or modify GameAgents, please cite the original project."
+title: "GameAgents"
+abstract: "GameAgents is an open-source AI game studio that turns an idea or a novel into a playable web game, with human sign-off at key points."
+keywords:
+  - game-development
+  - multi-agent
+  - web-games
+  - generative-ai
+type: software
+authors:
+  - name: "AgenticsWorld"
+repository-code: "https://github.com/AgenticsWorld/GameAgents"
+url: "https://github.com/AgenticsWorld/GameAgents"
+license: GPL-3.0-only
+version: 0.1.0
+date-released: 2026-12-29

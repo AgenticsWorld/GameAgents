@@ -1,0 +1,89 @@
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Project inputs and generated artifacts
+data/projects/*
+!data/projects/.gitkeep
+runs/
+qa/evidence/
+
+# 花字外置资源:字体/音效二进制不进仓库(manifest 由 render_captions.py 扫描生成)
+data/fonts/*
+!data/fonts/README.md
+data/sfx/*
+!data/sfx/README.md
+data/live/*
+
+# Runtime state
+.gameagents-web.log
+.claude/launch.json
+data/.gameagents/
+# 素材库项目(原片/分镜 clip/JSON,设置→高级→素材库)
+data/footage/
+data/calibration/
+# 用户安装的插件(控制台上传 zip 落盘处,PLUGINS_DIR = DATA_DIR/plugins)
+data/plugins/
+agents/12-publishing/publisher/skills/XiaohongshuSkills/tmp/
+
+# Python
+.venv/
+venv/
+# GameAgents 引擎内置的 pi(make install-pi / apps/desktop/scripts/vendor_pi.py 按 lockfile 安装)
+vendor/pi/node_modules/
+# 旧 deepagents 引擎专用 venv(2026-10-22 引擎已换成内置 pi,本机残留可删)
+.venv-deepagents/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+!apps/desktop/build/
+!apps/desktop/build/icon.icns
+!apps/desktop/build/icon.png
+
+# JavaScript and desktop build products
+node_modules/
+apps/desktop/dist/
+apps/desktop/release/
+apps/desktop/.runtime/
+apps/desktop/.runtime.staging/
+apps/desktop/.uv-cache/
+apps/desktop/.runtime-packages/
+apps/desktop/.desktop-packages/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local Claude worktrees
+.claude/worktrees/
+/webui
+plugins/fusion-fiction
+plugins/audio-to-video
+plugins/mashup
+# 混剪运行时目录(previews 预览产物),与 plugins/mashup 一样不入库
+/mashup/
+# 根目录 assets/(概念图运行时落盘目录),不入库
+/assets/
+plugins/digital-human
+conversation_history/
+data/TimbreModel/
+data/models/*
+!data/models/README.md
+Users/
+qa/
+daoyantai-research.md
+daoyantai.md
+
+prompt/

@@ -1,0 +1,6 @@
+{
+  "writes": [
+    "game/narrative/event_definitions.json",
+    "qa/defects/DEF-*.json"
+  ]
+}

@@ -1,0 +1,2540 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>生成模型设置 — GameAgents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2054%2054%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M27.0003%2011.417C29.1569%2011.417%2031.6501%2011.6093%2034.0189%2011.8652C34.1395%2011.8783%2034.2587%2011.8917%2034.3763%2011.9043C37.2021%2012.2081%2039.1789%2012.4205%2040.931%2013.4863C42.4071%2014.3844%2043.7298%2015.8578%2044.4642%2017.4219C45.3361%2019.2791%2045.335%2021.3999%2045.3333%2024.4561V29.5439C45.335%2032.6001%2045.3361%2034.7209%2044.4642%2036.5781C43.7298%2038.1422%2042.4071%2039.6156%2040.931%2040.5137C39.1789%2041.5795%2037.2021%2041.7919%2034.3763%2042.0957C34.2587%2042.1083%2034.1395%2042.1217%2034.0189%2042.1348C31.6501%2042.3907%2029.1569%2042.583%2027.0003%2042.583C24.8437%2042.583%2022.3506%2042.3907%2019.9818%2042.1348C19.8611%2042.1217%2019.742%2042.1084%2019.6243%2042.0957C16.7982%2041.7919%2014.8209%2041.5797%2013.0687%2040.5137C11.5925%2039.6155%2010.2698%2038.1422%209.53547%2036.5781C8.66357%2034.721%208.66469%2032.6001%208.66633%2029.5439C8.6664%2029.4098%208.6673%2029.2736%208.6673%2029.1357V24.8643C8.6673%2024.7264%208.6664%2024.5902%208.66633%2024.4561C8.66469%2021.3999%208.66357%2019.279%209.53547%2017.4219C10.2698%2015.8578%2011.5925%2014.3845%2013.0687%2013.4863C14.8209%2012.4203%2016.7982%2012.2081%2019.6243%2011.9043C19.742%2011.8916%2019.8611%2011.8783%2019.9818%2011.8652C22.3506%2011.6093%2024.8437%2011.417%2027.0003%2011.417ZM27.0003%2015.083C25.0334%2015.083%2022.6877%2015.2609%2020.3753%2015.5107C17.0484%2015.8702%2015.9447%2016.0291%2014.9749%2016.6191C14.1142%2017.1428%2013.283%2018.0685%2012.8548%2018.9805C12.3747%2020.0032%2012.3333%2021.2326%2012.3333%2024.8643V29.1357C12.3333%2032.7674%2012.3747%2033.9968%2012.8548%2035.0195C13.283%2035.9315%2014.1142%2036.8572%2014.9749%2037.3809C15.9447%2037.9709%2017.0484%2038.1298%2020.3753%2038.4893C22.6877%2038.7391%2025.0334%2038.917%2027.0003%2038.917C28.9671%2038.917%2031.3121%2038.7391%2033.6243%2038.4893C36.9515%2038.1298%2038.0558%2037.9709%2039.0257%2037.3809C39.8863%2036.8572%2040.7177%2035.9314%2041.1458%2035.0195C41.6259%2033.9969%2041.6673%2032.7673%2041.6673%2029.1357V24.8643C41.6673%2021.2327%2041.6258%2020.0031%2041.1458%2018.9805C40.7177%2018.0686%2039.8863%2017.1428%2039.0257%2016.6191C38.0558%2016.0291%2036.9515%2015.8702%2033.6243%2015.5107C31.3121%2015.2609%2028.9671%2015.083%2027.0003%2015.083ZM23.3333%2021.1338C24.5989%2021.1338%2025.6252%2022.1592%2025.6253%2023.4248V28.0918C25.6252%2029.3574%2024.5989%2030.3838%2023.3333%2030.3838C22.0678%2030.3837%2021.0414%2029.3573%2021.0413%2028.0918V23.4248C21.0414%2022.1593%2022.0678%2021.1339%2023.3333%2021.1338ZM36.1663%2021.1338C37.4319%2021.1338%2038.4582%2022.1592%2038.4583%2023.4248V28.0918C38.4582%2029.3574%2037.4319%2030.3838%2036.1663%2030.3838C34.9009%2030.3835%2033.8754%2029.3572%2033.8753%2028.0918V23.4248C33.8754%2022.1594%2034.9009%2021.134%2036.1663%2021.1338Z%22%20fill%3D%22%232f66ff%22%2F%3E%3C%2Fsvg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/static/i18n/i18n.js"></script>
+<script src="/static/image-models.js?v=20261023b"></script>
+<script src="/static/text-models.js?v=20260911"></script>
+<script>
+/* 兜底:i18n 运行时未加载(如服务端未挂 /static)时保持中文界面可用 */
+if(!window.I18N){
+  window.I18N={lang:'zh',langs:{zh:'中文'},t:function(s){return s},
+    f:function(s,p){p=p||{};return String(s).replace(/\{(\w+)\}/g,function(m,k){return k in p?p[k]:m})},
+    setLang:function(){return Promise.resolve()}};
+  window.t=function(s){return s};window.I18N_DICT={};
+}
+</script>
+<style>
+:root{
+  --bg:#0f1117; --panel:#161a23; --panel2:#1c2130; --border:#2a3040;
+  --text:#dde3ee; --dim:#8b93a7; --accent:#d87757; --link:#fb923c; --green:#4ade80;
+  --red:#f87171; --yellow:#fbbf24; --purple:#c084fc;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+a{color:var(--link)}
+body{background:var(--bg);color:var(--text);font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--panel);position:sticky;top:0;z-index:5}
+header h1{font-size:15px;font-weight:600}
+header .spacer{flex:1}
+a.back{color:var(--dim);text-decoration:none;font-size:13px;border:1px solid var(--border);border-radius:6px;padding:3px 10px;line-height:1.4}
+a.back:hover{color:var(--accent);border-color:var(--accent)}
+main{max-width:860px;margin:0 auto;padding:22px 18px 60px;display:flex;flex-direction:column;gap:22px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.card>h2{font-size:14px;padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;white-space:nowrap}
+/* 生效渠道下拉(标题栏右侧):标签页只管查看 / 编辑,生效渠道在这里选 */
+.card>h2 .eff{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:400;color:var(--dim);flex:none}
+.card>h2 .eff select{flex:none;min-width:0;padding:3px 8px;font-size:12px}
+.tabs{display:flex;border-bottom:1px solid var(--border);background:var(--panel2)}
+.tab{flex:1;padding:9px 10px;text-align:center;cursor:pointer;font-size:13px;color:var(--dim);border-bottom:2px solid transparent;user-select:none;display:flex;align-items:center;justify-content:center;gap:6px}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--text);border-bottom-color:var(--accent);background:var(--panel)}
+.panel{display:none;padding:16px;flex-direction:column;gap:14px}
+.panel.show{display:flex}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rowgroup{display:contents}   /* 成组显隐的几行:不另起一层盒子,行距仍由面板的 gap 管 */
+.row label{width:110px;color:var(--dim);font-size:13px;flex:none}
+.row label.chk{width:auto;flex:0 1 auto;color:var(--text)}   /* 勾选框连同说明:按文字宽度,不套 110px 标签栏 */
+input[type=text],input[type=password],select{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:13px;flex:1;min-width:180px}
+input:focus,select:focus{outline:none;border-color:var(--accent)}
+button{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 14px;cursor:pointer;font-size:13px;flex:none}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+.hint{font-size:12px;color:var(--dim);margin-left:120px}
+.hint a{color:var(--link)}
+.status{font-size:12px;margin-left:120px}
+.status.ok{color:var(--green)}
+.fal-hits,.ov-hits{margin-left:120px;display:flex;flex-direction:column;gap:4px;max-height:260px;overflow:auto}
+.fal-hits:empty,.ov-hits:empty{display:none}
+.fal-hit,.ov-hit{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}
+.fal-hit button{padding:2px 10px;font-size:12px}
+.fal-hit-name{color:var(--text)}
+.fal-hit code{color:var(--dim);font-size:11px}
+.fal-hit-tasks,.fal-hit-tag,.ov-hit-meta{color:var(--dim)}
+.ov-hits{max-height:340px}
+.ov-hit{flex-wrap:nowrap}
+.ov-hit audio{height:28px;width:210px;flex:none}
+.ov-hit-text{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.ov-hit-text a{color:var(--text);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ov-hit-text a:hover{color:var(--accent)}
+.ov-hit-by{color:var(--yellow);margin-left:6px}
+/* 代码作曲 / 代码音效(2026-10-20):采样库清单 + 试听 */
+.cpacks{margin-left:120px;display:flex;flex-direction:column;gap:4px}
+.cpack{display:grid;grid-template-columns:minmax(220px,330px) 70px 100px auto;align-items:center;gap:8px;font-size:12.5px;justify-items:start}
+.cpack .nm{color:var(--text)}
+.cpack .sz{color:var(--dim)}
+.cpack .st{color:var(--dim)}
+.cpack .st.ok{color:var(--green)}
+.cpack button{padding:2px 10px;font-size:12px}
+.status.err{color:var(--red)}
+/* 自动保存状态(顶栏右侧) */
+#save-status{font-size:12px;color:var(--dim)}
+#save-status.ok{color:var(--green)}
+#save-status.err{color:var(--red)}
+.pill{font-size:11px;border:1px solid var(--border);border-radius:10px;padding:0 8px;color:var(--dim)}
+/* ComfyUI 工作流 .md 说明弹窗 */
+#wfdoc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;align-items:center;justify-content:center;padding:24px}
+#wfdoc-box{background:var(--panel);border:1px solid var(--border);border-radius:12px;max-width:780px;width:100%;max-height:85vh;display:flex;flex-direction:column}
+#wfdoc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border)}
+#wfdoc-title{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#wfdoc-body{padding:16px;overflow:auto;font-size:13px;line-height:1.7}
+#wfdoc-body h1{font-size:17px;margin:8px 0}
+#wfdoc-body h2{font-size:15px;margin:16px 0 6px;border-bottom:1px solid var(--border);padding-bottom:4px}
+#wfdoc-body h3{font-size:14px;margin:12px 0 4px}
+#wfdoc-body h4{font-size:13px;margin:10px 0 4px}
+#wfdoc-body p{margin:6px 0}
+#wfdoc-body pre{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:10px;overflow:auto;margin:8px 0;font-size:12px;line-height:1.5}
+#wfdoc-body code{background:var(--panel2);border-radius:4px;padding:1px 5px;font-size:12px}
+#wfdoc-body pre code{background:none;padding:0}
+#wfdoc-body ul{margin:6px 0 6px 20px}
+#wfdoc-body table{border-collapse:collapse;margin:8px 0;width:100%}
+#wfdoc-body th,#wfdoc-body td{border:1px solid var(--border);padding:4px 8px;text-align:left;vertical-align:top}
+#wfdoc-body th{background:var(--panel2)}
+#wfdoc-body hr{border:none;border-top:1px solid var(--border);margin:14px 0}
+</style>
+<link rel="stylesheet" href="/static/va-theme.css?v=20261211b">
+</head>
+<body>
+<header>
+  <a class="back" href="/" onclick="if(history.length>1){history.back();return false}" title="后退">&lt;</a>
+  <a class="back" href="/">控制台</a>
+  <h1>🎨 生成模型设置</h1>
+  <span class="pill">图像 / 视频 / 数字人 / 超分 / 音乐 / 音效 / TTS旁白 / 世界模型 / 3D 模型 生成渠道与模型</span>
+  <div class="spacer"></div>
+  <span id="save-status">修改即自动保存</span>
+</header>
+<main>
+  <div class="card" id="card-text">
+    <h2>🧩 语言模型/GameAgents</h2>
+    <div class="tabs" id="text-tabs">
+      <div class="tab" id="tab-text-gameagents">GameAgents</div>
+      <div class="tab" id="tab-text-local">本地模型</div>
+      <div class="tab" id="tab-text-cloud">云端模型</div>
+      <div class="tab" id="tab-text-openrouter">OpenRouter</div>
+    </div>
+    <div id="panel-text-gameagents"></div>
+    <div class="panel show" id="panel-text-local">
+      <div class="row">
+        <label>Base URL</label>
+        <input type="text" id="da-url" placeholder="http://127.0.0.1:1234/v1">
+        <button id="da-test">测试连接</button>
+      </div>
+      <div class="status" id="da-status"></div>
+      <div class="row" id="da-key-row"></div>
+      <div class="row" id="da-model-row"></div>
+      <div class="row"><label>图片输入</label><label class="chk"><input type="checkbox" id="da-vision" checked> 模型支持看图(不支持时取消勾选,否则成员读图时请求可能出错)</label></div>
+      <div class="hint">OpenAI 兼容端点(LM Studio / Ollama / vLLM…)。LM Studio:先 <code>lms server start</code>(默认端口 1234);「测试连接」会列出端点上已加载/可用的模型。API Key 本地端点一般随意填(如 lm-studio)</div>
+    </div>
+    <div class="panel" id="panel-text-cloud">
+      <div class="row">
+        <label>Base URL</label>
+        <input type="text" id="dc-url" placeholder="服务商的 OpenAI 兼容端点地址(须手填)">
+        <button id="dc-test">测试连接</button>
+      </div>
+      <div class="status" id="dc-status"></div>
+      <div class="row" id="dc-key-row"></div>
+      <div class="row" id="dc-model-row"></div>
+      <div class="row"><label>图片输入</label><label class="chk"><input type="checkbox" id="dc-vision" checked> 模型支持看图(不支持时取消勾选,否则成员读图时请求可能出错)</label></div>
+      <div class="hint">所有 OpenAI 兼容 API 均可使用:Base URL、API Key、模型 ID 都没有默认值,须自行填写;「测试连接」会列出端点上可用的模型</div>
+    </div>
+    <div id="panel-text-openrouter"></div>
+  </div>
+  <div class="card" id="card-image">
+    <h2>🖼 图像模型</h2>
+    <div class="tabs" id="image-tabs"></div>
+    <div id="image-panels"></div>
+  </div>
+  <div class="card" id="card-video">
+    <h2>🎬 视频模型</h2>
+    <div class="tabs" id="video-tabs"></div>
+    <div id="video-panels"></div>
+  </div>
+  <div class="card" id="card-tts">
+    <h2>🎙 TTS语音模型</h2>
+    <div class="tabs" id="tts-tabs"></div>
+    <div id="tts-panels"></div>
+  </div>
+  <div class="card" id="card-music">
+    <h2>🎵 音乐模型</h2>
+    <div class="tabs" id="music-tabs"></div>
+    <div id="music-panels"></div>
+  </div>
+  <div class="card" id="card-sfx">
+    <h2>🔊 音效模型</h2>
+    <div class="tabs" id="sfx-tabs">
+      <div class="tab" id="tab-sfx-code">代码音效</div>
+      <div class="tab" id="tab-sfx-openverse">Openverse</div>
+      <div class="tab" id="tab-sfx-elevenlabs">ElevenLabs</div>
+      <div class="tab" id="tab-sfx-fal">Fal</div>
+    </div>
+    <!-- 三个面板由 buildSfxPanels() 生成(配置段 sfx):Openverse 检索现成素材(默认,不生成)/ ElevenLabs 直连生成 / Fal 托管生成 -->
+    <div class="panel" id="panel-sfx-code"></div>
+    <div class="panel" id="panel-sfx-openverse"></div>
+    <div class="panel" id="panel-sfx-elevenlabs"></div>
+    <div class="panel" id="panel-sfx-fal"></div>
+  </div>
+  <div class="card" id="card-digital-human">
+    <h2>🧑 数字人</h2>
+    <div class="tabs" id="digital-human-tabs">
+      <div class="tab" id="tab-dh-gameagents">GameAgents</div>
+      <div class="tab" id="tab-dh-heygen">HeyGen</div>
+      <div class="tab" id="tab-dh-klingai">Kling AI</div>
+      <div class="tab" id="tab-dh-comfyui">ComfyUI</div>
+    </div>
+    <div class="panel" id="panel-dh-heygen">
+      <div class="row"><label>API Key</label><input type="password" id="dh-heygen-key" placeholder="HeyGen API Key"><button onclick="testDigitalHuman('heygen')">验证 Key</button></div>
+      <div class="row"><label>分辨率</label><select id="dh-heygen-resolution"><option value="720p">720p</option><option value="1080p">1080p</option></select></div>
+      <div class="row"><label>画幅</label><select id="dh-heygen-aspect"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option></select></div>
+      <div class="status" id="dh-heygen-status"></div>
+      <div class="hint">任意人物图片 + 已有对白音频；Key 在 <a href="https://app.heygen.com/settings/api" target="_blank">HeyGen API 设置</a>创建。</div>
+    </div>
+    <div class="panel" id="panel-dh-klingai">
+      <div class="row"><label>API Key</label><input type="password" id="dh-kling-key" placeholder="Kling AI API Key"><button onclick="testDigitalHuman('klingai')">验证 Key</button></div>
+      <div class="row"><label>生成模式</label><select id="dh-kling-mode"><option value="std">Standard</option><option value="pro">Professional</option></select></div>
+      <div class="status" id="dh-klingai-status"></div>
+      <div class="hint">首版固定使用中国北京接口 <code>api-beijing.klingai.com</code>，采用 Bearer API Key 鉴权。</div>
+    </div>
+    <!-- GameAgents 面板由 buildPanel('digitalhuman','gameagents') 生成:账号 + 数字人 profile(media_type=DigitalHuman,
+         如 infiniteTalk-1char / infiniteTalk-2char),数据源与视频等段同一份 GameAgents 媒体目录 -->
+    <div class="panel" id="panel-dh-gameagents"></div>
+    <!-- ComfyUI 面板由 buildPanel('digitalhuman','comfyui') 生成:运行方式 本地/云端(Comfy Cloud)/RunningHub 国内/国际 -->
+    <div class="panel" id="panel-dh-comfyui"></div>
+  </div>
+  <div class="card" id="card-upscale">
+    <h2>🔍 超分</h2>
+    <div class="tabs" id="upscale-tabs">
+      <div class="tab" id="tab-up-ffmpeg">ffmpeg</div>
+      <div class="tab" id="tab-up-gameagents">GameAgents</div>
+      <div class="tab" id="tab-up-volcengine">火山引擎</div>
+      <div class="tab" id="tab-up-minimax">MiniMax</div>
+      <div class="tab" id="tab-up-comfyui">ComfyUI</div>
+    </div>
+    <div class="panel" id="panel-up-ffmpeg">
+      <div class="row"><label>缩放算法</label>
+        <select id="up-ff-filter">
+          <option value="lanczos">lanczos(默认,较锐利)</option>
+          <option value="bicubic">bicubic(平滑)</option>
+          <option value="spline">spline</option>
+          <option value="bilinear">bilinear(最软)</option>
+        </select></div>
+      <div class="row"><label>CRF</label><input type="number" id="up-ff-crf" min="0" max="51" step="1" value="18" style="max-width:120px"><span class="cur">0–51,越小画质越高体积越大;18 ≈ 视觉无损</span></div>
+      <div class="row"><label>编码预设</label>
+        <select id="up-ff-preset">
+          <option value="ultrafast">ultrafast</option>
+          <option value="fast">fast</option>
+          <option value="medium">medium</option>
+          <option value="slow">slow(默认)</option>
+          <option value="veryslow">veryslow</option>
+        </select></div>
+      <div class="hint">内置非 AI 插值放大:ffmpeg scale 滤镜 + libx264 重编码,音轨流拷贝,fps/时长/画幅不变。不生成新细节,只是像素变多;不花生成费,适合只需过发布规格的项目。目标尺寸由目标分辨率 × 画幅自动换算。</div>
+    </div>
+    <div class="panel" id="panel-up-volcengine">
+      <div class="hint">Seedance 2.5 样片(Draft)模式:选中即激活,无需另填 Key 或模型,凭证与模型沿用视频生成的火山引擎标签页。</div>
+      <div class="hint">激活条件:视频生效渠道为火山引擎(或 BytePlus,方舟同一 API)且模型为 Seedance 2.5;草稿分辨率 = 480p、最终分辨率 = 1080p/4K(官方:样片仅 480p,出原片仅 1080p/4K)。不满足时视频照常按普通模式生成,并在日志提示。</div>
+      <div class="hint">工作方式:① 生成阶段自动带 draft=true 出 480p 样片(token 用量与普通 480p 一致),Draft 任务 ID 写进组 clip 同名 meta.json 的 draft_task 段;② 超分阶段 genmedia.py upscale 按该 ID 让方舟复用同一提示词/素材/时长/画幅/seed/音频设置生成 1080p/4K 原片(正常推理计费),画面关键要素与过审样片一致;③ Draft 任务 ID 自创建起 7 天有效,过期只能重出样片。</div>
+    </div>
+    <!-- GameAgents 面板由 buildPanel('scale','gameagents') 生成:账号 + 超分 profile(media_type=Scale,如 scale-seedvr2),
+         数据源与视频等段同一份 GameAgents 媒体目录 -->
+    <div class="panel" id="panel-up-gameagents"></div>
+    <!-- MiniMax 面板由 buildUpscaleMinimaxPanel() 生成:接口区域 / API Key(两区域分存)/ 模型(仅 Regenerate-2K)+ 适用条件 -->
+    <div class="panel" id="panel-up-minimax"></div>
+    <!-- ComfyUI 面板由 buildPanel('scale','comfyui') 生成:运行方式 本地/云端(Comfy Cloud)/RunningHub;工作流下拉列 comfy/scale-* 模板 -->
+    <div class="panel" id="panel-up-comfyui"></div>
+  </div>
+  <div class="card" id="card-world">
+    <h2>🌍 世界模型</h2>
+    <div class="tabs" id="world-tabs">
+      <div class="tab" id="tab-world-marble">World Labs</div>
+      <div class="tab" id="tab-world-hunyuan">HunyuanWorld</div>
+    </div>
+    <div class="panel show" id="panel-world-marble">
+      <div class="row"><label>API Key</label><input type="password" id="world-marble-key" placeholder="World Labs API Key"><button onclick="testWorldLabs()">验证 Key</button></div>
+      <div class="status" id="world-marble-status"></div>
+      <div class="row" id="world-marble-model-row"></div>
+      <div class="hint">按场景图生成可漫游的 3D 世界(高斯泼溅);Key 在 <a href="https://platform.worldlabs.ai/api-keys" target="_blank">platform.worldlabs.ai</a> 创建。</div>
+    </div>
+    <div class="panel" id="panel-world-hunyuan">
+      <div class="row"><label>worker 地址</label><input type="text" id="world-hunyuan-url" placeholder="http://192.168.x.x:8310"><input type="password" id="world-hunyuan-token" placeholder="X-Worker-Token"><button onclick="testHunyuan()">验证</button></div>
+      <div class="status" id="world-hunyuan-status"></div>
+      <div class="row"><label>高级参数</label><input type="number" id="world-hunyuan-views" min="4" max="64" step="1" placeholder="32" title="轨迹渲染视图数"><input type="number" id="world-hunyuan-steps" min="200" max="30000" step="100" placeholder="8000" title="3DGS 训练步数"><label class="chk"><input type="checkbox" id="world-hunyuan-fp8"> FP8 量化(Windows 暂不推荐,见部署文档)</label></div>
+      <div class="hint">本地算力生成(不耗 credits):场景全景 → GPU 主机 worker(HunyuanWorld-1.0 分层重建 + 3DGS 训练),约 20–40 分钟;worker 部署参考 <a href="https://github.com/AgenticsWorld/VideoAgents-hunyuan-rpc" target="_blank">GameAgents-hunyuan-rpc</a>(默认 Windows + 3090 24G)。</div>
+    </div>
+  </div>
+  <div class="card" id="card-model3d">
+    <h2>🧊 3D 模型</h2>
+    <div class="tabs" id="model3d-tabs">
+      <div class="tab" id="tab-model3d-tripo">Tripo</div>
+      <div class="tab" id="tab-model3d-fal">Fal</div>
+      <div class="tab" id="tab-model3d-rhapi">RH</div>
+      <div class="tab" id="tab-model3d-tencent">腾讯云</div>
+      <div class="tab" id="tab-model3d-hunyuan3d">本地 Hunyuan3D</div>
+    </div>
+    <!-- 五个面板由 buildModel3dPanels() 生成(配置段 model3d,modules/model3d.py):Tripo 官方 API / Fal 托管 3D 端点 /
+         RH = RunningHub 模型 API 的 3D 端点(复用 buildRhApiPanel)/ 腾讯云 TokenHub 混元生 3D(国内站 / 国际站)/
+         本地 = 局域网 Hunyuan3D-2 api_server -->
+    <div class="panel" id="panel-model3d-tripo"></div>
+    <div class="panel" id="panel-model3d-fal"></div>
+    <div class="panel" id="panel-model3d-rhapi"></div>
+    <div class="panel" id="panel-model3d-tencent"></div>
+    <div class="panel" id="panel-model3d-hunyuan3d"></div>
+  </div>
+  <div class="card" id="card-moderation">
+    <h2>🛡 审核模型</h2>
+    <div class="tabs" id="mod-tabs">
+      <div class="tab" id="tab-mod-gameagents">GameAgents</div>
+      <div class="tab" id="tab-mod-openrouter">OpenRouter</div>
+    </div>
+    <!-- 两个面板由 buildModeration() 生成:GameAgents = 账号行 + 模型 + 测试;OpenRouter = API Key + 模型 + 测试(都走 Jev 决策模型的 Decisions API) -->
+    <div id="panel-mod-gameagents"></div>
+    <div id="panel-mod-openrouter"></div>
+  </div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+async function api(p,body){const o=body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{};const r=await fetch(p,o);const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||r.status);return j}
+
+let CFG=null;
+const CUSTOM='__custom';
+
+/* OpenRouter 推荐模型(置顶显示;ID 与 openrouter.ai/api/v1/images|videos/models、
+   /models?output_modalities=audio|speech 在线目录一致)
+   2026-09-13 对照在线目录刷新:视频补 H3 Max/H3/Seedance 2.5/2.0 Mini/Wan 3.0/FLUX.3 Video/
+   Runway Gen-4.5/Grok Imagine Video 1.5/Veo 3.1 Lite;音乐目录无变化;TTS 下架 Zonos 两款,
+   补 Gemini 3.1 Flash TTS/MiniMax Speech 2.8/Fish Audio/Qwen TTS/Deepgram Aura-2/MAI-Voice-2-Flash */
+const OR_RECOMMENDED={
+  image:IMAGE_MODEL_LISTS.openrouter,   // 图像清单见 image-models.js(与故事板页共用)
+  video:[
+    ['bytedance/seedance-2.5','Seedance 2.5(字节)· 单段 4-30 秒/首尾帧/音画同生,480p/720p'],
+    ['bytedance/seedance-2.0','Seedance 2.0(字节)· 文/图生视频'],
+    ['bytedance/seedance-2.0-fast','Seedance 2.0 Fast(字节)· 快速版'],
+    ['bytedance/seedance-2.0-mini','Seedance 2.0 Mini(字节)· 轻量版/首尾帧,480p/720p'],
+    ['minimax/hailuo-3-max','MiniMax H3 Max · H3 后训练版,首尾帧,480p/768p,5-15 秒'],
+    ['minimax/hailuo-3','MiniMax H3 · 首尾帧/音画同生,2K,5-15 秒'],
+    ['kwaivgi/kling-v3.0-pro','Kling 3.0 Pro · 人物动作自然/性价比高'],
+    ['kwaivgi/kling-v3.0-std','Kling 3.0 Standard · 批量生成更省'],
+    ['alibaba/wan-3.0','Wan 3.0(阿里)· 2-30 秒/音画同生,最高 1080p'],
+    ['alibaba/wan-3.0-prime','Wan 3.0 Prime(阿里)· Wan 3.0 快速版'],
+    ['google/veo-3.1','Veo 3.1(Google)· 综合质量强'],
+    ['google/veo-3.1-fast','Veo 3.1 Fast(Google)· 快/省'],
+    ['google/veo-3.1-lite','Veo 3.1 Lite(Google)· 最低成本,首尾帧/原生音频'],
+    ['black-forest-labs/flux-3-video','FLUX.3 Video · 首尾关键帧/音画同生,5-20 秒,最高 1080p'],
+    ['runway/gen-4.5','Runway Gen-4.5 · 电影感运动质量,720p,2-10 秒'],
+    ['x-ai/grok-imagine-video-1.5','Grok Imagine Video 1.5 · 文/首帧生视频,最高 1080p'],
+    ['openai/sora-2-pro','Sora 2 Pro · 故事理解/镜头语言,创意短片'],
+    ['minimax/hailuo-2.3','Hailuo 2.3(MiniMax)· 中文 Prompt/人物表现优秀'],
+    ['alibaba/wan-2.7','Wan 2.7(阿里)· 开源最佳之一'],
+  ],
+  music:[
+    ['google/lyria-3-clip-preview','Lyria 3 Clip · 30 秒音乐/Loop/Preview,$0.04/条'],
+    ['google/lyria-3-pro-preview','Lyria 3 Pro · 完整歌曲(人声/歌词/编曲),$0.08/首'],
+    ['openai/gpt-audio','GPT Audio · TTS/语音输出(非音乐,备用)'],
+    ['openai/gpt-audio-mini','GPT Audio Mini · 低成本语音输出(非音乐,备用)'],
+  ],
+  tts:[
+    ['x-ai/grok-voice-tts-1.0','Grok Voice TTS 1.0 · 20+语言/5音色(eve/ara/rex/sal/leo)'],
+    ['google/gemini-3.1-flash-tts-preview','Gemini 3.1 Flash TTS(Google)· 多语言含中文,30 音色(Kore/Puck/Charon 等)'],
+    ['minimax/speech-2.8-hd','MiniMax Speech 2.8 HD · 中文强/情绪丰富,任意 MiniMax 音色 ID'],
+    ['minimax/speech-2.8-turbo','MiniMax Speech 2.8 Turbo · 低延迟,任意 MiniMax 音色 ID'],
+    ['fish-audio/s2.1-pro','Fish Audio S2.1 Pro · 多语言含中文,自然语言控语气/多人对话'],
+    ['fish-audio/s2-pro','Fish Audio S2 Pro · 多语言,旁白/多人对话'],
+    ['qwen/qwen-audio-3.0-tts-plus','Qwen Audio 3.0 TTS Plus(阿里)· 中文高质量(longanlingxin/longanlufeng)'],
+    ['qwen/qwen-audio-3.0-tts-flash','Qwen Audio 3.0 TTS Flash(阿里)· 中文快/省(loongjohn/longanhuan_v3.6)'],
+    ['microsoft/mai-voice-2','MAI-Voice-2(微软)· 15 语言(en-US-Harper:MAI-Voice-2 等)'],
+    ['microsoft/mai-voice-2-flash','MAI-Voice-2-Flash(微软)· 低延迟版(en-US-Harper:MAI-Voice-2 等)'],
+    ['deepgram/aura-2','Deepgram Aura-2 · 多语言(aura-2-thalia-en 等)'],
+    ['mistralai/voxtral-mini-tts-2603','Voxtral Mini TTS(Mistral)· 英/法,音色带情绪(en_paul_neutral 等)'],
+    ['hexgrad/kokoro-82m','Kokoro 82M · 8 语言含中文(zf_xiaobei/zm_yunxi 等)/快/便宜'],
+    ['sesame/csm-1b','CSM 1B(Sesame)· 英文对话/朗读音色'],
+    ['canopylabs/orpheus-3b-0.1-ft','Orpheus 3B · 英文 7 音色(tara/leah/leo 等)'],
+  ],
+  text:TEXT_MODEL_LISTS.openrouter,   // 文本清单见 text-models.js(与控制台顶栏共用)
+};
+const KIND_LABEL={image:'图像',video:'视频',music:'音乐',tts:'TTS旁白',text:'文本'};
+/* 2026-07-11 刷新(API 逐个探测验证可用):新增 5.0 Pro;普通版 5.0 已从官方价格页
+   下架但仍可调用(退市过渡期,建议迁移 Pro);Pro 出图面积须 ≥921600px(1280×720 起) */
+const VOLC_IMAGE_MODELS=IMAGE_MODEL_LISTS.volcengine;   // 见 image-models.js
+/* 2026-07-11 API 探测验证:6 个 ID 全部在售可用;官方价格页仍标 1.5 Pro 即将下线 */
+/* 2026-08-09 新增 Seedance 2.5(单段 30s 直出/参考上限 30图+10视频+10音频/当时仅 480p·720p,2026-11-26 按官方教程放开 1080p·4K);
+   默认选项保持 2.0 不变,选用 2.5 前请先到「项目设置 → 模型限制」调大组时长与参考上限 */
+/* 2026-10-23 对照方舟在线模型目录(v3 models 接口)刷新:1.5 Pro 已于 09-21 关停(调用报 ClosedEndpoint);
+   1.0 Pro / 1.0 Pro Fast 属第十批下线(09-24 停止新购、11-24 关停),一并移出 */
+/* 2026-11-26 新增 Seedance 2.5 Flash(官方教程 docs/ark/seedance-2-5:时长 4-30s 同 2.5,参考上限 10图+5视频+5音频,
+   仅 480p/720p,不支持样片模式) */
+const VOLC_MODELS=[
+  ['doubao-seedance-2-5-260628','Seedance 2.5(最新,单段30秒直出,参考上限30图+10视频+10音频,480p/720p/1080p/4K)'],
+  ['doubao-seedance-2-5-flash-261115','Seedance 2.5 Flash(2.5 快速版,单段30秒直出,参考上限10图+5视频+5音频,480p/720p,不支持样片模式)'],
+  ['doubao-seedance-2-0-260128','Seedance 2.0(音画同生,多模态生视频,最高4K)'],
+  ['doubao-seedance-2-0-fast-260128','Seedance 2.0 Fast(适合动画,音画同生,快速版,480p/720p)'],
+  ['doubao-seedance-2-0-mini-260615','Seedance 2.0 Mini(适合广告,音画同生,轻量版,480p/720p)'],
+];
+/* BytePlus ModelArk(海外区 ap-southeast-1,与方舟同构 API;模型 ID 无 doubao- 前缀) */
+/* 2026-07-11 API 探测验证全部可用。注意:BytePlus 的 5.0 Pro 实际 API ID 带 dola- 前缀
+   (控制台产品名 Dola-Seedream-5.0-pro),文档页的 seedream-5-0-pro-260628 反而 404;
+   Lite 虽也叫 Dola-Seedream-5.0-lite,API ID 仍是 seedream-5-0-lite-260128,勿类推 */
+const BP_IMAGE_MODELS=IMAGE_MODEL_LISTS.byteplus;   // 见 image-models.js
+/* 2026-07-11 API 探测验证:6 个 ID 全部可用 */
+/* 2026-08-09 新增 Seedance 2.5(与 2.0 同规律:dreamina- 前缀+日期后缀);默认选项保持 2.0 不变 */
+/* 2026-10-23 对照 BytePlus 在线模型目录:1.5 Pro 属第四批下线(09-15 起不能新建接入点、11-11 关停),移出;
+   1.0 Pro / 1.0 Pro Fast 在 BytePlus 仍在售(火山侧已下线) */
+const BP_VIDEO_MODELS=[
+  ['dreamina-seedance-2-5-260628','Seedance 2.5(最新,单段30秒直出,参考上限30图+10视频+10音频,480p/720p/1080p/4K)'],
+  ['dreamina-seedance-2-5-flash-261115','Seedance 2.5 Flash(2.5 快速版,单段30秒直出,参考上限10图+5视频+5音频,480p/720p,不支持样片模式)'],
+  ['dreamina-seedance-2-0-260128','Seedance 2.0(音画同生,多模态生视频,最高4K)'],
+  ['dreamina-seedance-2-0-fast-260128','Seedance 2.0 Fast(适合动画,音画同生,快速版,480p/720p)'],
+  ['dreamina-seedance-2-0-mini-260615','Seedance 2.0 Mini(适合广告,音画同生,轻量版,480p/720p)'],
+  ['seedance-1-0-pro-250528','Seedance 1.0 Pro(文/图生视频)'],
+  ['seedance-1-0-pro-fast-251015','Seedance 1.0 Pro Fast(文/图生视频)'],
+];
+
+/* MiniMax 开放平台:海外版 platform.minimax.io 与国内版 platform.minimaxi.com
+   账号与 Key 不互通,「接口区域」选与 Key 来源一致的域名 */
+const MINIMAX_BASES=[
+  ['https://api.minimax.io','海外版(minimax.io)'],
+  ['https://api.minimaxi.com','国内版(minimaxi.com)'],
+];
+const MINIMAX_IMAGE_MODELS=IMAGE_MODEL_LISTS.minimax;   // 见 image-models.js
+const MINIMAX_VIDEO_MODELS=[
+  ['MiniMax-H3','MiniMax H3(多模态生视频,768P/2K,4-15秒)'],
+];
+const MINIMAX_MUSIC_MODELS=[
+  ['music-3.0','Music 3.0(最新,人声更自然)'],
+  ['music-2.6','Music 2.6'],
+  ['music-3.0-free','Music 3.0 Free(免费档,3次/分钟)'],
+  ['music-2.6-free','Music 2.6 Free(免费档,3次/分钟)'],
+];
+/* Fal(queue.fal.run 托管端点):模型 ID 存家族前缀,genmedia 按输入自动补
+   text-to-video / image-to-video / reference-to-video 任务段;「自定义…」可填完整端点 ID 原样调用 */
+/* 2026-09-10 fal.ai OpenAPI 逐个探测:图像模型 ID 同样存家族前缀,无参考图走文生图端点、
+   有参考图自动切 edit/multi 端点(HunyuanImage 仅文生图);Key 与视频段 Fal 共用 */
+const FAL_IMAGE_MODELS=IMAGE_MODEL_LISTS.fal;   // 见 image-models.js
+const FAL_VIDEO_MODELS=[   // 首项 = 新配置默认(MiniMax H3 Max,与 core.py DEFAULT_GENCONFIG 一致)
+  ['minimax/h3-max','MiniMax H3 Max(Fal 托管;H3 后训练版,提示遵循更强)'],
+  ['minimax/h3','MiniMax H3(Fal 托管;首尾帧/多模态参考,480P/768P/2K/4K,参考合计 ≤12 件)'],
+  ['minimax/h3-max-turbo','MiniMax H3 Max Turbo(Fal 托管;速度优先版,仅文生/首尾帧,480P/768P,不支持参考素材)'],
+  ['minimax/h3-max/lip-sync/image-to-video','MiniMax H3 Max Lip Sync(Fal 托管;对口型:1 张人物图 + 1 段 5–14.8 秒音频,无提示词,成片时长随音频,480P/768P/1080P/2K)'],
+  ['bytedance/seedance-2.5','Seedance 2.5(Fal 托管;单段 4-30 秒,参考 30 图/10 视频/10 音频,480p/720p/1080p)'],
+  ['bytedance/seedance-2.0','Seedance 2.0(Fal 托管;音画同生,4-15 秒,参考 9 图/3 视频/3 音频,最高 4K)'],
+  ['alibaba/wan-3.0','Wan 3.0(Fal 托管;文生/首尾帧/多模态参考,2-30 秒,参考 10 图/5 视频/5 音频(视频、音频各合计 ≤15s),480p/720p/1080p)'],
+  ['kling/v4','Kling 4.0(Fal 托管;文生/首尾帧/多模态参考,3-30 秒,参考 10 图/5 视频(视频合计 ≤30s),不收参考音频,720p/1080p)'],
+  ['fal-ai/kling-video/v3/pro','Kling 3.0 Pro(Fal 托管;首尾帧,3-15 秒,原生音频,不支持参考素材)'],
+  ['fal-ai/kling-video/v3/standard','Kling 3.0 Standard(Fal 托管;首尾帧,3-15 秒,原生音频,不支持参考素材)'],
+];
+const MINIMAX_TTS_MODELS=[
+  ['speech-2.8-hd','Speech 2.8 HD(最新,40 语种/7 情绪)'],
+  ['speech-2.8-turbo','Speech 2.8 Turbo(低延迟)'],
+  ['speech-2.6-hd','Speech 2.6 HD'],
+  ['speech-02-hd','Speech 02 HD'],
+];
+
+const PROVIDER_META={
+  code:{label:'代码作曲'},
+  gameagents:{label:'GameAgents'},
+  openrouter:{label:'OpenRouter'},
+  volcengine:{label:'火山引擎'},
+  byteplus:{label:'BytePlus'},   // 2026-12-03 起不单列标签,并进「火山引擎」标签的接口区域(见 ARK_KINDS)
+  fal:{label:'Fal'},
+  minimax:{label:'MiniMax'},
+  rhapi:{label:'RH'},
+  comfyui:{label:'ComfyUI'},
+  elevenlabs:{label:'ElevenLabs'},
+};
+// ComfyUI 渠道按用途分两套工作流的板块(主工作流 + 第二工作流):图像=文生图/图生图;
+// TTS=Voice Clone(按嗓音样本+台词出对白)/Voice Design(按嗓音文字描述出角色嗓音样本)
+const SECOND_WF={
+  image:{mainRh:'云端文生图工作流',rh:'云端图生图工作流',mainApi:'文生图API',api:'图生图API',
+         rhField:'rh_ref_workflow_id',wfField:'ref_workflow'},
+  tts:{mainRh:'云端 Voice Clone 工作流',rh:'云端 Voice Design 工作流',mainApi:'Voice Clone API',api:'Voice Design API',
+       rhField:'rh_design_workflow_id',wfField:'design_workflow'}};
+/* 火山引擎 / BytePlus 合并为一个「火山引擎」标签(2026-12-03):两者是方舟同构 API 的国内版 / 海外版,标签内「接口区域」
+   切换,默认国内版。后端渠道 id 照旧分 volcengine / byteplus(Key / 模型各自分存,genmedia 不变):火山引擎标签生效时
+   provider = 所选区域;区域另存 <kind>.volcengine.region(标签没生效时也记得选的哪个区域,其它页面的渠道下拉据此只列这一个) */
+const ARK_KINDS=['image','video'];
+const ARK_REGIONS=[['volcengine','国内版(火山方舟)'],['byteplus','海外版(BytePlus ModelArk)']];
+const SECTIONS={
+  image:{providers:['gameagents','openrouter','volcengine','fal','minimax','rhapi','comfyui']},
+  video:{providers:['gameagents','openrouter','volcengine','fal','minimax','rhapi','comfyui']},
+  music:{providers:['code','gameagents','openrouter','elevenlabs','comfyui']},   // code=代码作曲(2026-10-20 首位,网页版新装默认;桌面端新装默认 GameAgents,由服务端默认配置给出)
+  tts:{providers:['gameagents','openrouter','volcengine','elevenlabs','minimax','comfyui']},
+};
+/* 界面隐藏的渠道标签(面板仍构建、配置照常读写;已生效的渠道仍显示,免得选中项看不见;生效渠道下拉同理) */
+// 隐藏的渠道标签:仍是生效渠道时照常显示(见 chanView)。语言模型的 OpenRouter 2026-10-22 起隐藏(云端模型同日隐藏,2026-10-26 恢复)
+const HIDDEN_TABS={image:['minimax'],video:['minimax'],text:['openrouter']};
+/* Eleven Music(POST /v1/music):BGM 配乐渠道,时长可指定(3–600s)或模型自定 */
+const EL_MUSIC_MODELS=[
+  ['music_v1','Eleven Music v1(官方默认)'],
+  ['music_v2','Eleven Music v2(最新)'],
+];
+/* 新版豆包语音(X-Api-Key 单头鉴权)。音色库模式:Seed-TTS 档(openspeech v3 单向流式的 X-Api-Resource-Id);
+   音色设计模式:Voice Design / Voice Clone 两格各选 Doubao-音频生成 1.0(非流式 /tts/create,用语音 API Key)
+   或 1.5(2026-12-03,火山方舟 contents/generations,用方舟 ARK API Key;火山能每次直接带参考音频的就这两个)。
+   声音复刻 2.0 档已移除(2026-10-02) */
+const VOLC_TTS_MODELS=[
+  ['seed-tts-2.0','Doubao-Seed-TTS 2.0(最新,深度语义理解/指令式情感控制)'],
+  ['seed-tts-1.0','Doubao-Seed-TTS 1.0'],
+];
+const VOLC_TTS_DESIGN_MODELS=[['seed-audio-1.0','Doubao-音频生成 1.0'],['doubao-seed-audio-1-5-261128','Doubao-音频生成 1.5']];
+const VOLC_SEEDAUDIO15='doubao-seed-audio-1-5-261128';
+const EL_TTS_MODELS=[
+  ['eleven_v3','Eleven v3 · 最新,情感表现力强(文内 [audio tag] 控情绪)(默认)'],
+  ['eleven_multilingual_v2','Multilingual v2 · 29 语种,稳定'],
+  ['eleven_turbo_v2_5','Turbo v2.5 · 32 语种,低延迟'],
+  ['eleven_flash_v2_5','Flash v2.5 · 最快/最省'],
+];
+
+/* ---------- 构建 UI ---------- */
+function el(tag,attrs={},html){const d=document.createElement(tag);Object.assign(d,attrs);if(html!==undefined)d.innerHTML=html;return d}
+
+/* 渠道标签与生效渠道分开(2026-10-21):标签页只切换正在查看 / 编辑的渠道面板,不改生效渠道——改某个渠道的配置
+   (如换 ComfyUI 工作流)不必先切过去再切回原渠道;生效渠道由各板块标题栏右侧「生效渠道」下拉选,✅ 标在生效渠道的
+   标签上,选中即保存;改下拉时顺带切到该渠道的标签页。sec = 板块(image/video/music/tts/dh/up/sfx/world/model3d/text/mod),
+   o:card 板块卡片选择器、list 渠道清单、label 渠道名(中文原文)、tab/panel 渠道 → 元素(面板会被整块替换,每次现查)、
+   hidden 界面隐藏的渠道(不是生效渠道时标签与下拉选项都不显示)、onView 切到某个标签时 */
+const CHAN={};
+function chanInit(sec,o){
+  const sel=el('select',{title:t('生成时实际使用的渠道(标签上的 ✅),选中即保存;标签页只用来查看 / 编辑各渠道配置,不改变生效渠道')});
+  o.list.forEach(p=>sel.appendChild(el('option',{value:p,textContent:t(o.label(p))})));
+  sel.onchange=()=>chanSet(sec,sel.value);
+  const box=el('label',{className:'eff'});
+  box.appendChild(el('span',{},t('生效渠道')));
+  box.appendChild(sel);
+  $(`${o.card}>h2`).appendChild(box);
+  o.list.forEach(p=>{o.tab(p).onclick=()=>chanView(sec,p)});
+  CHAN[sec]={...o,sel,eff:o.list[0]};
+  chanView(sec,o.list[0]);
+}
+/* 设生效渠道(装载配置 / 改下拉),并切到该渠道的标签页 */
+function chanSet(sec,p){CHAN[sec].eff=p;chanView(sec,p)}
+function chanView(sec,p){
+  const c=CHAN[sec],hidden=c.hidden||[];
+  if(c.onView)c.onView(p);
+  c.list.forEach(x=>{
+    const tb=c.tab(x);
+    tb.classList.toggle('active',x===p);
+    tb.textContent=(x===c.eff?'✅ ':'')+t(c.label(x));   // 先译再拼(词典按整段文本精确匹配)
+    tb.style.display=hidden.includes(x)&&x!==c.eff?'none':'';
+    c.panel(x).classList.toggle('show',x===p);
+  });
+  [...c.sel.options].forEach(op=>{op.hidden=hidden.includes(op.value)&&op.value!==c.eff});
+  c.sel.value=c.eff;
+}
+
+function buildSection(kind){
+  const tabs=$(`#${kind}-tabs`), panels=$(`#${kind}-panels`);
+  SECTIONS[kind].providers.forEach(p=>{
+    tabs.appendChild(el('div',{className:'tab',id:`tab-${kind}-${p}`},PROVIDER_META[p].label));
+    panels.appendChild(buildPanel(kind,p));
+  });
+  chanInit(kind,{card:`#card-${kind}`,list:SECTIONS[kind].providers,label:p=>PROVIDER_META[p].label,
+    tab:p=>$(`#tab-${kind}-${p}`),panel:p=>$(`#panel-${kind}-${p}`),hidden:HIDDEN_TABS[kind],
+    onView:p=>{if(p==='rhapi')rhLoadModels(kind,false)}});
+}
+
+function keyRow(id,placeholder){
+  const d=el('div',{className:'row'});
+  d.appendChild(el('label',{},'API Key'));
+  const inp=el('input',{type:'password',id,placeholder:placeholder||'sk-…'});
+  const show=el('button',{},'显示');
+  show.onclick=()=>{const pw=inp.type==='password';inp.type=pw?'text':'password';show.textContent=pw?'隐藏':'显示'};
+  d.appendChild(inp);d.appendChild(show);
+  return d;
+}
+
+function modelRow(selId,customId){
+  const d=el('div',{className:'row'});
+  d.appendChild(el('label',{},'模型'));
+  const sel=el('select',{id:selId});
+  const custom=el('input',{type:'text',id:customId,placeholder:'输入模型 ID',style:'display:none'});
+  sel.onchange=()=>{custom.style.display=sel.value===CUSTOM?'':'none'};
+  d.appendChild(sel);d.appendChild(custom);
+  return d;
+}
+
+function mmBaseRow(kind){
+  const d=el('div',{className:'row'});
+  d.appendChild(el('label',{},'接口区域'));
+  const sel=el('select',{id:`${kind}-mm-base`});
+  MINIMAX_BASES.forEach(([v,l])=>sel.appendChild(el('option',{value:v,textContent:l})));
+  sel.onchange=()=>mmRegionUI(kind);
+  d.appendChild(sel);
+  return d;
+}
+
+/* MiniMax 海外版/国内版账号与 Key 不互通:两区域 Key 分别保存(api_key_io/api_key_cn),
+   按「接口区域」只显示并取用对应区域的输入框 */
+function mmKeyRows(kind){
+  const io=keyRow(`${kind}-mm-key-io`,'API Key (minimax.io)');
+  io.id=`${kind}-mm-key-io-row`;
+  const cn=keyRow(`${kind}-mm-key-cn`,'API Key (minimaxi.com)');
+  cn.id=`${kind}-mm-key-cn-row`;cn.style.display='none';
+  return [io,cn];
+}
+
+function mmIsCn(kind){return $(`#${kind}-mm-base`).value.includes('minimaxi.com')}
+
+function mmRegionUI(kind){
+  const cn=mmIsCn(kind);
+  $(`#${kind}-mm-key-io-row`).style.display=cn?'none':'';
+  $(`#${kind}-mm-key-cn-row`).style.display=cn?'':'none';
+}
+
+function mmKey(kind){
+  return $(`#${kind}-mm-key-${mmIsCn(kind)?'cn':'io'}`).value.trim();
+}
+
+/* 「火山引擎」标签的接口区域(volcengine 国内版 / byteplus 海外版):只显示所选区域的 Key / 模型 / 说明 */
+function arkRegion(kind){return $(`#${kind}-ark-region`).value==='byteplus'?'byteplus':'volcengine'}
+function arkRegionUI(kind){
+  const r=arkRegion(kind);
+  ARK_REGIONS.forEach(([v])=>{$(`#${kind}-ark-${v}`).style.display=v===r?'':'none'});
+}
+/* 已存的生效渠道 → 标签:byteplus 落在「火山引擎」标签,并把接口区域切到它 */
+function arkTab(kind,p){
+  if(!ARK_KINDS.includes(kind)||!['volcengine','byteplus'].includes(p))return p;
+  $(`#${kind}-ark-region`).value=p;arkRegionUI(kind);
+  return 'volcengine';
+}
+
+/* RunningHub 国内站/国际站账号与 Key 不互通:两站 Key 分别保存
+   (rh_api_key_cn/rh_api_key_ai),按「运行方式」取用对应站点的输入框 */
+function rhKey(kind){
+  return $(`#${kind}-comfy-rhkey-${$(`#${kind}-comfy-mode`).value==='rh_ai'?'ai':'cn'}`).value.trim();
+}
+
+/* RH = RunningHub 标准模型 API(图像/视频;与 ComfyUI 渠道的 RunningHub 工作流运行方式无关)。
+   runninghub.ai / runninghub.cn 两站账号与 Key 不互通,Key 按站点分存(api_key_ai/api_key_cn);
+   模型下拉由服务端解析官方文档目录自动获取(首次约 1 分钟,之后缓存 24h),切到 RH 标签页时才拉取;
+   图像分文生图/图生图两个模型(按有无参考图自动选),视频一个模型(按输入在同系列端点间自动切换) */
+const RH_SITES=[['ai','runninghub.ai'],['cn','runninghub.cn']];
+const RH_KEYS_URL={ai:'https://www.runninghub.ai/call-api/bill-task?tab=keys',
+                   cn:'https://www.runninghub.cn/call-api/bill-task?tab=keys'};
+const RH_SIDES={image:[['t2i','文生图模型'],['i2i','图生图模型']],video:[['model','模型']],
+                model3d:[['t23d','文生 3D 模型'],['i23d','图生 3D 模型']]};
+const RH_TASKS={image:{t2i:['text-to-image'],i2i:['image-to-image','reference-to-image']},
+                video:{model:['reference-to-video','image-to-video','text-to-video']},
+                model3d:{t23d:['text-to-3d'],i23d:['image-to-3d','multiview-to-3d']}};
+const RH_TASK_LABELS={'text-to-image':'文生图','image-to-image':'图生图','reference-to-image':'参考生图',
+                      'reference-to-video':'多模态参考生视频','image-to-video':'图生视频','text-to-video':'文生视频',
+                      'text-to-3d':'文生 3D','image-to-3d':'图生 3D','multiview-to-3d':'多视图生 3D'};
+const RH_STATE={};   // `${kind}:${site}` -> {loading, models}
+function buildRhApiPanel(d,kind){
+  const sr=el('div',{className:'row'});
+  sr.appendChild(el('label',{},'渠道'));
+  const sel=el('select',{id:`${kind}-rh-site`});
+  RH_SITES.forEach(([v,l])=>sel.appendChild(el('option',{value:v,textContent:l})));
+  sel.onchange=()=>{rhSiteUI(kind);rhLoadModels(kind,false)};
+  sr.appendChild(sel);d.appendChild(sr);
+  RH_SITES.forEach(([s,l])=>{
+    const r=keyRow(`${kind}-rh-key-${s}`,`API Key (${l})`);
+    r.id=`${kind}-rh-key-${s}-row`;d.appendChild(r);
+  });
+  RH_SIDES[kind].forEach(([side,label],i)=>{
+    const r=el('div',{className:'row'});
+    r.appendChild(el('label',{},label));
+    r.appendChild(el('select',{id:`${kind}-rh-${side}`}));
+    if(i===0){
+      const b=el('button',{id:`${kind}-rh-refresh`},'刷新模型列表');
+      b.onclick=()=>rhLoadModels(kind,true);
+      r.appendChild(b);
+    }
+    d.appendChild(r);
+  });
+  d.appendChild(el('div',{className:'status',id:`${kind}-rh-status`}));
+  const h=el('div',{className:'hint'});
+  h.appendChild(el('span',{},kind==='image'
+    ?'RunningHub 模型 API(Seedream、Nano Banana、GPT Image、Qwen Image、Wan 等);无参考图用文生图模型、带参考图自动用图生图模型;尺寸/画幅/分辨率/参考图上限按所选模型参数表自动映射。'
+    :kind==='model3d'
+    ?'RunningHub 模型 API 的 3D 端点(Hunyuan3D 3.1、Tripo、Hitem3D、Meshy、Miora 等);只有文字描述时用文生 3D 模型,有参考图(单张或多视图)时用图生 3D 模型。'
+    :'RunningHub 模型 API(Seedance、Kling、Vidu、Wan、Veo、MiniMax H3 等);按本次输入(首尾帧/参考素材/纯文本)在同系列端点间自动切换;时长/分辨率/画幅取所选模型支持的最接近值。'));
+  h.appendChild(el('span',{},' API Key 在 '));
+  h.appendChild(el('a',{id:`${kind}-rh-keylink`,target:'_blank',textContent:'RunningHub 控制台「API Key」'}));
+  h.appendChild(el('span',{},' 创建(模型 API 仅支持企业共享 API Key;两站账号与 Key 不互通,「渠道」须与 Key 来源一致)'));
+  d.appendChild(h);
+}
+/* Fal 模型发现(2026-10-06):搜 Fal 平台模型目录(GET /providers/fal/models,modules/fal_models.py),
+   点「选用」把模型 ID 填进上面的模型栏(内置清单里有的直接选中,没有的填进「自定义…」)并自动保存。
+   内置清单以外的模型由 genmedia 按该端点的参数表自动适配请求体。 */
+function buildFalSearch(d,kind){
+  const r=el('div',{className:'row'});r.dataset.nosave='';   // 检索框不是配置,不触发自动保存
+  r.appendChild(el('label',{},'搜索 Fal 模型'));
+  const q=el('input',{type:'text',id:`${kind}-fal-q`,placeholder:'关键词,如 veo / kling / flux;留空列出热门模型'});
+  const b=el('button',{id:`${kind}-fal-search`},'搜索');
+  b.onclick=()=>falSearch(kind);
+  q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();falSearch(kind)}};
+  r.appendChild(q);r.appendChild(b);d.appendChild(r);
+  d.appendChild(el('div',{className:'status',id:`${kind}-fal-status`}));
+  d.appendChild(el('div',{className:'fal-hits',id:`${kind}-fal-hits`}));
+  if(kind!=='model3d')   // 3D 只搜 image-to-3d / text-to-3d 类别;3D 生成一律按端点参数表组请求体(modules/model3d.fal_body),不分内置 / 适配
+    d.appendChild(el('div',{className:'hint'},'搜到的模型不在上面清单里时,系统按该端点的参数表组请求:时长、分辨率、画幅取它支持的最接近值,不支持的输入(如尾帧、参考图)会直接报错;这些模型尚未逐个实测。'));
+}
+async function falSearch(kind){
+  const status=$(`#${kind}-fal-status`), box=$(`#${kind}-fal-hits`), btn=$(`#${kind}-fal-search`);
+  if(btn.disabled)return;
+  btn.disabled=true;box.innerHTML='';
+  status.className='status';status.textContent=t('正在搜索 Fal 模型目录…');
+  try{
+    const r=await api(`/api/v1/providers/fal/models?kind=${kind}&q=${encodeURIComponent($(`#${kind}-fal-q`).value.trim())}`);
+    const rows=r.models||[];
+    status.className='status ok';
+    status.textContent=rows.length?I18N.f('找到 {n} 个模型,点「选用」填入上面的模型栏',{n:rows.length}):t('没有找到匹配的模型');
+    rows.forEach(m=>{
+      const row=el('div',{className:'fal-hit',title:m.description||''});
+      const pick=el('button',{},t('选用'));
+      pick.onclick=()=>falPick(kind,m);
+      row.appendChild(pick);
+      row.appendChild(el('span',{className:'fal-hit-name',textContent:m.name}));
+      row.appendChild(el('code',{textContent:m.id}));
+      row.appendChild(el('span',{className:'fal-hit-tasks',textContent:(m.tasks||[]).join(' · ')}));
+      if('builtin' in m)   // 3D 搜索结果不带 builtin(3D 端点全部按参数表组请求体)
+        row.appendChild(el('span',{className:'fal-hit-tag',textContent:t(m.builtin?'已内置适配':'按参数表自动适配')}));
+      box.appendChild(row);
+    });
+  }catch(e){
+    status.className='status err';status.textContent=`${t('搜索 Fal 模型目录失败')}: ${e.message||e}`;
+  }finally{btn.disabled=false}
+}
+function falPick(kind,m){
+  const sel=$(`#${kind}-fal-model`), custom=$(`#${kind}-fal-custom`);
+  const listed=[...sel.options].some(o=>o.value===m.id);
+  sel.value=listed?m.id:CUSTOM;
+  custom.style.display=listed?'none':'';
+  if(!listed)custom.value=m.id;
+  const status=$(`#${kind}-fal-status`);
+  status.className='status ok';
+  status.textContent=I18N.f('已填入 {id}',{id:m.id});
+  autoSave();
+}
+function rhSite(kind){return $(`#${kind}-rh-site`).value==='cn'?'cn':'ai'}
+function rhSiteUI(kind){
+  const site=rhSite(kind);
+  RH_SITES.forEach(([s])=>{$(`#${kind}-rh-key-${s}-row`).style.display=s===site?'':'none'});
+  $(`#${kind}-rh-keylink`).href=RH_KEYS_URL[site];
+}
+/* 下拉填充:按任务分组;已保存但不在目录里的模型保留在首位(目录拉取失败时也不丢配置) */
+function rhFillSelect(kind,side,models,value){
+  const sel=$(`#${kind}-rh-${side}`);
+  const cur=value!==undefined?value:(sel.value||sel.dataset.saved);
+  sel.innerHTML='';
+  const tasks=RH_TASKS[kind][side];
+  const rows=(models||[]).filter(m=>tasks.includes(m.task));
+  if(cur&&!rows.some(m=>m.id===cur))sel.appendChild(el('option',{value:cur,textContent:cur}));
+  tasks.forEach(tk=>{
+    const g=rows.filter(m=>m.task===tk);
+    if(!g.length)return;
+    const og=el('optgroup',{label:t(RH_TASK_LABELS[tk]||tk)});
+    g.forEach(m=>og.appendChild(el('option',{value:m.id,textContent:`${m.name} · ${m.id}`})));
+    sel.appendChild(og);
+  });
+  if(cur)sel.value=cur;
+  sel.dataset.saved=sel.value;
+}
+async function rhLoadModels(kind,refresh){
+  const site=rhSite(kind), key=`${kind}:${site}`, st=RH_STATE[key]||(RH_STATE[key]={});
+  const status=$(`#${kind}-rh-status`);
+  if(st.models&&!refresh){RH_SIDES[kind].forEach(([side])=>rhFillSelect(kind,side,st.models));return}
+  if(st.loading)return;
+  st.loading=true;
+  status.className='status';status.textContent=t('正在获取模型列表…(首次约 1 分钟)');
+  try{
+    const r=await api(`/api/v1/providers/rhapi/models?site=${site}&kind=${kind}${refresh?'&refresh=true':''}`);
+    st.models=r.models||[];
+    if(rhSite(kind)===site){
+      RH_SIDES[kind].forEach(([side])=>rhFillSelect(kind,side,st.models));
+      status.className='status ok';status.textContent=`${t('已获取模型')} ${st.models.length}`;
+    }
+  }catch(e){
+    status.className='status err';status.textContent=`${t('获取模型列表失败')}: ${e.message||e}`;
+  }finally{st.loading=false}
+}
+
+function fillSelect(sel,options,value,customValue){
+  sel.innerHTML='';
+  options.forEach(([v,label])=>sel.appendChild(el('option',{value:v,textContent:label})));
+  sel.appendChild(el('option',{value:CUSTOM,textContent:'自定义…'}));
+  const vals=options.map(o=>o[0]);
+  if(value&&vals.includes(value)){sel.value=value}
+  else if(value||customValue){sel.value=CUSTOM}
+  else{sel.value=vals[0]??CUSTOM}
+  const custom=sel.parentElement.querySelector('input[type=text]');
+  if(custom){custom.style.display=sel.value===CUSTOM?'':'none';
+    if(sel.value===CUSTOM)custom.value=customValue||value||''}
+}
+
+let GAMEAGENTS_ACCOUNT=null;
+let GAMEAGENTS_ACCOUNT_READY=false;
+function gameagentsBridge(){
+  const bridge=window.gameagentsDesktop;
+  return bridge&&typeof bridge.account==='function'&&typeof bridge.login==='function'?bridge:null;
+}
+function renderGameAgentsAccount(){
+  const bridge=gameagentsBridge();
+  document.querySelectorAll('.gameagents-account').forEach(node=>{
+    node.textContent=!bridge?t('仅支持桌面客户端')
+      :GAMEAGENTS_ACCOUNT?`${GAMEAGENTS_ACCOUNT.email||GAMEAGENTS_ACCOUNT.phone||GAMEAGENTS_ACCOUNT.id} · ${t('余额')} ${typeof GAMEAGENTS_ACCOUNT.balance==='number'?'$'+GAMEAGENTS_ACCOUNT.balance.toFixed(2):t('未知')}`
+      :t('未登录');
+  });
+  document.querySelectorAll('.gameagents-auth').forEach(button=>{
+    button.style.display=bridge?'':'none';
+    button.textContent=GAMEAGENTS_ACCOUNT?t('充值'):t('登录');
+    button.disabled=false;
+  });
+}
+async function refreshGameAgentsAccount(){
+  const bridge=gameagentsBridge();
+  GAMEAGENTS_ACCOUNT=null;
+  if(bridge){try{GAMEAGENTS_ACCOUNT=await bridge.account()}catch(e){GAMEAGENTS_ACCOUNT=null}}
+  GAMEAGENTS_ACCOUNT_READY=true;
+  renderGameAgentsAccount();
+  return GAMEAGENTS_ACCOUNT;
+}
+/* 充值页:gameagents.cc 账户页钱包 */
+const GAMEAGENTS_WALLET_URL='https://gameagents.cc/account/#wallet';
+async function gameagentsAuth(button){
+  const bridge=gameagentsBridge();if(!bridge)return;
+  if(GAMEAGENTS_ACCOUNT){
+    const url=GAMEAGENTS_WALLET_URL;
+    if(typeof bridge.openExternal==='function')await bridge.openExternal(url);
+    else window.open(url,'_blank','noopener');
+    return;
+  }
+  button.disabled=true;
+  try{await bridge.login()}
+  finally{button.disabled=false;await refreshGameAgentsAccount()}
+}
+/* GameAgents 图像渠道分文生图/图生图两个 profile(2026-09-18,同 ComfyUI 的 workflow/参考图工作流两套):
+   genmedia 无参考图用 t2i、带参考图用 i2i;其余类别仍是单一模型。ids: image-gameagents-model-t2i / -i2i */
+const GAMEAGENTS_IMAGE_SIDES=[['t2i','文生图模型'],['i2i','图生图模型']];
+/* TTS 同理分 Voice Design / Voice Clone 两个 profile(2026-09-20):出嗓音样本用 design、对白/旁白用 clone。
+   ids: tts-gameagents-model-design / -clone */
+const GAMEAGENTS_SIDES={image:GAMEAGENTS_IMAGE_SIDES,
+                      tts:[['design','Voice Design 模型'],['clone','Voice Clone 模型']]};
+function gameagentsModelSelects(kind){
+  return GAMEAGENTS_SIDES[kind]?GAMEAGENTS_SIDES[kind].map(([side])=>[side,$(`#${kind}-gameagents-model-${side}`)])
+                             :[['',$(`#${kind}-gameagents-model`)]];
+}
+function gameagentsModelRow(kind){
+  const build=(id,label)=>{
+    const row=el('div',{className:'row',id:id+'-row'});
+    row.appendChild(el('label',{},label));
+    row.appendChild(el('select',{id}));
+    const refresh=el('button',{},'刷新列表');
+    refresh.onclick=()=>kind==='text'?loadGameAgentsModels(kind,true):refreshGameAgentsMediaModels();
+    row.appendChild(refresh);
+    return row;
+  };
+  if(!GAMEAGENTS_SIDES[kind])return build(`${kind}-gameagents-model`,'模型');
+  const frag=document.createDocumentFragment();
+  GAMEAGENTS_SIDES[kind].forEach(([side,label])=>frag.appendChild(build(`${kind}-gameagents-model-${side}`,label)));
+  return frag;
+}
+
+/* ---------- TTS 语音模式(2026-10-02):每个渠道先选模式,再显示该模式要选的项 ----------
+   音色设计 = Voice Design 模型 + Voice Clone 模型;音色库 = 音色库 + 模型。音色库由系统自动拉取、按人物
+   自动选型,界面不设默认音色、不列音色、不试听。配置键 tts.<渠道>.voice_mode(comfyui 段的 mode 是运行方式) */
+const TTS_VOICE_MODES={gameagents:['design','library'],comfyui:['design','library'],volcengine:['design','library'],
+                       openrouter:['library'],elevenlabs:['library'],minimax:['library']};
+const TTS_MODE_LABEL={design:'音色设计',library:'音色库'};
+const TTS_LIBRARY_LABEL={gameagents:'本地(data/TimbreModel)',comfyui:'本地(data/TimbreModel)',
+  volcengine:'火山引擎音色库',openrouter:'所选模型自带的音色',elevenlabs:'ElevenLabs 账号内音色',minimax:'MiniMax 音色库'};
+const TTS_HINT_LIBRARY_LOCAL='音色库模式:系统按人物的声纹卡自动从本地音色库给每个人物选一段参考音频,模型拿它当参考生成对白和旁白;不需要在这里设置音色';
+const TTS_HINT_LIBRARY_CLOUD='音色库模式:系统自动拉取音色库,按人物的声纹卡给每个人物选音色并登记到项目选角表;不需要在这里设置音色';
+const TTS_HINT_DESIGN='Voice Design 模型按角色嗓音的文字描述生成嗓音样本(人物嗓音设计时用),Voice Clone 模型按嗓音样本 + 对白文字生成对白';
+function ttsModeRow(p){
+  const r=el('div',{className:'row'});
+  r.appendChild(el('label',{},'模式'));
+  const sel=el('select',{id:`tts-${p}-voicemode`});
+  TTS_VOICE_MODES[p].forEach(m=>sel.appendChild(el('option',{value:m,textContent:t(TTS_MODE_LABEL[m])})));
+  sel.onchange=()=>ttsModeUI(p);
+  r.appendChild(sel);
+  if(TTS_VOICE_MODES[p].length<2){
+    sel.disabled=true;
+    r.appendChild(el('span',{style:'color:var(--muted);font-size:12px'},'该渠道只支持音色库模式'));
+  }
+  return r;
+}
+function ttsLibraryRow(p){
+  const r=el('div',{className:'row',id:`tts-${p}-library-row`});
+  r.appendChild(el('label',{},'音色库'));
+  const sel=el('select',{id:`tts-${p}-library`});
+  sel.appendChild(el('option',{value:p==='gameagents'||p==='comfyui'?'local':'provider',
+                               textContent:t(TTS_LIBRARY_LABEL[p])}));
+  r.appendChild(sel);
+  return r;
+}
+function ttsModeHints(p,library,design){
+  const frag=document.createDocumentFragment();
+  if(design)frag.appendChild(el('div',{className:'hint',id:`tts-${p}-hint-design`},design));
+  frag.appendChild(el('div',{className:'hint',id:`tts-${p}-hint-library`},library));
+  return frag;
+}
+function ttsVoiceMode(p){const sel=$(`#tts-${p}-voicemode`);return sel&&sel.value==='design'?'design':'library'}
+/* 火山音色设计:任一格选了音频生成 1.5 才显示「ARK API Key」行(1.5 走火山方舟,与语音 API Key 不同体系) */
+function volcArkKeyUI(){
+  const row=$('#tts-volc-ark-row');if(!row)return;
+  const on=ttsVoiceMode('volcengine')==='design'
+    &&['#tts-volc-design-model','#tts-volc-clone-model'].some(id=>($(id)||{}).value===VOLC_SEEDAUDIO15);
+  row.style.display=on?'':'none';
+}
+function ttsModeUI(p){
+  const design=ttsVoiceMode(p)==='design';
+  const show=(id,on)=>{const n=$(id);if(n)n.style.display=on?'':'none'};
+  show(`#tts-${p}-library-row`,!design);
+  show(`#tts-${p}-hint-design`,design);
+  show(`#tts-${p}-hint-library`,!design);
+  if(p==='gameagents'){
+    show('#tts-gameagents-model-design-row',design);
+    const lb=$('#tts-gameagents-model-clone-row label');
+    if(lb)lb.textContent=t(design?'Voice Clone 模型':'模型');
+  }else if(p==='volcengine'){
+    show('#tts-volc-design-rows',design);
+    show('#tts-volc-library-rows',!design);
+    volcArkKeyUI();
+  }else if(p==='comfyui'){
+    comfyModeUI('tts');   // 运行方式决定显示本地还是云端那一行,再按语音模式收起 Voice Design 工作流行
+  }
+}
+
+function buildPanel(kind,p){
+  const d=el('div',{className:'panel',id:`panel-${kind}-${p}`});
+  if(p==='code'){buildCodeMusicPanel(d);return d}
+  if(p==='gameagents'){
+    const account=el('div',{className:'row'});
+    account.appendChild(el('label',{},'账号'));
+    account.appendChild(el('span',{className:'gameagents-account'},t('检查登录状态…')));
+    const auth=el('button',{className:'gameagents-auth'},t('登录'));
+    auth.onclick=()=>gameagentsAuth(auth);
+    account.appendChild(auth);d.appendChild(account);
+    if(kind==='tts')d.appendChild(ttsModeRow('gameagents'));
+    if(kind==='tts')d.appendChild(ttsLibraryRow('gameagents'));
+    d.appendChild(gameagentsModelRow(kind));
+    d.appendChild(el('div',{className:'hint',id:`${kind}-gameagents-hint`},
+      t('使用已登录的 GameAgents 桌面端账号调用模型')));
+    if(kind==='image')d.appendChild(el('div',{className:'hint'},
+      t('文生图模型用于无参考图出图,图生图模型用于带参考图出图')));
+    if(kind==='tts')d.appendChild(ttsModeHints('gameagents',t(TTS_HINT_LIBRARY_LOCAL),t(TTS_HINT_DESIGN)));
+    if(kind==='digitalhuman')d.appendChild(el('div',{className:'hint'},
+      t('数字人模型(如 infiniteTalk-1char 单人 / infiniteTalk-2char 双人):人物图片 + 对白音频生成说话片段')));
+    if(kind==='scale')d.appendChild(el('div',{className:'hint'},
+      t('超分模型(如 scale-seedvr2):源视频上传后出高分辨率版,目标尺寸=目标分辨率 × 画幅,输出尺寸不一致时自动缩到目标档;登录桌面端账号计费')));
+  }else if(p==='openrouter'){
+    d.appendChild(keyRow(`${kind}-or-key`,'sk-or-v1-…'));
+    const vr=el('div',{className:'row'});
+    vr.appendChild(el('label',{},''));
+    const vb=el('button',{},'验证 Key');
+    vb.onclick=async()=>{
+      const st=$(`#${kind}-or-keystatus`);st.className='status';st.textContent='验证中…';
+      const r=await api('/api/v1/providers/openrouter/test',{api_key:$(`#${kind}-or-key`).value.trim()}).catch(e=>({ok:false,error:e.message}));
+      st.className='status '+(r.ok?'ok':'err');
+      st.textContent=r.ok?`${t('✓ Key 有效')}${r.label?'('+r.label+')':''}${r.limit!=null?' · '+t('额度')+' $'+r.limit:''}`:'✗ '+(r.error||t('验证失败'));
+    };
+    vr.appendChild(vb);d.appendChild(vr);
+    d.appendChild(el('div',{className:'status',id:`${kind}-or-keystatus`}));
+    const mr=modelRow(`${kind}-or-model`,`${kind}-or-custom`);
+    const rb=el('button',{},'刷新列表');
+    rb.onclick=()=>loadOpenRouterModels(kind,true);
+    mr.appendChild(rb);d.appendChild(mr);
+    d.appendChild(el('div',{className:'hint',id:`${kind}-or-hint`},
+      I18N.f('从 OpenRouter 拉取所有支持{kind}输出的模型;也可选「自定义…」手填模型 ID',{kind:t(KIND_LABEL[kind])})));
+    if(kind==='tts'){
+      d.insertBefore(ttsModeRow('openrouter'),mr);
+      d.insertBefore(ttsLibraryRow('openrouter'),mr);
+      d.appendChild(ttsModeHints('openrouter',
+        t(TTS_HINT_LIBRARY_CLOUD)+'<br>'+t('没有公开音色清单的模型(如 Fish Audio)不能用于音色库模式')));
+    }
+  }else if(p==='volcengine'&&kind==='tts'){
+    d.appendChild(keyRow('tts-volc-key','新版控制台「API Key 管理」创建的 API Key'));
+    d.appendChild(ttsModeRow('volcengine'));
+    // 音色设计:Voice Design / Voice Clone 两格
+    const dw=el('div',{id:'tts-volc-design-rows',className:'rowgroup'});
+    [['tts-volc-design-model','Voice Design 模型'],['tts-volc-clone-model','Voice Clone 模型']].forEach(([id,label])=>{
+      const r=el('div',{className:'row'});
+      r.appendChild(el('label',{},label));
+      const sel=el('select',{id});
+      VOLC_TTS_DESIGN_MODELS.forEach(([v,l])=>sel.appendChild(el('option',{value:v,textContent:t(l)})));
+      sel.onchange=volcArkKeyUI;
+      r.appendChild(sel);dw.appendChild(r);
+    });
+    // 音频生成 1.5 用的方舟 Key:留空沿用图像 / 视频「火山引擎」标签填的方舟 Key(genmedia _volc_tts_ark_key 同口径)
+    const ak=el('div',{id:'tts-volc-ark-row',className:'rowgroup'});
+    const akr=keyRow('tts-volc-ark-key','火山方舟 ARK API Key');
+    akr.querySelector('label').textContent='ARK API Key';
+    ak.appendChild(akr);
+    ak.appendChild(el('div',{className:'hint'},
+      t('Doubao-音频生成 1.5 走火山方舟,用方舟「API Key 管理」创建的 Key(与上面的语音 API Key 不是同一把);留空则沿用图像 / 视频「火山引擎」标签填的方舟 Key。只用 1.5 时上面的语音 API Key 可以不填')));
+    dw.appendChild(ak);
+    d.appendChild(dw);
+    // 音色库:音色库 + 模型 + 拉音色库用的账号 Access Key / Secret Key(只在这个模式下要填)
+    const lw=el('div',{id:'tts-volc-library-rows',className:'rowgroup'});
+    lw.appendChild(ttsLibraryRow('volcengine'));
+    lw.appendChild(modelRow('tts-volc-model','tts-volc-custom'));
+    [['tts-volc-ak','Access Key','火山引擎账号的 Access Key ID'],
+     ['tts-volc-sk','Secret Key','火山引擎账号的 Secret Access Key']].forEach(([id,label,ph])=>{
+      const r=keyRow(id,ph);
+      r.querySelector('label').textContent=label;
+      lw.appendChild(r);
+    });
+    d.appendChild(lw);
+    const apiKeyHint='API Key 在新版语音技术控制台「<a href="https://console.volcengine.com/speech/new/setting/apikeys" target="_blank">API Key 管理</a>」';
+    d.appendChild(ttsModeHints('volcengine',
+      t(TTS_HINT_LIBRARY_CLOUD)+'<br>'+apiKeyHint
+        +';音色库用的 Access Key / Secret Key 在火山引擎控制台「<a href="https://console.volcengine.com/iam/keymanage/" target="_blank">API 访问密钥</a>」创建',
+      t('描述定制嗓音:免选音色——角色配音按项目声纹卡(voice.json 声学字段)自动拼装声线描述,旁白按项目旁白声线卡冻结描述(无卡按工单 --instructions);项目已有冻结 voiceprint 样本时自动作参考锚,同一角色逐句/逐段合成不漂音色。')
+        +'<br>'+apiKeyHint));
+  }else if(p==='volcengine'){
+    // 接口区域(见 ARK_KINDS):国内版 = 火山方舟,海外版 = BytePlus ModelArk;两边账号与 Key 不互通,Key / 模型各自保存
+    const rr=el('div',{className:'row'});
+    rr.appendChild(el('label',{},'接口区域'));
+    const rs=el('select',{id:`${kind}-ark-region`});
+    ARK_REGIONS.forEach(([v,l])=>rs.appendChild(el('option',{value:v,textContent:l})));
+    rs.onchange=()=>arkRegionUI(kind);
+    rr.appendChild(rs);d.appendChild(rr);
+    const vg=el('div',{id:`${kind}-ark-volcengine`,className:'rowgroup'});
+    vg.appendChild(keyRow(`${kind}-volc-key`,'火山方舟 ARK API Key'));
+    vg.appendChild(modelRow(`${kind}-volc-model`,`${kind}-volc-custom`));
+    vg.appendChild(el('div',{className:'hint'},kind==='image'
+      ?'<a href="https://console.volcengine.com/ark/" target="_blank">火山方舟</a>图片生成 API(Seedream 系列);更新的模型(如 Seedream 5.0 lite)可选「自定义…」填 Model ID,也可填「推理接入点 ep-…」'
+      :'<a href="https://console.volcengine.com/ark/" target="_blank">火山方舟</a>视频生成 API;模型 ID 也可填「推理接入点 ep-…」'));
+    const bg=el('div',{id:`${kind}-ark-byteplus`,className:'rowgroup'});
+    bg.style.display='none';
+    bg.appendChild(keyRow(`${kind}-bp-key`,'BytePlus ModelArk API Key'));
+    bg.appendChild(modelRow(`${kind}-bp-model`,`${kind}-bp-custom`));
+    bg.appendChild(el('div',{className:'hint'},kind==='image'
+      ?'BytePlus ModelArk 图片生成 API(海外区,Seedream 系列);Key 在 <a href="https://console.byteplus.com/ark" target="_blank">ModelArk 控制台</a> 生成;更新的模型可选「自定义…」填 Model ID,也可填「推理接入点 ep-…」'
+      :'BytePlus ModelArk 视频生成 API(海外区,Seedance 系列);Key 在 <a href="https://console.byteplus.com/ark" target="_blank">ModelArk 控制台</a> 生成;模型 ID 也可填「推理接入点 ep-…」'));
+    d.appendChild(vg);d.appendChild(bg);
+  }else if(p==='rhapi'){
+    buildRhApiPanel(d,kind);
+  }else if(p==='fal'){
+    d.appendChild(keyRow(`${kind}-fal-key`,'Fal API Key'));
+    d.appendChild(modelRow(`${kind}-fal-model`,`${kind}-fal-custom`));
+    buildFalSearch(d,kind);
+    d.appendChild(el('div',{className:'hint'},(kind==='image'
+      ?'Fal 图像生成 API(queue.fal.run 异步队列,托管 Seedream、Nano Banana、GPT Image、FLUX.2、Qwen Image 等端点);模型 ID 填家族前缀,无参考图走文生图端点、有参考图自动切 edit 端点,「自定义…」也可填完整端点 ID;尺寸/参考图上限/seed 按模型映射;Key 与视频段 Fal 共用(任一处填写即可),在 '
+      :'Fal 视频生成 API(queue.fal.run 异步队列,托管 Seedance 2.0/2.5、MiniMax H3、Kling 3.0、Wan 3.0 等端点);模型 ID 填家族前缀,按输入自动补 text-to-video / image-to-video / reference-to-video 任务段,「自定义…」也可填完整端点 ID;分辨率/时长/参考素材上限随所选模型(与官方渠道同口径);Key 在 ')
+      +'<a href="https://fal.ai/dashboard/keys" target="_blank">fal.ai 控制台「API Keys」</a> 创建'));
+  }else if(p==='elevenlabs'&&kind==='music'){
+    d.appendChild(keyRow('music-el-key','ElevenLabs API Key(xi-api-key)'));
+    d.appendChild(modelRow('music-el-model','music-el-custom'));
+    const ir=el('div',{className:'row'});
+    ir.appendChild(el('label',{},''));
+    const lb=el('label',{style:'display:flex;align-items:center;gap:6px;color:var(--text);font-size:13px;cursor:pointer;width:auto'});
+    const cb=el('input',{type:'checkbox',id:'music-el-instr'});
+    lb.appendChild(cb);lb.appendChild(document.createTextNode(t('强制纯音乐(无人声,适合 BGM)')));
+    ir.appendChild(lb);d.appendChild(ir);
+    d.appendChild(el('div',{className:'hint'},
+      '<a href="https://elevenlabs.io/app/settings/api-keys" target="_blank">Eleven Music</a>;'
+      +'可用 --duration 指定配乐时长(3–600 秒,省略=模型按 prompt 自定);输出仅 .mp3/.opus'));
+  }else if(p==='elevenlabs'){
+    d.appendChild(keyRow('tts-el-key','ElevenLabs API Key(xi-api-key)'));
+    d.appendChild(ttsModeRow('elevenlabs'));
+    d.appendChild(ttsLibraryRow('elevenlabs'));
+    d.appendChild(modelRow('tts-el-model','tts-el-custom'));
+    d.appendChild(ttsModeHints('elevenlabs',
+      t(TTS_HINT_LIBRARY_CLOUD)+'<br>'+t('自动选型只用账号内已有的音色,公共音色库(Voice Library)的音色要先加入账号才能用')
+      +'<br>Key 在 <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank">elevenlabs.io 控制台</a>'));
+  }else if(p==='minimax'&&kind==='tts'){
+    d.appendChild(mmBaseRow('tts'));
+    mmKeyRows('tts').forEach(r=>d.appendChild(r));
+    d.appendChild(ttsModeRow('minimax'));
+    d.appendChild(ttsLibraryRow('minimax'));
+    d.appendChild(modelRow('tts-mm-model','tts-mm-custom'));
+    d.appendChild(ttsModeHints('minimax',
+      t(TTS_HINT_LIBRARY_CLOUD)+'<br>Key 在 <a href="https://platform.minimax.io/console/access" target="_blank">MiniMax 开放平台</a>「API Keys」创建,国内主体用 <a href="https://platform.minimaxi.com/console/access" target="_blank">minimaxi.com</a>(两平台账号与 Key 不互通,「接口区域」须与 Key 来源一致)'));
+  }else if(p==='minimax'){
+    d.appendChild(mmBaseRow(kind));
+    mmKeyRows(kind).forEach(r=>d.appendChild(r));
+    d.appendChild(modelRow(`${kind}-mm-model`,`${kind}-mm-custom`));
+    if(kind==='music'){
+      const ir=el('div',{className:'row'});
+      ir.appendChild(el('label',{},''));
+      const lb=el('label',{style:'display:flex;align-items:center;gap:6px;color:var(--text);font-size:13px;cursor:pointer;width:auto'});
+      const cb=el('input',{type:'checkbox',id:'music-mm-instr'});
+      lb.appendChild(cb);lb.appendChild(document.createTextNode(t('强制纯音乐(无人声,适合 BGM)')));
+      ir.appendChild(lb);d.appendChild(ir);
+    }
+    const intro=kind==='image'
+      ?'MiniMax 图片生成 API(Image-01,文/图生图,参考图仅 1 张);'
+      :kind==='video'
+      ?'MiniMax 视频生成 API(MiniMax-H3,音画同生,支持首尾帧/多参考图/参考音视频);分辨率仅 768P/2K 两档:360p/480p/720p 自动映射 768P,1080p/4k 映射 2K;时长 4-15 整数秒;'
+      :'MiniMax 音乐生成 API(Music 系列);取消「强制纯音乐」时按 prompt 自动写词演唱;输出仅 .mp3/.wav;';
+    d.appendChild(el('div',{className:'hint'},
+      intro+'Key 在 <a href="https://platform.minimax.io/console/access" target="_blank">MiniMax 开放平台</a>「API Keys」创建,国内主体用 <a href="https://platform.minimaxi.com/console/access" target="_blank">minimaxi.com</a>(两平台账号与 Key 不互通,「接口区域」须与 Key 来源一致)'));
+  }else if(p==='comfyui'){
+    // 运行方式:本地 ComfyUI / Comfy Cloud 官方云端(X-API-Key 鉴权,API 同构)
+    // / RunningHub 国内(.cn)/国际(.ai) 第三方云托管(私有 REST,工作流存云端工作区)
+    // kind='digitalhuman' 时同一面板服务数字人卡片(InfiniteTalk 工作流,无 checkpoint 行)
+    const dh=kind==='digitalhuman';
+    const sc=kind==='scale';   // 超分板块(配置段 upscale):SeedVR2 类工作流,无 checkpoint 行
+    const mr=el('div',{className:'row'});
+    mr.appendChild(el('label',{},'运行方式'));
+    const msel=el('select',{id:`${kind}-comfy-mode`});
+    [['local','本地'],['cloud','云端(Comfy Cloud)'],
+     ['rh_cn','RunningHub 国内(.cn)'],['rh_ai','RunningHub 国际(.ai)']].forEach(([v,l])=>
+      msel.appendChild(el('option',{value:v,textContent:t(l)})));
+    msel.onchange=()=>comfyModeUI(kind);
+    mr.appendChild(msel);
+    const tb=el('button',{},'测试连接');
+    tb.onclick=dh?()=>testDigitalHuman('comfyui'):async()=>{
+      const mode=$(`#${kind}-comfy-mode`).value;
+      const st=$(`#${kind}-comfy-status`);st.className='status';st.textContent='连接中…';
+      const r=await api('/api/v1/providers/comfyui/test',{
+        mode,url:$(`#${kind}-comfy-url`).value.trim(),
+        api_key:mode==='cloud'?$(`#${kind}-comfy-cloudkey`).value.trim():rhKey(kind)})
+        .catch(e=>({ok:false,error:e.message}));
+      if(r.ok&&r.runninghub){
+        st.className='status ok';
+        st.textContent=I18N.f('✓ Key 有效 · 余额 {c} RH 币 · 运行中任务 {n}',
+          {c:r.remain_coins??'?',n:r.current_tasks??'?'});
+      }else if(r.ok){
+        st.className='status ok';
+        st.textContent=I18N.f('✓ 已连接({v})· {n} 个 checkpoint',
+          {v:r.version+(r.devices?.length?' · '+r.devices.join(', '):''),n:r.checkpoints.length});
+        const sel=$(`#${kind}-comfy-ckpt`);const cur=((cfgSection(kind)||{}).comfyui||{}).checkpoint;
+        if(sel){
+          sel.innerHTML='<option value="">(默认/由工作流决定)</option>';
+          r.checkpoints.forEach(c=>sel.appendChild(el('option',{value:c,textContent:c})));
+          if(cur)sel.value=cur;
+        }
+      }else{st.className='status err';st.textContent='✗ '+(r.error||t('连接失败'))}
+    };
+    mr.appendChild(tb);d.appendChild(mr);
+    const ur=el('div',{className:'row',id:`${kind}-comfy-url-row`});
+    ur.appendChild(el('label',{},'服务地址'));
+    ur.appendChild(el('input',{type:'text',id:`${kind}-comfy-url`,placeholder:'http://127.0.0.1:8188'}));
+    d.appendChild(ur);
+    const kr=keyRow(`${kind}-comfy-cloudkey`,'Comfy Cloud API Key');
+    kr.id=`${kind}-comfy-cloudkey-row`;kr.style.display='none';
+    d.appendChild(kr);
+    const rkc=keyRow(`${kind}-comfy-rhkey-cn`,'API Key (runninghub.cn)');
+    rkc.id=`${kind}-comfy-rhkey-cn-row`;rkc.style.display='none';
+    d.appendChild(rkc);
+    const rka=keyRow(`${kind}-comfy-rhkey-ai`,'API Key (runninghub.ai)');
+    rka.id=`${kind}-comfy-rhkey-ai-row`;rka.style.display='none';
+    d.appendChild(rka);
+    d.appendChild(el('div',{className:'status',id:`${kind}-comfy-status`}));
+    // TTS 语音模式与音色库:排在运行方式 / 服务地址 / API Key 之后、工作流之前
+    if(kind==='tts'){d.appendChild(ttsModeRow('comfyui'));d.appendChild(ttsLibraryRow('comfyui'))}
+    // RunningHub 工作区无列表 OpenAPI:按 ID 验证后加入本地收藏,再从收藏下拉选用
+    const rw=el('div',{className:'row',id:`${kind}-comfy-rhwf-row`,style:'display:none'});
+    rw.appendChild(el('label',{},SECOND_WF[kind]?SECOND_WF[kind].mainRh:dh?'云端数字人工作流':sc?'云端超分工作流':'云端工作流'));
+    const rsel=el('select',{id:`${kind}-comfy-rhwf`});
+    rw.appendChild(rsel);
+    const rmb=el('button',{title:'从收藏中移除所选工作流'},'移除');
+    rmb.onclick=()=>rhRemoveWf(kind);
+    rw.appendChild(rmb);d.appendChild(rw);
+    if(SECOND_WF[kind]){
+      const rw2=el('div',{className:'row',id:`${kind}-comfy-rhrefwf-row`,style:'display:none'});
+      rw2.appendChild(el('label',{},SECOND_WF[kind].rh));
+      rw2.appendChild(el('select',{id:`${kind}-comfy-rhrefwf`}));
+      // TTS:Voice Design 排在 Voice Clone 上面(与其它渠道「先 Design 后 Clone」一致);图像仍是文生图在前
+      if(kind==='tts')d.insertBefore(rw2,rw);else d.appendChild(rw2);
+    }
+    const ar=el('div',{className:'row',id:`${kind}-comfy-rhadd-row`,style:'display:none'});
+    ar.dataset.nosave='';   // 待添加的 ID / 备注不是配置,「验证并添加」成功后才存
+    ar.appendChild(el('label',{},'添加工作流'));
+    ar.appendChild(el('input',{type:'text',id:`${kind}-comfy-rhadd`,
+      placeholder:t('工作流 ID 或页面链接')}));
+    ar.appendChild(el('input',{type:'text',id:`${kind}-comfy-rhnote`,
+      placeholder:t('备注名(可选)'),style:'max-width:130px'}));
+    const ab=el('button',{},'验证并添加');
+    ab.onclick=()=>rhAddWf(kind);
+    ar.appendChild(ab);d.appendChild(ar);
+    // RunningHub 运行模式(机器规格):standard 不传 instanceType 沿用平台默认
+    const ir=el('div',{className:'row',id:`${kind}-comfy-rhinst-row`,style:'display:none'});
+    ir.appendChild(el('label',{},'运行模式'));
+    const isel=el('select',{id:`${kind}-comfy-rhinst`});
+    [['standard','Standard'],['plus','Plus'],['ultra','Ultra']].forEach(([v,l])=>
+      isel.appendChild(el('option',{value:v,textContent:l})));
+    ir.appendChild(isel);d.appendChild(ir);
+    d.appendChild(el('div',{className:'hint',id:`${kind}-comfy-rhinst-hint`,style:'display:none'},
+      'RunningHub 机器规格:Standard 24G 显存,Plus 48G,Ultra 更高;规格越高按秒单价越高,以 RunningHub 网页端计费说明为准'));
+    if(!dh&&!sc){
+      const cr=el('div',{className:'row',id:`${kind}-comfy-ckpt-row`});
+      cr.appendChild(el('label',{},'Checkpoint'));
+      const sel=el('select',{id:`${kind}-comfy-ckpt`});
+      sel.appendChild(el('option',{value:'',textContent:'(默认/由工作流决定)'}));
+      cr.appendChild(sel);d.appendChild(cr);
+    }
+    const wr=wfRow(kind,`${kind}-comfy-wf`,SECOND_WF[kind]?SECOND_WF[kind].mainApi:dh?'InfiniteTalk 工作流':sc?'超分工作流 API':'工作流 API');
+    wr.id=`${kind}-comfy-wf-row`;d.appendChild(wr);
+    if(SECOND_WF[kind]){
+      const wr2=wfRow(kind,`${kind}-comfy-ref-wf`,SECOND_WF[kind].api);
+      wr2.id=`${kind}-comfy-ref-wf-row`;
+      if(kind==='tts')d.insertBefore(wr2,wr);else d.appendChild(wr2);   // TTS 同上:Voice Design 在 Voice Clone 上面
+    }
+    // 数字人:本地/云端跑 InfiniteTalk API 工作流;RunningHub 工作流普通导出件按唯一 LoadImage/LoadAudio 自动绑定
+    const dhWf='API 工作流使用 <code>{{IMAGE}}</code>、<code>{{AUDIO}}</code>、<code>{{PROMPT}}</code>、<code>{{SEED}}</code>、<code>{{FRAMES}}</code> 占位符';
+    const rhBind=dh
+      ?'请先在工作区跑通数字人工作流,再把工作流 ID 或页面链接粘贴到「添加工作流」验证;普通导出件只要执行图中各有唯一的 <code>LoadImage</code>、<code>LoadAudio</code>,系统就会自动覆盖示例素材,也兼容 <code>{{IMAGE}}</code>/<code>{{FIRST_FRAME}}</code>、<code>{{AUDIO}}</code>/<code>{{REF_AUDIO}}</code> 等占位符;'
+      :sc
+      ?'请先在工作区跑通 SeedVR2 类超分工作流,再把工作流 ID 或页面链接粘贴到「添加工作流」验证;无占位符的普通导出件系统会直绑唯一的源视频加载节点(LoadVideo 系)+ SeedVR2Preprocess 上游的缩放节点(目标边长/宽高)+ 采样器种子,也兼容 VIDEO/WIDTH/HEIGHT/SEED 占位符;这里的工作流收藏与视频生成板块各自独立;'
+      :'工作流须先在网页端跑通,并把 {{PROMPT}} 等占位符写入对应节点输入位(约定与本地工作流一致),再把工作流 ID 或页面链接粘贴到「添加工作流」验证;';
+    // 超分板块本地模式不放说明文案(用户拍板 2026-09-23)
+    if(!sc)d.appendChild(el('div',{className:'hint',id:`${kind}-comfy-hint-local`},dh
+      ?'本地 ComfyUI + InfiniteTalk;使用本地服务地址和 <code>comfy/</code> 中的 API JSON(「测试连接」会检查 MultiTalk 节点是否就绪);'+dhWf
+      :'连接本地 ComfyUI(启动时加 <code>--listen</code> 可跨机访问);「测试连接」会列出可用 checkpoint;'
+      +'工作流下拉列出 <code>comfy/</code> 目录中同类前缀的 API 工作流,点 📖 查看同名 .md 说明(安装/模型下载/参数)'));
+    d.appendChild(el('div',{className:'hint',id:`${kind}-comfy-hint-cloud`,style:'display:none'},
+      '工作流在 <a href="https://cloud.comfy.org/" target="_blank">Comfy Cloud</a> 官方云端执行,无需本地部署;'
+      +'API Key 在 <a href="https://platform.comfy.org" target="_blank">platform.comfy.org</a> 创建(需 Comfy Cloud 订阅,与网页版共用月度额度,免费档无 API 权限);'
+      +(dh?'工作流下拉与本地一致(InfiniteTalk API JSON,'+dhWf+');MultiTalk 等自定义节点在云端可能不可用,以「测试连接」结果为准'
+        :sc?'工作流下拉与本地一致(comfy/scale-* 模板;SeedVR2 节点 ComfyUI 官方内置,云端可用);长片 1080p 以上在云端可能显存不足,以任务结果为准'
+          :'工作流下拉与本地一致(须为 API 格式);依赖自定义节点的工作流(如 ACE-Step/IndexTTS-2/MiniMax-H3)在云端可能不可用,以「测试连接」结果为准')));
+    d.appendChild(el('div',{className:'hint',id:`${kind}-comfy-hint-rh-cn`,style:'display:none'},
+      '工作流在 <a href="https://www.runninghub.cn/workspace" target="_blank">RunningHub 国内站工作区</a>'
+      +' 云端执行(按运行秒数扣 RH 币),不使用本地服务地址或本地 JSON;API Key 在 <a href="https://www.runninghub.cn/enterprise-api/consumerApi" target="_blank">API 服务页</a> 获取;'
+      +rhBind+'国内站与国际站账号与 Key 不互通'));
+    d.appendChild(el('div',{className:'hint',id:`${kind}-comfy-hint-rh-ai`,style:'display:none'},
+      '工作流在 <a href="https://www.runninghub.ai/workspace" target="_blank">RunningHub 国际站工作区</a>'
+      +' 云端执行(按运行秒数扣 RH 币),不使用本地服务地址或本地 JSON;API Key 在 <a href="https://www.runninghub.ai/enterprise-api/consumerApi" target="_blank">API 服务页</a> 获取;'
+      +rhBind+'国内站与国际站账号与 Key 不互通'));
+    if(kind==='music'){
+      d.appendChild(el('div',{className:'hint',id:'music-comfy-hint-extra'},
+        '推荐 <code>comfy/music-ace-step-v1-api.json</code> (ACE-Step 3.5B);'
+        +' BGM 默认纯音乐 [Instrumental],支持 DURATION 时长'));
+    }
+    if(kind==='tts'){
+      d.appendChild(ttsModeHints('comfyui',t(TTS_HINT_LIBRARY_LOCAL),t(TTS_HINT_DESIGN)));
+      d.appendChild(el('div',{className:'hint',id:'tts-comfy-hint-extra'},
+        '推荐 <code>comfy/tts-indextts2-api.json</code> (IndexTTS-2)'));
+    }
+  }
+  return d;
+}
+
+/* ComfyUI 运行方式切换:本地=服务地址,Comfy Cloud=云端 Key,RunningHub=RH Key+云端工作流收藏 */
+function comfyModeUI(kind){
+  const m=$(`#${kind}-comfy-mode`).value;
+  const cloud=m==='cloud',rh=m==='rh_cn'||m==='rh_ai';
+  $(`#${kind}-comfy-url-row`).style.display=(cloud||rh)?'none':'';
+  $(`#${kind}-comfy-cloudkey-row`).style.display=cloud?'':'none';
+  $(`#${kind}-comfy-rhkey-cn-row`).style.display=m==='rh_cn'?'':'none';
+  $(`#${kind}-comfy-rhkey-ai-row`).style.display=m==='rh_ai'?'':'none';
+  $(`#${kind}-comfy-rhwf-row`).style.display=rh?'':'none';
+  $(`#${kind}-comfy-rhadd-row`).style.display=rh?'':'none';
+  const ck=$(`#${kind}-comfy-ckpt-row`);if(ck)ck.style.display=rh?'none':'';   // 数字人面板无 checkpoint 行
+  $(`#${kind}-comfy-wf-row`).style.display=rh?'none':'';
+  $(`#${kind}-comfy-rhinst-row`).style.display=rh?'':'none';
+  $(`#${kind}-comfy-rhinst-hint`).style.display=rh?'':'none';
+  if(SECOND_WF[kind]){
+    // TTS 音色库模式只用 Voice Clone 工作流,Voice Design 那一行收起
+    const second=kind!=='tts'||ttsVoiceMode('comfyui')==='design';
+    $(`#${kind}-comfy-rhrefwf-row`).style.display=rh&&second?'':'none';
+    $(`#${kind}-comfy-ref-wf-row`).style.display=rh||!second?'none':'';
+  }
+  const hl=$(`#${kind}-comfy-hint-local`);if(hl)hl.style.display=m==='local'?'':'none';   // 超分板块无本地说明
+  $(`#${kind}-comfy-hint-cloud`).style.display=cloud?'':'none';
+  $(`#${kind}-comfy-hint-rh-cn`).style.display=m==='rh_cn'?'':'none';
+  $(`#${kind}-comfy-hint-rh-ai`).style.display=m==='rh_ai'?'':'none';
+  const ex=$(`#${kind}-comfy-hint-extra`);if(ex)ex.style.display=rh?'none':'';
+  // 收藏按站点过滤(.cn/.ai 账号不互通),切换运行方式后重建下拉
+  if(rh){
+    fillRhWfSelect(kind,`${kind}-comfy-rhwf`,$(`#${kind}-comfy-rhwf`).value);
+    if(SECOND_WF[kind])fillRhWfSelect(kind,`${kind}-comfy-rhrefwf`,$(`#${kind}-comfy-rhrefwf`).value);
+  }
+}
+
+/* ---------- RunningHub 云端工作流收藏(genconfig 的 comfyui.rh_workflows 持久化) ---------- */
+let RH_WFS={image:[],video:[],music:[],tts:[],digitalhuman:[],scale:[]};
+
+function fillRhWfSelect(kind,id,value){
+  const mode=$(`#${kind}-comfy-mode`).value;
+  // 仅 RunningHub 模式按站点过滤(.cn/.ai 不互通);其他模式保留全部选项,
+  // 避免隐藏状态下保存把已选工作流 ID 意外清空
+  const site=(mode==='rh_cn'||mode==='rh_ai')?mode:null;
+  const sel=$('#'+id);sel.innerHTML='';
+  sel.appendChild(el('option',{value:'',textContent:t('(未选择)')}));
+  (RH_WFS[kind]||[]).filter(w=>!site||!w.site||w.site===site).forEach(w=>
+    sel.appendChild(el('option',{value:String(w.id),
+      textContent:(w.note?w.note+' · ':'')+w.id})));
+  sel.value=value&&[...sel.options].some(o=>o.value===String(value))?String(value):'';
+}
+
+async function rhAddWf(kind){
+  const st=$(`#${kind}-comfy-status`);
+  const mode=$(`#${kind}-comfy-mode`).value;
+  const input=$(`#${kind}-comfy-rhadd`).value.trim();
+  if(!input){st.className='status err';st.textContent='✗ '+t('请先填写工作流 ID 或页面链接');return}
+  st.className='status';st.textContent=t('验证中…');
+  const r=await api('/api/v1/providers/runninghub/workflow',{
+    mode,api_key:rhKey(kind),workflow:input})
+    .catch(e=>({ok:false,error:e.message}));
+  if(!r.ok){st.className='status err';st.textContent='✗ '+(r.error||t('验证失败'));return}
+  let dhBinding='';
+  if(kind==='digitalhuman'){
+    const toks=new Set(r.tokens||[]);
+    const imgs=r.active_load_images||[],auds=r.active_load_audios||[];
+    const imageToken=toks.has('IMAGE')||toks.has('FIRST_FRAME');
+    const audioToken=toks.has('AUDIO')||toks.has('REF_AUDIO');
+    if((!imageToken&&imgs.length!==1)||(!audioToken&&auds.length!==1)){
+      st.className='status err';
+      st.textContent=I18N.f('✗ 无法唯一定位数字人输入：在用 LoadImage {i} 个、LoadAudio {a} 个；请精简到各 1 个，或使用对应占位符',
+        {i:imgs.length,a:auds.length});
+      return;
+    }
+    const auto=[];
+    if(!imageToken)auto.push('LoadImage#'+imgs[0]);
+    if(!audioToken)auto.push('LoadAudio#'+auds[0]);
+    dhBinding=auto.length?I18N.f(' · 自动绑定 {b}',{b:auto.join(' / ')}):t(' · 使用占位符绑定');
+  }
+  const note=$(`#${kind}-comfy-rhnote`).value.trim();
+  RH_WFS[kind]=(RH_WFS[kind]||[]).filter(w=>!(String(w.id)===r.id&&w.site===mode));
+  RH_WFS[kind].push({id:r.id,note,site:mode});
+  fillRhWfSelect(kind,`${kind}-comfy-rhwf`,r.id);
+  if(SECOND_WF[kind])fillRhWfSelect(kind,`${kind}-comfy-rhrefwf`,$(`#${kind}-comfy-rhrefwf`).value);
+  $(`#${kind}-comfy-rhadd`).value='';$(`#${kind}-comfy-rhnote`).value='';
+  st.className='status ok';
+  st.textContent=I18N.f('✓ 已添加 {id}({n} 个节点)',{id:r.id,n:r.node_count})
+    +dhBinding+(kind==='digitalhuman'?'':(r.tokens?.length
+      ?' · '+t('占位符:')+r.tokens.join(', ')
+      :' · '+t('未检测到占位符,将按工作流结构自动绑定可识别输入')));
+  autoSave();
+}
+
+function rhRemoveWf(kind){
+  const sel=$(`#${kind}-comfy-rhwf`);const v=sel.value;if(!v)return;
+  const mode=$(`#${kind}-comfy-mode`).value;
+  RH_WFS[kind]=(RH_WFS[kind]||[]).filter(w=>!(String(w.id)===v&&(!w.site||w.site===mode)));
+  fillRhWfSelect(kind,`${kind}-comfy-rhwf`,'');
+  if(SECOND_WF[kind])fillRhWfSelect(kind,`${kind}-comfy-rhrefwf`,$(`#${kind}-comfy-rhrefwf`).value);
+  autoSave();
+}
+
+/* ---------- ComfyUI 工作流下拉 + .md 说明弹窗 ---------- */
+/* comfy/ 目录工作流清单(按文件名前缀 image-/video-/music-/tts- 分类),初始化时拉取 */
+let COMFY_WFS={image:[],video:[],music:[],tts:[],digitalhuman:[],scale:[]};
+
+function wfRow(kind,id,label){
+  const d=el('div',{className:'row'});
+  d.appendChild(el('label',{},label));
+  const sel=el('select',{id});
+  const custom=el('input',{type:'text',id:`${id}-custom`,
+    placeholder:'自定义工作流路径,如 comfy/my.json',style:'display:none'});
+  sel.onchange=()=>{custom.style.display=sel.value===CUSTOM?'':'none'};
+  d.appendChild(sel);d.appendChild(custom);
+  const db=el('button',{title:'查看同名 .md 说明文档'},'📖');
+  db.onclick=()=>showWfDoc(sel,custom);
+  d.appendChild(db);
+  return d;
+}
+
+function fillWfSelect(id,kind,value){
+  const opts=[['','(留空/不使用)'],
+    ...(COMFY_WFS[kind]||[]).map(w=>[w.path,w.path.replace(/^comfy\//,'')])];
+  fillSelect($('#'+id),opts,value,'');
+}
+
+function pickWf(id){
+  const v=$('#'+id).value;
+  return v===CUSTOM?$(`#${id}-custom`).value.trim():v;
+}
+
+let WFDOC_OVERLAY=null;
+function wfDocModal(){
+  if(WFDOC_OVERLAY)return WFDOC_OVERLAY;
+  const ov=el('div',{id:'wfdoc-overlay'});
+  const box=el('div',{id:'wfdoc-box'});
+  const head=el('div',{id:'wfdoc-head'});
+  head.appendChild(el('div',{id:'wfdoc-title'}));
+  const close=el('button',{},'✕');
+  close.onclick=()=>ov.style.display='none';
+  head.appendChild(close);
+  box.appendChild(head);
+  box.appendChild(el('div',{id:'wfdoc-body'}));
+  ov.appendChild(box);
+  ov.onclick=e=>{if(e.target===ov)ov.style.display='none'};
+  document.body.appendChild(ov);
+  WFDOC_OVERLAY=ov;
+  return ov;
+}
+
+/* 轻量 Markdown 渲染(标题/代码块/表格/列表/链接/行内代码,覆盖 comfy/*.md 用到的语法) */
+function mdRender(md){
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const inline=s=>esc(s)
+    .replace(/`([^`]+)`/g,'<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g,(m,txt,u)=>/^https?:/.test(u)
+      ?`<a href="${u}" target="_blank" rel="noopener">${txt}</a>`:txt)
+    .replace(/&lt;(https?:[^&\s]+)&gt;/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+  const lines=md.split('\n'),out=[];let i=0;
+  while(i<lines.length){
+    const L=lines[i];
+    if(/^```/.test(L)){
+      const buf=[];i++;
+      while(i<lines.length&&!/^```/.test(lines[i]))buf.push(lines[i++]);
+      i++;out.push('<pre><code>'+esc(buf.join('\n'))+'</code></pre>');continue;
+    }
+    const h=L.match(/^(#{1,4})\s+(.*)/);
+    if(h){const n=h[1].length;out.push(`<h${n}>${inline(h[2])}</h${n}>`);i++;continue}
+    if(/^---+\s*$/.test(L)){out.push('<hr>');i++;continue}
+    if(/^\|/.test(L)){
+      const rows=[];
+      while(i<lines.length&&/^\|/.test(lines[i]))rows.push(lines[i++]);
+      let html='<table>',first=true;
+      for(const r of rows){
+        if(/^[\s|:\-]+$/.test(r))continue;  // 表头分隔行
+        const tag=first?'th':'td';first=false;
+        const tds=r.replace(/^\s*\||\|\s*$/g,'').split('|').map(c=>inline(c.trim()));
+        html+='<tr>'+tds.map(c=>`<${tag}>${c}</${tag}>`).join('')+'</tr>';
+      }
+      out.push(html+'</table>');continue;
+    }
+    if(/^[-*]\s+/.test(L)){
+      let html='<ul>';
+      while(i<lines.length&&/^[-*]\s+/.test(lines[i])){
+        let item=lines[i++].replace(/^[-*]\s+/,'');
+        while(i<lines.length&&/^\s+\S/.test(lines[i]))item+=' '+lines[i++].trim();
+        html+='<li>'+inline(item)+'</li>';
+      }
+      out.push(html+'</ul>');continue;
+    }
+    if(!L.trim()){i++;continue}
+    let para=L;i++;
+    while(i<lines.length&&lines[i].trim()&&!/^(#{1,4}\s|```|\||[-*]\s|---)/.test(lines[i]))
+      para+=' '+lines[i++];
+    out.push('<p>'+inline(para)+'</p>');
+  }
+  return out.join('\n');
+}
+
+async function showWfDoc(sel,custom){
+  const path=sel.value===CUSTOM?custom.value.trim():sel.value;
+  const ov=wfDocModal();
+  const title=ov.querySelector('#wfdoc-title'),body=ov.querySelector('#wfdoc-body');
+  ov.style.display='flex';
+  if(!path){
+    title.textContent=t('工作流说明');
+    body.textContent=t('先在下拉列表选择一个工作流');
+    return;
+  }
+  title.textContent=path.replace(/^comfy\//,'');
+  body.textContent=t('加载中…');
+  try{
+    const r=await api('/api/v1/comfy/workflows/doc?name='+encodeURIComponent(path));
+    title.textContent=r.name;
+    body.innerHTML=mdRender(r.markdown);
+  }catch(e){
+    body.textContent=t('未找到该工作流的说明文档')+'('+e.message+')';
+  }
+}
+
+/* ---------- 语言模型/GameAgents(gameagents 引擎 = 内置 pi):GameAgents / 本地/云端 OpenAI 兼容端点 / OpenRouter ---------- */
+const TEXT_TABS={gameagents:'GameAgents',local:'本地模型',cloud:'云端模型',openrouter:'OpenRouter'};
+function wireDaTest(prefix,savedModel){
+  $(`#${prefix}-test`).onclick=async()=>{
+    const st=$(`#${prefix}-status`);st.className='status';st.textContent='连接中…';
+    const r=await api('/api/v1/providers/gameagents/test',{base_url:$(`#${prefix}-url`).value.trim(),
+      api_key:$(`#${prefix}-key`).value.trim()}).catch(e=>({ok:false,error:e.message}));
+    if(r.ok){
+      st.className='status ok';st.textContent=I18N.f('✓ 已连接 · {n} 个模型',{n:r.models.length});
+      // 没存过模型时按表单当前所选(选「自定义…」取手填值),不能把「自定义…」本身的值当模型 ID
+      fillSelect($(`#${prefix}-model`),r.models.map(m=>[m,m]),
+                 savedModel()||pickModel(`#${prefix}-model`,`#${prefix}-custom`).model,'');
+      autoSave();
+    }else{st.className='status err';st.textContent='✗ '+(r.error||t('连接失败'))}
+  };
+}
+function buildLanguageModels(){
+  $('#panel-text-gameagents').replaceWith(buildPanel('text','gameagents'));
+  $('#da-key-row').replaceWith(keyRow('da-key','lm-studio(本地端点可随意填)'));
+  $('#da-model-row').replaceWith(modelRow('da-model','da-custom'));
+  $('#da-model').parentElement.querySelector('label').textContent='默认模型';
+  $('#dc-key-row').replaceWith(keyRow('dc-key','服务商的 API Key(须手填)'));
+  $('#dc-model-row').replaceWith(modelRow('dc-model','dc-custom'));
+  $('#dc-model').parentElement.querySelector('label').textContent='默认模型';
+  wireDaTest('da',()=>CFG.gameagents?.local?.model);
+  wireDaTest('dc',()=>CFG.gameagents?.cloud?.model);
+  // OpenRouter 面板复用图像/视频的 openrouter 构建逻辑(ids: text-or-*)
+  $('#panel-text-openrouter').replaceWith(buildPanel('text','openrouter'));
+  chanInit('text',{card:'#card-text',list:Object.keys(TEXT_TABS),label:p=>TEXT_TABS[p],
+    tab:p=>$(`#tab-text-${p}`),panel:p=>$(`#panel-text-${p}`),hidden:HIDDEN_TABS.text});
+}
+
+/* ---------- 审核模型(2026-10-20,NSFW 模式的拒绝判定):TypeSafe 决策模型 Jev,走 Decisions API;
+   渠道 GameAgents(桌面端账号,默认;2026-10-22 起支持该接口)/ OpenRouter(API Key)。
+   模型清单与 modules/refusal_judge.MODELS 一致,只能选清单里的;默认同 refusal_judge.DEFAULT(2026-10-26 起 1.14) ---------- */
+const MOD_TABS={gameagents:'GameAgents',openrouter:'OpenRouter'};
+const MOD_IDS={gameagents:'gameagents',openrouter:'or'};   // 各面板元素 id 段:mod-gameagents-* / mod-or-*
+const MOD_MODELS=[['typesafe/jev-1.13','Jev 1.13(TypeSafe)· 决策模型,直接给出各类别的概率'],
+  ['typesafe/jev-1.14','Jev 1.14(TypeSafe)· 决策模型,直接给出各类别的概率']];
+const MOD_DEFAULT='typesafe/jev-1.14';
+function buildModeration(){
+  const modelRow=p=>{
+    const r=el('div',{className:'row'});
+    r.appendChild(el('label',{},'模型'));
+    const sel=el('select',{id:`mod-${MOD_IDS[p]}-model`});
+    MOD_MODELS.forEach(([v,l])=>sel.appendChild(el('option',{value:v,textContent:t(l)})));
+    r.appendChild(sel);
+    return r;
+  };
+  const testRows=p=>{
+    const r=el('div',{className:'row'});
+    r.appendChild(el('label',{},''));
+    const b=el('button',{title:t('用一段拒绝样例真实调用一次(计费,约 $0.00003)')},'测试');
+    b.onclick=()=>testModeration(p);
+    r.appendChild(b);
+    return [r,el('div',{className:'status',id:`mod-${MOD_IDS[p]}-status`})];
+  };
+  const a=el('div',{className:'panel',id:'panel-mod-gameagents'});
+  const account=el('div',{className:'row'});
+  account.appendChild(el('label',{},'账号'));
+  account.appendChild(el('span',{className:'gameagents-account'},t('检查登录状态…')));
+  const auth=el('button',{className:'gameagents-auth'},t('登录'));
+  auth.onclick=()=>gameagentsAuth(auth);
+  account.appendChild(auth);a.appendChild(account);
+  a.appendChild(modelRow('gameagents'));
+  testRows('gameagents').forEach(n=>a.appendChild(n));
+  a.appendChild(el('div',{className:'hint'},t('使用已登录的 GameAgents 桌面端账号调用模型')));
+  $('#panel-mod-gameagents').replaceWith(a);
+  const o=el('div',{className:'panel',id:'panel-mod-openrouter'});
+  o.appendChild(keyRow('mod-or-key','sk-or-v1-…'));
+  o.appendChild(modelRow('openrouter'));
+  testRows('openrouter').forEach(n=>o.appendChild(n));
+  $('#panel-mod-openrouter').replaceWith(o);
+}
+function loadModerationForm(){
+  const m=CFG.moderation||{};
+  Object.keys(MOD_TABS).forEach(p=>{
+    const v=(m[p]||{}).model,sel=$(`#mod-${MOD_IDS[p]}-model`);
+    sel.value=v&&[...sel.options].some(o=>o.value===v)?v:MOD_DEFAULT;
+  });
+  $('#mod-or-key').value=(m.openrouter||{}).api_key||'';
+  chanSet('mod',MOD_TABS[m.provider]?m.provider:'gameagents');
+}
+async function testModeration(p){
+  const st=$(`#mod-${MOD_IDS[p]}-status`);st.className='status';st.textContent=t('测试中…');
+  const body={provider:p,model:$(`#mod-${MOD_IDS[p]}-model`).value,
+              api_key:p==='openrouter'?$('#mod-or-key').value.trim():''};
+  const r=await api('/api/v1/providers/moderation/test',body).catch(e=>({ok:false,error:e.message}));
+  if(!r.ok){st.className='status err';st.textContent='✗ '+(r.error||t('测试失败'));return}
+  const extra=[r.confidence!=null&&I18N.f('置信度 {p}',{p:Number(r.confidence).toFixed(2)}),r.snapshot,
+               r.cost!=null&&('$'+Number(r.cost).toPrecision(2)),r.ms+' ms'].filter(Boolean).join(' · ');
+  st.className='status '+(r.refusal?'ok':'err');
+  st.textContent=(r.refusal?t('✓ 可用:拒绝样例判为 policy'):I18N.f('⚠ 能调用,但拒绝样例被判成 {kind}(应为 policy)',{kind:r.kind}))+' · '+extra;
+}
+
+/* 世界模型(World Labs Marble,2026-09-12):模型 ID 与 https://docs.worldlabs.ai/api/models 一致(modules/worldlabs.py MODELS 同步) */
+const WORLD_MODELS=[
+  ['marble-1.1','Marble 1.1 · 当前稳定版'],
+  ['marble-1.1-plus','Marble 1.1 Plus · 最新,室外/大空间自动出更大世界(耗更多 credits)'],
+  ['marble-1.0','Marble 1.0 · 上一代'],
+  ['marble-1.0-draft','Marble 1.0 Draft · 草稿版'],
+];
+async function testWorldLabs(){
+  const st=$('#world-marble-status');st.className='status';st.textContent='验证中…';
+  const r=await api('/api/v1/providers/worldlabs/test',{api_key:$('#world-marble-key').value.trim()}).catch(e=>({ok:false,error:e.message}));
+  st.className='status '+(r.ok?'ok':'err');
+  st.textContent=r.ok?I18N.f('✓ Key 有效 · 余额 {c} credits',{c:r.remaining_credits}):'✗ '+(r.error||t('验证失败'));
+}
+
+/* 世界模型渠道(2026-10-10):marble(云端,耗 credits)/ hunyuan(本地算力,远程 GPU worker);生效 = 标题栏「生效渠道」下拉 */
+const WORLD_PROVIDERS={marble:'World Labs',hunyuan:'HunyuanWorld'};
+async function testHunyuan(){
+  const st=$('#world-hunyuan-status');st.className='status';st.textContent='验证中…';
+  const r=await api('/api/v1/providers/hunyuan/test',{base_url:$('#world-hunyuan-url').value.trim(),token:$('#world-hunyuan-token').value.trim()}).catch(e=>({ok:false,error:e.message}));
+  st.className='status '+(r.ok?'ok':'err');
+  // 先译再拼(词典按整段文本精确匹配)
+  const disk=r.disk_free_gb!=null?' · '+I18N.f('磁盘余 {n} GB',{n:r.disk_free_gb}):'';
+  st.textContent=r.ok?I18N.f('✓ worker 在线 · {gpu} · {busy}',{gpu:r.gpu||'GPU ?',busy:t(r.busy?'忙碌':'空闲')})+disk
+    :'✗ '+(r.error||t('验证失败'));
+}
+
+/* 3D 模型(2026-11-25,配置段 model3d;modules/model3d.py):Tripo 官方 API / Fal 托管 3D 端点 /
+   RH = RunningHub 模型 API 的 3D 端点 / 腾讯云 = TokenHub 混元生 3D(2026-12-10)/ 本地 = 局域网 Hunyuan3D-2 api_server。生成走 genmedia.py model3d(modules/model3d.py,参考文件页「🧊 3D 模型」→「✨ 生成」,2026-11-25) */
+const MODEL3D_PROVIDERS={tripo:'Tripo',fal:'Fal',rhapi:'RH',tencent:'腾讯云',hunyuan3d:'本地 Hunyuan3D'};
+// Tripo 国际站 / 国内站同一套 /v3 接口,账号与 Key 不互通:两站 Key 分存(api_key_ai / api_key_cn)
+const TRIPO_SITES=[['ai','tripo3d.ai(国际站)'],['cn','tripo3d.com(国内站)']];
+const TRIPO_KEYS_URL={ai:'https://developers.tripo3d.ai/zh/keys',cn:'https://developers.tripo3d.com/zh/keys'};
+const TRIPO_MODELS=[   // 请求体 model 字段;首项 = 默认(与 core.py DEFAULT_GENCONFIG、modules/model3d.TRIPO_MODELS 一致)
+  ['v3.1-20260211','Tripo H3.1 · 最新,质量最好(推荐)'],
+  ['v3.0-20250812','Tripo H3.0 · 稳定版,支持精细几何 / 四边面 / 智能低模 / 拆件'],
+  ['v2.5-20250123','Tripo H2.5 · 均衡'],
+  ['P2-20260801','Tripo P2 · 低面数模型(48–50,000 面,可出四边面)'],
+  ['P1-20260311','Tripo P1 · 低面数模型(50–20,000 面)'],
+];
+const FAL_3D_MODELS=[   // 模型前缀(按输入补 text-to-3d / image-to-3d 任务段);首项 = 默认(与 core.py DEFAULT_GENCONFIG 一致)
+  ['fal-ai/hunyuan-3d/v3.1/pro','Hunyuan 3D 3.1 Pro(Fal 托管;文生 / 图生 3D)'],
+  ['fal-ai/hunyuan-3d/v3.1/rapid','Hunyuan 3D 3.1 Rapid(Fal 托管;文生 / 图生 3D,速度优先)'],
+  ['tripo3d/h3.1','Tripo H3.1(Fal 托管;文生 / 图生 / 多视图生 3D)'],
+  ['tripo3d/p2','Tripo P2(Fal 托管;低面数,文生 / 图生 3D)'],
+  ['meshy/v7.1','Meshy 7.1(Fal 托管;文生 / 图生 / 多图生 3D)'],
+  ['fal-ai/hyper3d/rodin/v2.5','Hyper3D Rodin 2.5(Fal 托管;文生 / 图生 3D)'],
+  ['fal-ai/trellis-2','TRELLIS 2(Fal 托管;图生 3D)'],
+  ['hitem3d/hi3d/v3.0','Hi3D 3.0(Fal 托管;图生 / 多视图生 3D)'],
+  ['speridlabs/idol/max','Idol Max(Fal 托管;单张图生 3D,3 万面游戏级网格 + 贴图,约 50 秒)'],
+  ['speridlabs/idol/max/turbo','Idol Max Turbo(Fal 托管;Idol Max 快速版,单张图生 3D,约 20 秒)'],
+];
+const H3D_LOCAL_MODELS=[   // 服务端加载的 DiT 版本(tencent/Hunyuan3D-2* 的 subfolder);首项 = api_server.py 默认
+  ['hunyuan3d-dit-v2-mini-turbo','Hunyuan3D-2mini Turbo(api_server.py 默认)'],
+  ['hunyuan3d-dit-v2-mini','Hunyuan3D-2mini'],
+  ['hunyuan3d-dit-v2-0-turbo','Hunyuan3D-2 Turbo'],
+  ['hunyuan3d-dit-v2-0-fast','Hunyuan3D-2 Fast'],
+  ['hunyuan3d-dit-v2-0','Hunyuan3D-2'],
+  ['hunyuan3d-dit-v2-mv-turbo','Hunyuan3D-2mv Turbo(多视图输入)'],
+  ['hunyuan3d-dit-v2-mv','Hunyuan3D-2mv(多视图输入)'],
+];
+const H3D_DEFAULT_URL='http://127.0.0.1:8080';   // 本地 Hunyuan3D 默认服务地址(与 core.py DEFAULT_GENCONFIG 一致)
+// 腾讯云 TokenHub 混元生 3D:国内站 / 国际站同一套 3D 接口(submit / query,见 modules/model3d.TENCENT_SITES),账号与 Key 不互通:两站 Key 分存(api_key_cn / api_key_intl)
+const TENCENT_SITES=[['cn','腾讯云国内站'],['intl','腾讯云国际站']];
+const TENCENT_KEYS_URL={cn:'https://console.cloud.tencent.com/tokenhub/apikey',intl:'https://console.tencentcloud.com/tokenhub/apikey'};
+const TENCENT_DOCS_URL={cn:'https://cloud.tencent.com/document/product/1823/141364',intl:'https://www.tencentcloud.com/document/product/1300/86390'};
+const TENCENT_3D_MODELS=[   // 请求体 model 字段;首项 = 默认(与 core.py DEFAULT_GENCONFIG、modules/model3d.TENCENT_MODELS 一致)
+  ['hy-3d-3.6','Hy3D 3.6 · 混元生 3D 最新版(图生 / 多视图生 3D)'],
+];
+function tencentSite(){return $('#model3d-tc-site').value==='intl'?'intl':'cn'}
+function tencentSiteUI(){
+  const site=tencentSite();
+  TENCENT_SITES.forEach(([s])=>{$(`#model3d-tc-key-${s}-row`).style.display=s===site?'':'none'});
+  $('#model3d-tc-keylink').href=TENCENT_KEYS_URL[site];
+  $('#model3d-tc-doclink').href=TENCENT_DOCS_URL[site];
+}
+function tripoSite(){return $('#model3d-tripo-site').value==='cn'?'cn':'ai'}
+function tripoSiteUI(){
+  const site=tripoSite();
+  TRIPO_SITES.forEach(([s])=>{$(`#model3d-tripo-key-${s}-row`).style.display=s===site?'':'none'});
+  $('#model3d-tripo-keylink').href=TRIPO_KEYS_URL[site];
+}
+function buildModel3dPanels(){
+  // Tripo:站点 + 两站 Key(各带「验证 Key」)+ 模型
+  const tp=$('#panel-model3d-tripo');
+  const sr=el('div',{className:'row'});
+  sr.appendChild(el('label',{},'站点'));
+  const ss=el('select',{id:'model3d-tripo-site'});
+  TRIPO_SITES.forEach(([v,l])=>ss.appendChild(el('option',{value:v,textContent:l})));
+  ss.onchange=tripoSiteUI;
+  sr.appendChild(ss);tp.appendChild(sr);
+  TRIPO_SITES.forEach(([s])=>{
+    const r=keyRow(`model3d-tripo-key-${s}`,`Tripo API Key (tripo3d.${s==='cn'?'com':'ai'})`);
+    r.id=`model3d-tripo-key-${s}-row`;
+    const b=el('button',{},'验证 Key');b.onclick=testTripo;
+    r.appendChild(b);tp.appendChild(r);
+  });
+  tp.appendChild(el('div',{className:'status',id:'model3d-tripo-status'}));
+  tp.appendChild(modelRow('model3d-tripo-model','model3d-tripo-custom'));
+  const th=el('div',{className:'hint'});
+  // 链接放在句末(「获取:<链接>」),各语言译文不用把动词拆到链接两边
+  th.appendChild(el('span',{},'Tripo3D 官方 API,文生 / 图生 / 多视图生 3D 共用所选模型版本:H 系列出高精度模型,P 系列出低面数模型(国际站与国内站账号不互通,「站点」须与 Key 来源一致)。API Key 获取:'));
+  th.appendChild(el('a',{id:'model3d-tripo-keylink',target:'_blank',textContent:'Tripo 开放平台「API Keys」'}));
+  tp.appendChild(th);
+  // Fal:Key + 模型前缀 + 搜索(只搜 image-to-3d / text-to-3d 类别)
+  const fp=$('#panel-model3d-fal');
+  fp.appendChild(keyRow('model3d-fal-key','Fal API Key'));
+  fp.appendChild(modelRow('model3d-fal-model','model3d-fal-custom'));
+  buildFalSearch(fp,'model3d');
+  fp.appendChild(el('div',{className:'hint'},
+    'Fal 托管的 3D 生成端点(Hunyuan 3D、Tripo、Meshy、Rodin、TRELLIS 等);模型 ID 填模型前缀,按输入自动补 text-to-3d / image-to-3d 任务段,「自定义…」也可填完整端点 ID。API Key 获取:'
+    +'<a href="https://fal.ai/dashboard/keys" target="_blank">fal.ai 控制台「API Keys」</a>'));
+  // RH:与图像 / 视频的 RH 标签同构(站点 + 两站 Key + 模型下拉),分文生 3D / 图生 3D 两个端点
+  buildRhApiPanel($('#panel-model3d-rhapi'),'model3d');
+  // 腾讯云:站点(国内站 / 国际站)+ 两站 Key(各带「验证 Key」)+ 模型
+  const cp=$('#panel-model3d-tencent');
+  const cr=el('div',{className:'row'});
+  cr.appendChild(el('label',{},'站点'));
+  const cs=el('select',{id:'model3d-tc-site'});
+  TENCENT_SITES.forEach(([v,l])=>cs.appendChild(el('option',{value:v,textContent:l})));
+  cs.onchange=tencentSiteUI;
+  cr.appendChild(cs);cp.appendChild(cr);
+  TENCENT_SITES.forEach(([s])=>{
+    const r=keyRow(`model3d-tc-key-${s}`,`TokenHub API Key (${s==='cn'?'tokenhub.tencentmaas.com':'tokenhub-intl.tencentcloudmaas.com'})`);
+    r.id=`model3d-tc-key-${s}-row`;
+    const b=el('button',{},'验证 Key');b.onclick=testTencent3d;
+    r.appendChild(b);cp.appendChild(r);
+  });
+  cp.appendChild(el('div',{className:'status',id:'model3d-tc-status'}));
+  cp.appendChild(modelRow('model3d-tc-model','model3d-tc-custom'));
+  const ch=el('div',{className:'hint'});
+  // 链接放在句末,各语言译文不用把动词拆到链接两边
+  ch.appendChild(el('span',{},'腾讯云大模型服务平台 TokenHub 的混元生 3D:单张图直接上传;多视图(左 / 后 / 右)只收图片地址,须先在「设置 → 存储与图库」配好对象存储,没配时只传正面。国内站与国际站账号不互通,「站点」须与 Key 来源一致;按腾讯云账户计费。API Key 获取:'));
+  ch.appendChild(el('a',{id:'model3d-tc-keylink',target:'_blank',textContent:'TokenHub 控制台「API Key」'}));
+  ch.appendChild(el('span',{},' · '));
+  ch.appendChild(el('a',{id:'model3d-tc-doclink',target:'_blank',textContent:'接口文档'}));
+  cp.appendChild(ch);
+  // 本地:局域网 Hunyuan3D-2 api_server
+  const lp=$('#panel-model3d-hunyuan3d');
+  const ur=el('div',{className:'row'});
+  ur.appendChild(el('label',{},'服务地址'));
+  ur.appendChild(el('input',{type:'text',id:'model3d-h3d-url',placeholder:H3D_DEFAULT_URL}));
+  const ub=el('button',{},'验证');ub.onclick=testHunyuan3d;
+  ur.appendChild(ub);lp.appendChild(ur);
+  lp.appendChild(el('div',{className:'status',id:'model3d-h3d-status'}));
+  const mr=modelRow('model3d-h3d-model','model3d-h3d-custom');
+  mr.querySelector('label').textContent='服务端模型';
+  lp.appendChild(mr);
+  const xr=el('div',{className:'row'});
+  xr.appendChild(el('label',{},'纹理'));
+  const xl=el('label',{className:'chk'});
+  xl.appendChild(el('input',{type:'checkbox',id:'model3d-h3d-texture'}));
+  xl.appendChild(document.createTextNode(' '+t('生成纹理(服务端须带 --enable_tex 启动,否则只出白模)')));
+  xr.appendChild(xl);lp.appendChild(xr);
+  lp.appendChild(el('div',{className:'hint'},
+    '局域网 Hunyuan3D-2 服务:仓库 <a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-2" target="_blank">Tencent-Hunyuan/Hunyuan3D-2</a> 自带的 api_server.py,接口文档在服务地址后加 /docs;本地算力,不耗云端 credits。'
+    +'模型权重由服务端启动参数决定,这里不能切换:「服务端模型」须与服务端实际加载的一致(Turbo 版推理 5 步即可,其余版本要 30 步以上)。'));
+}
+async function testTripo(){
+  const site=tripoSite(),st=$('#model3d-tripo-status');
+  st.className='status';st.textContent=t('验证中…');
+  const r=await api('/api/v1/providers/tripo/test',{site,api_key:$(`#model3d-tripo-key-${site}`).value.trim()})
+    .catch(e=>({ok:false,error:e.message}));
+  st.className='status '+(r.ok?'ok':'err');
+  st.textContent=r.ok?I18N.f('✓ Key 有效 · 余额 {c} credits',{c:r.balance})+(r.frozen?' · '+I18N.f('冻结 {c}',{c:r.frozen}):'')
+    :'✗ '+(r.error||t('验证失败'));
+}
+async function testTencent3d(){
+  const site=tencentSite(),st=$('#model3d-tc-status');
+  st.className='status';st.textContent=t('验证中…');
+  const r=await api('/api/v1/providers/tencent3d/test',{site,api_key:$(`#model3d-tc-key-${site}`).value.trim()})
+    .catch(e=>({ok:false,error:e.message}));
+  st.className='status '+(r.ok?'ok':'err');
+  st.textContent=r.ok?I18N.f('✓ Key 有效 · {site}',{site:t(TENCENT_SITES.find(x=>x[0]===site)[1])}):'✗ '+(r.error||t('验证失败'));
+}
+async function testHunyuan3d(){
+  const st=$('#model3d-h3d-status');st.className='status';st.textContent=t('验证中…');
+  const r=await api('/api/v1/providers/hunyuan3d/test',{base_url:$('#model3d-h3d-url').value.trim()})
+    .catch(e=>({ok:false,error:e.message}));
+  st.className='status '+(r.ok?'ok':'err');
+  st.textContent=r.ok?I18N.f('✓ 服务在线 · {url}(Hunyuan3D-2 api_server)',{url:r.base_url}):'✗ '+(r.error||t('验证失败'));
+}
+
+const DH_PROVIDERS=['gameagents','heygen','klingai','comfyui'];
+const DH_LABELS={gameagents:'GameAgents',heygen:'HeyGen',klingai:'Kling AI',comfyui:'ComfyUI'};
+chanInit('dh',{card:'#card-digital-human',list:DH_PROVIDERS,label:p=>DH_LABELS[p],
+  tab:p=>$(`#tab-dh-${p}`),panel:p=>$(`#panel-dh-${p}`)});
+
+/* 页面 kind → genconfig 配置段(数字人 digitalhuman→digital_human,超分 scale→upscale,其余同名) */
+function cfgSection(kind){
+  if(!CFG)return null;
+  return kind==='digitalhuman'?CFG.digital_human:kind==='scale'?CFG.upscale:CFG[kind];
+}
+
+/* 超分板块(2026-09-23,配置段 upscale):渠道 ffmpeg(默认,首位)/ GameAgents 超分 profile(2026-09-25,media_type=Scale,
+   第二位)/ 火山引擎样片模式 / MiniMax Regenerate-2K / ComfyUI SeedVR2;唯一路由源,不再跟随视频渠道;无降级开关(渠道失败即报错) */
+const UP_PROVIDERS=['ffmpeg','gameagents','volcengine','minimax','comfyui'];
+const UP_LABELS={gameagents:'GameAgents',ffmpeg:'ffmpeg',volcengine:'火山引擎',minimax:'MiniMax',comfyui:'ComfyUI'};
+chanInit('up',{card:'#card-upscale',list:UP_PROVIDERS,label:p=>UP_LABELS[p],
+  tab:p=>$(`#tab-up-${p}`),panel:p=>$(`#panel-up-${p}`)});
+/* 超分 MiniMax 面板(kind='scale',配置段 upscale.minimax,自有凭证):接口区域 + 两区域 Key + 模型(仅 Regenerate-2K,
+   请求 model 固定 MiniMax-H3、endpoint /v2/video_regeneration)+ 适用条件 */
+const UP_MINIMAX_MODELS=[['MiniMax-H3','MiniMax Regenerate-2K']];
+function buildUpscaleMinimaxPanel(){
+  const d=el('div',{className:'panel',id:'panel-up-minimax'});
+  d.appendChild(mmBaseRow('scale'));
+  mmKeyRows('scale').forEach(r=>d.appendChild(r));
+  const mr=el('div',{className:'row'});
+  mr.appendChild(el('label',{},'模型'));
+  const sel=el('select',{id:'scale-mm-model'});
+  UP_MINIMAX_MODELS.forEach(([v,l])=>sel.appendChild(el('option',{value:v,textContent:l})));
+  mr.appendChild(sel);d.appendChild(mr);
+  d.appendChild(el('div',{className:'hint'},'适用条件(源 clip 必须是 MiniMax-H3 768P 直出规格):含音轨;24 fps;宽高均能被 32 整除;面积 ≤ 768×1344;107–362 帧(约 4–15 秒)。'));
+  return d;
+}
+
+/* 音效板块(2026-10-20,配置段 sfx):genmedia.py sfx 的渠道,只给 sound-effect / ambience 缺陷单兜底贴片用。
+   代码音效(2026-10-20 起首位、新装默认)= Agent 写音效脚本,宿主程序合成;Openverse = 不生成,按关键词检索现成的 CC0 / 公有领域音效(modules/openverse.py,匿名可用);
+   ElevenLabs / Fal = ElevenLabs Sound Effects v2 生成,Key 留空沿用音乐 / TTS 段、图像 / 视频段已填的 Key */
+const SFX_PROVIDERS=['code','openverse','elevenlabs','fal'];   // code=代码音效(2026-10-20 首位、新装默认)
+const SFX_LABELS={openverse:'Openverse',elevenlabs:'ElevenLabs',fal:'Fal',code:'代码音效'};
+const SFX_OV_LICENSES=[['cc0,pdm','CC0 / 公有领域(免署名,默认)'],['cc0,pdm,by','CC0 / 公有领域 + CC BY(须署名)']];
+const SFX_OV_SOURCES=[['freesound','Freesound(默认)'],['freesound,wikimedia_audio','Freesound + Wikimedia Commons']];
+const SFX_EL_MODELS=[['eleven_text_to_sound_v2','Sound Effects v2(eleven_text_to_sound_v2)']];
+const SFX_FAL_MODELS=[['fal-ai/elevenlabs/sound-effects/v2','ElevenLabs Sound Effects v2(Fal 托管)']];
+chanInit('sfx',{card:'#card-sfx',list:SFX_PROVIDERS,label:p=>SFX_LABELS[p],
+  tab:p=>$(`#tab-sfx-${p}`),panel:p=>$(`#panel-sfx-${p}`)});
+function sfxSelectRow(label,id,options){
+  const r=el('div',{className:'row'});
+  r.appendChild(el('label',{},label));
+  const sel=el('select',{id});
+  options.forEach(([v,l])=>sel.appendChild(el('option',{value:v,textContent:l})));
+  r.appendChild(sel);
+  return r;
+}
+function buildSfxPanels(){
+  const ov=$('#panel-sfx-openverse');
+  ov.appendChild(sfxSelectRow('许可范围','sfx-ov-license',SFX_OV_LICENSES));
+  ov.appendChild(sfxSelectRow('来源','sfx-ov-source',SFX_OV_SOURCES));
+  const ir=el('div',{className:'row'});
+  ir.appendChild(el('label',{},'Client ID'));
+  ir.appendChild(el('input',{type:'text',id:'sfx-ov-client-id',placeholder:'可选,留空 = 匿名访问'}));
+  ov.appendChild(ir);
+  const sr=keyRow('sfx-ov-client-secret','可选,与 Client ID 一起填');
+  sr.querySelector('label').textContent='Client Secret';
+  ov.appendChild(sr);
+  const qr=el('div',{className:'row'});qr.dataset.nosave='';   // 搜索测试不是配置
+  qr.appendChild(el('label',{},'搜索测试'));
+  const q=el('input',{type:'text',id:'sfx-ov-q',placeholder:'英文关键词,如 door slam / rain window'});
+  const b=el('button',{id:'sfx-ov-search'},'搜索');
+  b.onclick=()=>sfxOpenverseSearch();
+  q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sfxOpenverseSearch()}};
+  qr.appendChild(q);qr.appendChild(b);ov.appendChild(qr);
+  ov.appendChild(el('div',{className:'status',id:'sfx-ov-status'}));
+  ov.appendChild(el('div',{className:'ov-hits',id:'sfx-ov-hits'}));
+  ov.appendChild(el('div',{className:'hint'},'不生成音频:按英文关键词检索 Openverse 上现成的免费音效(主要来自 Freesound),不需要 Key。'));
+  ov.appendChild(el('div',{className:'hint'},
+    'Client ID / Client Secret 可不填(匿名每分钟 20 次、每天 200 次);要更高额度见 '
+    +'<a href="https://api.openverse.org/v1/#tag/auth" target="_blank">Openverse API 文档</a>'));
+  const elp=$('#panel-sfx-elevenlabs');
+  elp.appendChild(keyRow('sfx-el-key','留空=沿用音乐 / TTS 段的 ElevenLabs Key'));
+  elp.appendChild(sfxSelectRow('模型','sfx-el-model',SFX_EL_MODELS));
+  elp.appendChild(el('div',{className:'hint'},
+    'AI 生成:ElevenLabs Sound Effects v2 直连,每条单独计费;时长 0.5–30 秒。Key 在 '
+    +'<a href="https://elevenlabs.io/app/settings/api-keys" target="_blank">elevenlabs.io 控制台</a>'
+    +' 创建,留空沿用音乐 / TTS 段已填的 ElevenLabs Key。'));
+  const fp=$('#panel-sfx-fal');
+  fp.appendChild(keyRow('sfx-fal-key','留空=沿用图像 / 视频段的 Fal Key'));
+  fp.appendChild(sfxSelectRow('模型','sfx-fal-model',SFX_FAL_MODELS));
+  fp.appendChild(el('div',{className:'hint'},
+    'AI 生成:Fal 托管的 ElevenLabs Sound Effects v2,每条单独计费;时长 0.5–22 秒,描述不超过 450 字符。Key 在 '
+    +'<a href="https://fal.ai/dashboard/keys" target="_blank">fal.ai 控制台「API Keys」</a>'
+    +' 创建,留空沿用图像 / 视频段已填的 Fal Key。'));
+  const cp=$('#panel-sfx-code');
+  cp.appendChild(el('div',{className:'hint'},t('不检索也不调模型:Agent 写音效脚本,宿主用程序合成(点击、嗖声、闷响、纸张、环境底噪……),不计费。适合界面音和街机风格的音效,写实拟音仍建议用 Openverse 或 AI 生成。')));
+  cp.appendChild(codeDemoRow('sfx'));
+}
+function sfxSecs(v){return v==null?'?':(v<10?v.toFixed(1):String(Math.round(v)))+' s'}
+async function sfxOpenverseSearch(){
+  const status=$('#sfx-ov-status'),box=$('#sfx-ov-hits'),btn=$('#sfx-ov-search');
+  const q=$('#sfx-ov-q').value.trim();
+  if(btn.disabled)return;
+  if(!q){status.className='status err';status.textContent=t('请先输入英文关键词');return}
+  btn.disabled=true;box.innerHTML='';
+  status.className='status';status.textContent=t('正在检索 Openverse…');
+  try{
+    const r=await api('/api/v1/providers/openverse/search',{q,
+      license:$('#sfx-ov-license').value,source:$('#sfx-ov-source').value,
+      client_id:$('#sfx-ov-client-id').value.trim(),client_secret:$('#sfx-ov-client-secret').value.trim()});
+    const rows=r.results||[],rate=r.rate||{};
+    const quota=rate.burst||rate.sustained
+      ?' · '+I18N.f('本分钟剩余 {a} 次,今天剩余 {b} 次',{a:rate.burst?.available??'?',b:rate.sustained?.available??'?'}):'';
+    status.className=rows.length?'status ok':'status err';
+    status.textContent=(rows.length?I18N.f('共 {n} 条,显示前 {m} 条,可直接试听',{n:r.result_count,m:rows.length})
+      :t('没有找到匹配的音效:接口要求所有关键词都命中,换 2–3 个更短的英文词再试'))+quota;
+    rows.forEach(m=>{
+      const row=el('div',{className:'ov-hit',title:(m.tags||[]).join(', ')});
+      row.appendChild(el('audio',{controls:true,preload:'none',src:m.url}));
+      const text=el('div',{className:'ov-hit-text'});
+      text.appendChild(el('a',{href:m.landing_url||m.url,target:'_blank',rel:'noopener',textContent:m.title||m.id}));
+      const meta=el('span',{className:'ov-hit-meta',
+        textContent:[sfxSecs(m.duration_s),m.license_label,m.source_label,m.creator].filter(Boolean).join(' · ')});
+      if(!['cc0','pdm'].includes(m.license))meta.appendChild(el('span',{className:'ov-hit-by'},t('须署名')));
+      text.appendChild(meta);row.appendChild(text);
+      box.appendChild(row);
+    });
+  }catch(e){
+    status.className='status err';status.textContent=`${t('检索 Openverse 失败')}: ${e.message||e}`;
+  }finally{btn.disabled=false}
+}
+
+/* ---------- 代码作曲 / 代码音效(2026-10-20,modules/codeaudio):Agent 写脚本,宿主采样乐器 / 合成器渲染 ---------- */
+const CODE_PACK_LABELS={'instruments-vsco2ce':'VSCO 2 CE · 管弦乐(CC0)','instruments-vcsl':'VCSL · 打击 / 民族 / 键盘(CC0)',
+  'instruments-freepats':'FreePats · 通用音色与鼓组(CC0 / 鼓组 CC BY)','instruments-karoryfer':'Karoryfer · 木管 / 铜管 / 特色乐器(CC0)',
+  'instruments-salamander':'Salamander 三角钢琴(CC BY,片尾须署名)'};
+function buildCodeMusicPanel(d){
+  d.appendChild(el('div',{className:'hint'},t('不调用音乐模型:Agent(语言模型)按配乐需求写作曲脚本,宿主用采样乐器与合成器渲染成音频;不计费,适合需要无缝循环和分层的游戏配乐。')));
+  const ar=el('div',{className:'row'});
+  ar.appendChild(el('label',{},t('自动下载')));
+  const cb=el('input',{type:'checkbox',id:'music-code-autofetch',checked:true});cb.style.flex='none';
+  ar.appendChild(cb);ar.appendChild(el('span',{style:'font-size:12px;color:var(--dim)'},t('作曲脚本用到还没下载的采样库时自动下载(只下用到的那个)')));
+  d.appendChild(ar);
+  const pr=el('div',{className:'row'});pr.appendChild(el('label',{},t('采样乐器库')));
+  pr.appendChild(el('span',{id:'code-packs-status',style:'font-size:12px;color:var(--dim)'},''));
+  d.appendChild(pr);
+  d.appendChild(el('div',{className:'cpacks',id:'code-packs'}));
+  d.appendChild(codeDemoRow('music'));
+  d.appendChild(el('div',{className:'hint'},t('采样库来自开源项目 lemo-opuscar 的发布包,下载到本机 data/.gameagents/codeaudio/;用到须署名的乐器时,署名会写进素材清单。没有任何采样库时只能用合成器音色。')));
+}
+function codeDemoRow(kind){
+  const r=el('div',{className:'row'});r.appendChild(el('label',{},t('试听')));
+  const b=el('button',{},kind==='music'?t('渲一段示范配乐'):t('渲一串示范音效'));
+  const au=el('audio',{controls:true,preload:'none'});au.style.cssText='height:30px;width:280px;display:none';
+  const st=el('span',{style:'font-size:12px;color:var(--dim)'},'');
+  b.onclick=async()=>{
+    b.disabled=true;st.style.color='var(--dim)';st.textContent=t('渲染中…');
+    try{
+      const res=await api(`/api/v1/codeaudio/demo/${kind}`,{});
+      au.src=res.url;au.style.display='';au.play().catch(()=>{});
+      st.style.color='var(--green)';
+      st.textContent=kind==='music'?I18N.f('✓ {s} 秒 · 用的是 {i}',{s:res.duration_s,i:res.instrument&&res.instrument!=='synth'?res.instrument:t('合成器')})
+        :I18N.f('✓ {s} 秒',{s:res.duration_s});
+    }catch(e){st.style.color='var(--red)';st.textContent='✗ '+(e.message||e)}
+    b.disabled=false;
+  };
+  r.appendChild(b);r.appendChild(au);r.appendChild(st);
+  return r;
+}
+let CODE_PACK_TIMER=null;
+async function codePacksLoad(){
+  const box=$('#code-packs');if(!box)return;
+  let d;
+  try{d=await api('/api/v1/codeaudio/packs')}catch(e){$('#code-packs-status').textContent=t('读取失败:')+e.message;return}
+  const rows=(d.packs||[]).filter(r=>r.kind==='instruments');
+  const busy=rows.some(r=>r.job&&r.job.status==='running');
+  box.innerHTML='';
+  rows.forEach(r=>{
+    const row=el('div',{className:'cpack'});
+    row.appendChild(el('span',{className:'nm'},t(CODE_PACK_LABELS[r.name]||r.name)));
+    row.appendChild(el('span',{className:'sz'},(r.size/1e6).toFixed(0)+' MB'));
+    const job=r.job||{};
+    const st=el('span',{className:'st'+(r.installed?' ok':'')},
+      job.status==='running'?I18N.f('下载中 {p}%',{p:job.size?Math.floor(job.done/job.size*100):0})
+      :r.installed?t('已下载'):job.status==='error'?t('下载失败'):t('未下载'));
+    if(job.status==='error')st.title=job.error||'';
+    row.appendChild(st);
+    if(r.installed){
+      const del=el('button',{},t('删除'));
+      del.onclick=async()=>{
+        const res=await fetch(`/api/v1/codeaudio/packs/${r.name}`,{method:'DELETE'});
+        if(!res.ok)codePackErr((await res.json().catch(()=>({}))).detail||res.status);
+        codePacksLoad();
+      };
+      row.appendChild(del);
+    }else if(job.status!=='running'){
+      const dl=el('button',{},t('下载'));
+      dl.onclick=async()=>{try{await api(`/api/v1/codeaudio/packs/${r.name}/fetch`,{});codePacksLoad()}catch(e){codePackErr(e.message||e)}};
+      row.appendChild(dl);
+    }
+    box.appendChild(row);
+  });
+  const n=rows.filter(r=>r.installed).length;
+  $('#code-packs-status').textContent=I18N.f('已下载 {n}/{m}',{n,m:rows.length});
+  clearTimeout(CODE_PACK_TIMER);
+  if(busy)CODE_PACK_TIMER=setTimeout(codePacksLoad,1500);
+}
+function codePackErr(msg){const st=$('#code-packs-status');st.style.color='var(--red)';st.textContent='✗ '+msg}
+
+async function testDigitalHuman(provider){
+  const st=provider==='comfyui'?$('#digitalhuman-comfy-status'):$(`#dh-${provider}-status`);
+  st.className='status';st.textContent=provider==='comfyui'?'连接中…':'验证中…';
+  const body={provider};
+  if(provider==='heygen')body.api_key=$('#dh-heygen-key').value.trim();
+  if(provider==='klingai')body.api_key=$('#dh-kling-key').value.trim();
+  if(provider==='comfyui'){
+    // 按运行方式:本地=服务地址,Comfy Cloud=云端 Key,RunningHub=站点 Key(只验 Key/余额)
+    const mode=$('#digitalhuman-comfy-mode').value;
+    body.mode=mode;
+    body.url=$('#digitalhuman-comfy-url').value.trim();
+    body.api_key=mode==='cloud'?$('#digitalhuman-comfy-cloudkey').value.trim():rhKey('digitalhuman');
+    body.workflow=pickWf('digitalhuman-comfy-wf');
+  }
+  const r=await api('/api/v1/providers/digital-human/test',body)
+    .catch(e=>({ok:false,error:e.message}));
+  st.className='status '+(r.ok?'ok':'err');
+  if(!r.ok){st.textContent='✗ '+(r.error||t('验证失败'));return}
+  if(provider==='comfyui'&&r.runninghub){
+    st.textContent=I18N.f('✓ 账户 Key 有效 · 余额 {c} RH 币 · 运行中任务 {n} · 素材上传在生成时校验',
+      {c:r.remain_coins??'?',n:r.current_tasks??'?'});
+  }else if(provider==='comfyui'){
+    const missing=Object.entries(r.infinitetalk_nodes||{}).filter(([,v])=>!v).map(([k])=>k);
+    st.className='status '+(r.infinitetalk_ready&&r.workflow_exists?'ok':'err');
+    st.textContent=r.infinitetalk_ready&&r.workflow_exists
+      ?I18N.f('✓ InfiniteTalk 就绪 · {v}',{v:r.version})
+      :(!r.workflow_exists?t('✗ 工作流文件不存在'):I18N.f('✗ 缺少节点: {n}',{n:missing.join(', ')}));
+  }else{
+    st.textContent=t('✓ Key 有效')+(r.region?' · '+r.region:'')
+      +(r.remaining_quota!=null?' · '+I18N.f('余额 {q}',{q:r.remaining_quota}):'');
+  }
+}
+
+
+/* ---------- OpenRouter 模型列表 ---------- */
+const orSaved=kind=>kind==='text'?(CFG.gameagents?.openrouter||{}):CFG[kind].openrouter;
+/* 数字人在页面里 kind='digitalhuman'(与 ComfyUI 段 id 同口径),配置段与 GameAgents 目录键都是 digital_human;
+   超分在页面里 kind='scale',配置段与目录键都是 upscale(media_type=Scale) */
+const GAMEAGENTS_MEDIA_KINDS=[...Object.keys(SECTIONS),'digitalhuman','scale'];
+const gameagentsCfgKey=kind=>kind==='digitalhuman'?'digital_human':kind==='scale'?'upscale':kind;
+const gameagentsSaved=kind=>kind==='text'?(CFG.gameagents?.gameagents||{}):((CFG[gameagentsCfgKey(kind)]||{}).gameagents||{});
+let GAMEAGENTS_MEDIA_CATALOG_PROMISE=null;
+function gameagentsMediaCatalog(refresh=false){
+  if(refresh)GAMEAGENTS_MEDIA_CATALOG_PROMISE=null;
+  if(!GAMEAGENTS_MEDIA_CATALOG_PROMISE){
+    GAMEAGENTS_MEDIA_CATALOG_PROMISE=api('/api/v1/providers/gameagents/models?modality=media'+(refresh?'&refresh=1':''))
+      .catch(e=>{GAMEAGENTS_MEDIA_CATALOG_PROMISE=null;throw e});
+  }
+  return GAMEAGENTS_MEDIA_CATALOG_PROMISE;
+}
+function refreshGameAgentsMediaModels(){
+  GAMEAGENTS_MEDIA_CATALOG_PROMISE=null;
+  return gameagentsMediaCatalog(true)
+    .then(()=>Promise.all(GAMEAGENTS_MEDIA_KINDS.map(kind=>loadGameAgentsModels(kind))));
+}
+function gameagentsProfileLabel(profile){
+  return profile.name||profile.profile_code;
+}
+/* 已保存的 GameAgents 模型:text 用 custom_model/model,image 分 t2i/i2i 两侧,其余类别 profile_code */
+function gameagentsWanted(kind,saved,side){
+  if(kind==='text')return saved.custom_model||saved.model||'';
+  if(GAMEAGENTS_SIDES[kind])return saved[side]||'';
+  return saved.profile_code||'';
+}
+async function loadGameAgentsModels(kind,refresh=false){
+  const targets=gameagentsModelSelects(kind),hint=$(`#${kind}-gameagents-hint`);
+  const saved=gameagentsSaved(kind);
+  const fillAll=(text)=>targets.forEach(([,sel])=>{sel.innerHTML='';sel.appendChild(el('option',{value:'',textContent:text}));sel.disabled=true});
+  if(!gameagentsBridge()){
+    fillAll(t('仅支持桌面客户端'));
+    hint.textContent=t('GameAgents 渠道暂不支持网页版');return;
+  }
+  if(!GAMEAGENTS_ACCOUNT_READY)await refreshGameAgentsAccount();
+  if(!GAMEAGENTS_ACCOUNT){
+    fillAll(t('请先登录'));
+    hint.textContent=t('登录后可加载 GameAgents 模型列表');return;
+  }
+  targets.forEach(([,sel])=>sel.disabled=true);hint.textContent=t('正在拉取 GameAgents 模型列表…');
+  try{
+    const r=kind==='text'
+      ?await api(`/api/v1/providers/gameagents/models?modality=text${refresh?'&refresh=1':''}`)
+      :await gameagentsMediaCatalog(refresh);
+    const section=kind==='text'?r:(r.media?.[gameagentsCfgKey(kind)]||{});
+    const models=section.models||[],profiles=section.profiles||[];
+    const profileByCode=new Map(profiles.map(p=>[p.profile_code,p]));
+    const renderHint=()=>{hint.textContent=kind==='text'
+      ?I18N.f('GameAgents 共 {n} 个可用模型',{n:models.length})
+      :''};
+    targets.forEach(([side,sel])=>{
+      sel.innerHTML='';
+      models.forEach(m=>{
+        const profile=profileByCode.get(m.id);
+        sel.appendChild(el('option',{value:m.id,textContent:profile?gameagentsProfileLabel(profile):(m.name||m.id)}));
+      });
+      const wanted=gameagentsWanted(kind,saved,side);
+      // 已保存/默认的 profile 不在目录里也单列一项,免得保存时被清空
+      if(wanted&&!models.some(m=>m.id===wanted))sel.appendChild(el('option',{value:wanted,textContent:wanted}));
+      if(wanted)sel.value=wanted;
+      sel.onchange=renderHint;
+      if(!models.length&&!wanted)sel.appendChild(el('option',{value:'',textContent:t('暂无可用模型')}));
+    });
+    renderHint();
+  }catch(e){
+    targets.forEach(([side,sel])=>{
+      sel.innerHTML='';
+      const wanted=gameagentsWanted(kind,saved,side);
+      if(wanted)sel.appendChild(el('option',{value:wanted,textContent:wanted}));
+      else sel.appendChild(el('option',{value:'',textContent:t('列表加载失败')}));
+    });
+    hint.textContent=I18N.f('⚠ GameAgents 列表拉取失败:{msg}',{msg:e.message});
+  }finally{targets.forEach(([,sel])=>sel.disabled=false)}
+}
+async function loadOpenRouterModels(kind,refresh=false){
+  const sel=$(`#${kind}-or-model`),hint=$(`#${kind}-or-hint`);
+  const rec=OR_RECOMMENDED[kind];
+  const saved=orSaved(kind);
+  hint.textContent='正在拉取 OpenRouter 模型列表…';
+  try{
+    const r=await api(`/api/v1/providers/openrouter/models?modality=${kind}${refresh?'&refresh=1':''}`);
+    // 推荐置顶(⭐+说明),其余按目录列出
+    const recIds=new Set(rec.map(o=>o[0]));
+    const opts=[...rec.map(([v,l])=>[v,'⭐ '+t(l)]),
+                ...r.models.filter(m=>!recIds.has(m.id)).map(m=>[m.id,m.name])];
+    fillSelect(sel,opts,saved.model,saved.custom_model);
+    hint.innerHTML=I18N.f('{or} {kind}生成目录共 {n} 个模型(⭐ 为推荐);也可选「自定义…」手填模型 ID',
+      {or:'<a href="https://openrouter.ai/settings/credits" target="_blank">OpenRouter</a>',
+       kind:t(KIND_LABEL[kind]),n:r.models.length});
+  }catch(e){
+    // 拉取失败时仍可用内置推荐列表
+    fillSelect(sel,rec.map(([v,l])=>[v,'⭐ '+t(l)]),saved.model,saved.custom_model);
+    hint.textContent=I18N.f('⚠ 在线列表拉取失败:{msg}(已显示内置推荐;稍后点「刷新列表」重试)',{msg:e.message});
+  }
+}
+
+/* ---------- 装载 / 收集 ---------- */
+/* ComfyUI 段回填(图像/视频/音乐/TTS/数字人同构):运行方式、本地地址、Comfy Cloud Key、
+   RunningHub 两站 Key/收藏/运行模式、工作流下拉 */
+function loadComfyForm(kind,cc){
+  $(`#${kind}-comfy-mode`).value=['local','cloud','rh_cn','rh_ai'].includes(cc.mode)?cc.mode:'local';
+  $(`#${kind}-comfy-cloudkey`).value=cc.cloud_api_key||'';
+  // 两站 Key 分别保存;旧版单一 rh_api_key 兜底填入两侧(旧行为即两站同 Key)
+  $(`#${kind}-comfy-rhkey-cn`).value=cc.rh_api_key_cn||cc.rh_api_key||'';
+  $(`#${kind}-comfy-rhkey-ai`).value=cc.rh_api_key_ai||cc.rh_api_key||'';
+  RH_WFS[kind]=Array.isArray(cc.rh_workflows)?cc.rh_workflows.slice():[];
+  comfyModeUI(kind);
+  fillRhWfSelect(kind,`${kind}-comfy-rhwf`,cc.rh_workflow_id||'');
+  $(`#${kind}-comfy-rhinst`).value=['standard','plus','ultra'].includes(cc.rh_instance_type)
+    ?cc.rh_instance_type:'standard';
+  if(SECOND_WF[kind])fillRhWfSelect(kind,`${kind}-comfy-rhrefwf`,cc[SECOND_WF[kind].rhField]||'');
+  $(`#${kind}-comfy-url`).value=cc.url||'';
+  fillWfSelect(`${kind}-comfy-wf`,kind,cc.workflow||'');
+  if(SECOND_WF[kind])fillWfSelect(`${kind}-comfy-ref-wf`,kind,cc[SECOND_WF[kind].wfField]||'');
+  const sel=$(`#${kind}-comfy-ckpt`);
+  if(sel&&cc.checkpoint){
+    sel.appendChild(el('option',{value:cc.checkpoint,textContent:cc.checkpoint}));
+    sel.value=cc.checkpoint;
+  }
+}
+
+function loadIntoForm(){
+  for(const kind of Object.keys(SECTIONS)){
+    const c=CFG[kind];
+    const ac=c.gameagents||{};
+    gameagentsModelSelects(kind).forEach(([side,asel])=>{
+      asel.innerHTML='';
+      const w=gameagentsWanted(kind,ac,side);
+      if(w)asel.appendChild(el('option',{value:w,textContent:w}));
+    });
+    $(`#${kind}-or-key`).value=c.openrouter.api_key||'';
+    // 先用已保存值预填,避免列表拉取完成前保存把模型清空
+    fillSelect($(`#${kind}-or-model`),
+      c.openrouter.model&&!c.openrouter.custom_model?[[c.openrouter.model,c.openrouter.model]]:[],
+      c.openrouter.model,c.openrouter.custom_model);
+    if(c.volcengine){
+      $(`#${kind}-volc-key`).value=c.volcengine.api_key||'';
+      // TTS 的模型下拉只管音色库模式的 Seed-TTS 档:旧版存在这里的音频生成 1.0 / 1.5 / 声音复刻 2.0 显示为默认的 2.0
+      const oldTts=kind==='tts'&&['seed-audio-1.0',VOLC_SEEDAUDIO15,'seed-icl-2.0'].includes(c.volcengine.custom_model||c.volcengine.model);
+      fillSelect($(`#${kind}-volc-model`),
+                 kind==='image'?VOLC_IMAGE_MODELS:kind==='tts'?VOLC_TTS_MODELS:VOLC_MODELS,
+                 oldTts?'seed-tts-2.0':c.volcengine.model,oldTts?'':c.volcengine.custom_model);
+    }
+    if(ARK_KINDS.includes(kind)){
+      const b=c.byteplus||{};
+      $(`#${kind}-bp-key`).value=b.api_key||'';
+      fillSelect($(`#${kind}-bp-model`),kind==='image'?BP_IMAGE_MODELS:BP_VIDEO_MODELS,b.model,b.custom_model);
+      // 接口区域:生效渠道是 byteplus 就是海外版;火山引擎标签没生效时按存的 region(缺省国内版)
+      arkTab(kind,(c.volcengine||{}).region==='byteplus'?'byteplus':'volcengine');
+    }
+    if(SECTIONS[kind].providers.includes('fal')){
+      const f=c.fal||{};   // 旧版实例返回的配置无 fal 段时也按默认列表填充
+      $(`#${kind}-fal-key`).value=f.api_key||'';
+      fillSelect($(`#${kind}-fal-model`),kind==='image'?FAL_IMAGE_MODELS:FAL_VIDEO_MODELS,f.model,f.custom_model);
+    }
+    if(SECTIONS[kind].providers.includes('minimax')&&c.minimax){
+      // 两区域 Key 分别保存;旧版单一 api_key 兜底填入两侧(旧行为即两区域同 Key)
+      $(`#${kind}-mm-key-io`).value=c.minimax.api_key_io||c.minimax.api_key||'';
+      $(`#${kind}-mm-key-cn`).value=c.minimax.api_key_cn||c.minimax.api_key||'';
+      $(`#${kind}-mm-base`).value=c.minimax.api_base||MINIMAX_BASES[0][0];
+      mmRegionUI(kind);
+      fillSelect($(`#${kind}-mm-model`),
+                 kind==='image'?MINIMAX_IMAGE_MODELS:kind==='video'?MINIMAX_VIDEO_MODELS:
+                 kind==='music'?MINIMAX_MUSIC_MODELS:MINIMAX_TTS_MODELS,
+                 c.minimax.model,c.minimax.custom_model);
+      if(kind==='music')$('#music-mm-instr').checked=c.minimax.force_instrumental!==false;
+    }
+    if(SECTIONS[kind].providers.includes('rhapi')){
+      const r=c.rhapi||{};
+      $(`#${kind}-rh-site`).value=r.site==='cn'?'cn':'ai';
+      RH_SITES.forEach(([s])=>{$(`#${kind}-rh-key-${s}`).value=r[`api_key_${s}`]||''});
+      rhSiteUI(kind);
+      RH_SIDES[kind].forEach(([side])=>rhFillSelect(kind,side,null,r[side]||''));
+    }
+    if(SECTIONS[kind].providers.includes('comfyui')&&c.comfyui)loadComfyForm(kind,c.comfyui);
+    if(kind==='music'){
+      const elm=c.elevenlabs||{};
+      $('#music-el-key').value=elm.api_key||'';
+      fillSelect($('#music-el-model'),EL_MUSIC_MODELS,elm.model,elm.custom_model);
+      $('#music-el-instr').checked=elm.force_instrumental!==false;
+    }
+    if(kind==='tts'){
+      const elc=c.elevenlabs||{};
+      $('#tts-el-key').value=elc.api_key||'';
+      fillSelect($('#tts-el-model'),EL_TTS_MODELS,elc.model,elc.custom_model);
+      $('#tts-volc-ak').value=c.volcengine?.access_key||'';
+      $('#tts-volc-sk').value=c.volcengine?.secret_key||'';
+      // 音色设计两格:存的值不认识(或没存过)显示 1.0,与 voice_library.seedaudio_model 同口径
+      [['#tts-volc-design-model','design_model'],['#tts-volc-clone-model','clone_model']].forEach(([id,k])=>{
+        const v=(c.volcengine||{})[k];
+        $(id).value=VOLC_TTS_DESIGN_MODELS.some(([m])=>m===v)?v:VOLC_TTS_DESIGN_MODELS[0][0];
+      });
+      $('#tts-volc-ark-key').value=c.volcengine?.ark_api_key||'';
+      // 语音模式:存过的值优先;没存过的按旧行为推断(与 modules/voice_library.voice_mode 同口径:火山选的是
+      // 音频生成 1.0、ComfyUI 配了 Voice Design 工作流 → 音色设计);只支持音色库的渠道固定为音色库
+      const legacyMode={
+        gameagents:()=>'design',
+        volcengine:pc=>VOLC_TTS_DESIGN_MODELS.some(([m])=>m===(pc.custom_model||pc.model))?'design':'library',
+        comfyui:pc=>(String(pc.mode||'').startsWith('rh_')?pc.rh_design_workflow_id:pc.design_workflow)?'design':'library'};
+      Object.keys(TTS_VOICE_MODES).forEach(p=>{
+        const pc=c[p]||{};
+        $(`#tts-${p}-voicemode`).value=TTS_VOICE_MODES[p].includes(pc.voice_mode)?pc.voice_mode
+          :legacyMode[p]?legacyMode[p](pc):'library';
+        ttsModeUI(p);
+      });
+    }
+    if(kind==='music'){$('#music-code-autofetch').checked=(c.code||{}).auto_fetch!==false;codePacksLoad()}
+    const prov=arkTab(kind,c.provider);
+    const eff=prov&&SECTIONS[kind].providers.includes(prov)?prov:SECTIONS[kind].providers[0];
+    chanSet(kind,eff);
+    loadGameAgentsModels(kind);
+    loadOpenRouterModels(kind);
+  }
+  const dh=CFG.digital_human||{},hg=dh.heygen||{},kl=dh.klingai||{},co=dh.comfyui||{};
+  // GameAgents:先用已保存的 profile_code 预填,再拉数字人目录(与视频等段同一份媒体目录)
+  const dhGameAgents=$('#digitalhuman-gameagents-model');dhGameAgents.innerHTML='';
+  const dhWanted=gameagentsWanted('digitalhuman',dh.gameagents||{},'');
+  if(dhWanted)dhGameAgents.appendChild(el('option',{value:dhWanted,textContent:dhWanted}));
+  $('#dh-heygen-key').value=hg.api_key||'';
+  $('#dh-heygen-resolution').value=hg.resolution||'720p';
+  $('#dh-heygen-aspect').value=hg.aspect_ratio||'16:9';
+  $('#dh-kling-key').value=kl.api_key||'';
+  $('#dh-kling-mode').value=kl.mode||'std';
+  // 数字人 ComfyUI 段与图像/视频等段同口径(mode 本地/云端/RunningHub 站点 + rh_* 字段);
+  // 旧版独立 runninghub 段由后端 load_genconfig 迁移为 comfyui+mode=站点
+  loadComfyForm('digitalhuman',{...co,url:co.url||'http://127.0.0.1:8188',
+    workflow:co.workflow||'comfy/digitalhuman-infinitetalk-api.json'});
+  // 兜底与图像/视频等段一致:落到渠道清单首位 GameAgents(DEFAULT_GENCONFIG 也是 gameagents)
+  chanSet('dh',DH_PROVIDERS.includes(dh.provider)?dh.provider
+    :dh.provider==='runninghub'?'comfyui':DH_PROVIDERS[0]);
+  loadGameAgentsModels('digitalhuman');
+  const up=CFG.upscale||{},uff=up.ffmpeg||{},uco=up.comfyui||{};
+  // GameAgents:先用已保存的 profile_code 预填,再拉超分目录(与视频等段同一份媒体目录,media_type=Scale)
+  const upGameAgents=$('#scale-gameagents-model');upGameAgents.innerHTML='';
+  const upWanted=gameagentsWanted('scale',up.gameagents||{},'');
+  if(upWanted)upGameAgents.appendChild(el('option',{value:upWanted,textContent:upWanted}));
+  $('#up-ff-filter').value=['lanczos','bicubic','spline','bilinear'].includes(uff.filter)?uff.filter:'lanczos';
+  $('#up-ff-crf').value=Number.isInteger(uff.crf)?uff.crf:18;
+  $('#up-ff-preset').value=['ultrafast','fast','medium','slow','veryslow'].includes(uff.preset)?uff.preset:'slow';
+  loadComfyForm('scale',{...uco,url:uco.url||'http://127.0.0.1:8188',
+    workflow:uco.workflow||'comfy/scale-seedvr2-api.json'});
+  const umm=up.minimax||{};
+  $('#scale-mm-base').value=MINIMAX_BASES.some(([v])=>v===umm.api_base)?umm.api_base:MINIMAX_BASES[0][0];
+  $('#scale-mm-key-io').value=umm.api_key_io||'';
+  $('#scale-mm-key-cn').value=umm.api_key_cn||'';
+  mmRegionUI('scale');
+  $('#scale-mm-model').value=UP_MINIMAX_MODELS[0][0];
+  chanSet('up',UP_PROVIDERS.includes(up.provider)?up.provider:'ffmpeg');
+  loadGameAgentsModels('scale');
+  const sx=CFG.sfx||{},sov=sx.openverse||{},sxEl=sx.elevenlabs||{},sfa=sx.fal||{};   // 旧版实例无 sfx 段时按默认填
+  const pickOpt=(opts,v)=>opts.some(([x])=>x===v)?v:opts[0][0];
+  $('#sfx-ov-license').value=pickOpt(SFX_OV_LICENSES,sov.license);
+  $('#sfx-ov-source').value=pickOpt(SFX_OV_SOURCES,sov.source);
+  $('#sfx-ov-client-id').value=sov.client_id||'';
+  $('#sfx-ov-client-secret').value=sov.client_secret||'';
+  $('#sfx-el-key').value=sxEl.api_key||'';
+  $('#sfx-el-model').value=pickOpt(SFX_EL_MODELS,sxEl.model);
+  $('#sfx-fal-key').value=sfa.api_key||'';
+  $('#sfx-fal-model').value=pickOpt(SFX_FAL_MODELS,sfa.model);
+  chanSet('sfx',SFX_PROVIDERS.includes(sx.provider)?sx.provider:'code');
+  const wm=(CFG.world||{}).marble||{},wh=(CFG.world||{}).hunyuan||{};
+  $('#world-marble-key').value=wm.api_key||'';
+  fillSelect($('#world-marble-model'),WORLD_MODELS,wm.model||WORLD_MODELS[0][0],wm.custom_model);
+  $('#world-hunyuan-url').value=wh.base_url||'';
+  $('#world-hunyuan-token').value=wh.token||'';
+  $('#world-hunyuan-views').value=wh.views||'';
+  $('#world-hunyuan-steps').value=wh.gs_steps||'';
+  $('#world-hunyuan-fp8').checked=wh.fp8===true;
+  chanSet('world',WORLD_PROVIDERS[(CFG.world||{}).provider]?(CFG.world||{}).provider:'marble');
+  // 3D 模型:旧版实例返回的配置无 model3d 段时按默认填
+  const m3=CFG.model3d||{},m3t=m3.tripo||{},m3f=m3.fal||{},m3r=m3.rhapi||{},m3c=m3.tencent||{},m3h=m3.hunyuan3d||{};
+  $('#model3d-tripo-site').value=m3t.site==='cn'?'cn':'ai';
+  TRIPO_SITES.forEach(([s])=>{$(`#model3d-tripo-key-${s}`).value=m3t[`api_key_${s}`]||''});
+  tripoSiteUI();
+  fillSelect($('#model3d-tripo-model'),TRIPO_MODELS,m3t.model,m3t.custom_model);
+  $('#model3d-fal-key').value=m3f.api_key||'';
+  fillSelect($('#model3d-fal-model'),FAL_3D_MODELS,m3f.model,m3f.custom_model);
+  $('#model3d-rh-site').value=m3r.site==='cn'?'cn':'ai';
+  RH_SITES.forEach(([s])=>{$(`#model3d-rh-key-${s}`).value=m3r[`api_key_${s}`]||''});
+  rhSiteUI('model3d');
+  RH_SIDES.model3d.forEach(([side])=>rhFillSelect('model3d',side,null,m3r[side]||''));
+  $('#model3d-tc-site').value=m3c.site==='intl'?'intl':'cn';
+  TENCENT_SITES.forEach(([s])=>{$(`#model3d-tc-key-${s}`).value=m3c[`api_key_${s}`]||''});
+  tencentSiteUI();
+  fillSelect($('#model3d-tc-model'),TENCENT_3D_MODELS,m3c.model,m3c.custom_model);
+  $('#model3d-h3d-url').value=m3h.base_url||H3D_DEFAULT_URL;
+  fillSelect($('#model3d-h3d-model'),H3D_LOCAL_MODELS,m3h.model,m3h.custom_model);
+  $('#model3d-h3d-texture').checked=m3h.texture===true;
+  chanSet('model3d',MODEL3D_PROVIDERS[m3.provider]?m3.provider:'tripo');
+  loadLanguageModelsForm();
+  loadModerationForm();
+}
+
+/* gameagents 段单独装载:控制台顶栏(引擎选 gameagents 时的渠道/模型两层下拉)也会即选即写这段配置,
+   本页在切回可见时重读服务端并按需刷新,避免带着旧值保存把顶栏的选择覆盖回去 */
+function loadLanguageModelsForm(){
+  const da=CFG.gameagents||{},aa=da.gameagents||{},lo=da.local||{},cl=da.cloud||{},or=da.openrouter||{};
+  const atext=$('#text-gameagents-model');atext.innerHTML='';
+  if(aa.model)atext.appendChild(el('option',{value:aa.model,textContent:aa.model}));
+  $('#da-url').value=lo.base_url||'http://127.0.0.1:1234/v1';
+  $('#da-key').value=lo.api_key||'';
+  fillSelect($('#da-model'),lo.model?[[lo.model,lo.model]]:[],lo.model,'');
+  $('#da-vision').checked=lo.vision!==false;
+  // 云端渠道没有默认端点 / 模型(2026-10-26):Base URL、Key、模型都由用户自填,模型可经「测试连接」从端点列表选
+  $('#dc-url').value=cl.base_url||'';
+  $('#dc-key').value=cl.api_key||'';
+  fillSelect($('#dc-model'),cl.model&&!cl.custom_model?[[cl.model,cl.model]]:[],cl.model,cl.custom_model);
+  $('#dc-vision').checked=cl.vision!==false;
+  $('#text-or-key').value=or.api_key||'';
+  fillSelect($('#text-or-model'),
+    or.model&&!or.custom_model?[[or.model,or.model]]:[],or.model,or.custom_model);
+  chanSet('text',['gameagents','local','cloud','openrouter'].includes(da.provider)?da.provider:'gameagents');
+  loadGameAgentsModels('text');
+  loadOpenRouterModels('text');
+}
+document.addEventListener('visibilitychange',async()=>{
+  if(document.visibilityState!=='visible'||!CFG)return;
+  try{
+    const cfg=await api('/api/v1/config/generation');
+    if(JSON.stringify(cfg.gameagents||{})===JSON.stringify(CFG.gameagents||{}))return;
+    CFG.gameagents=cfg.gameagents;
+    loadLanguageModelsForm();
+  }catch(e){}
+});
+
+function pickModel(selId,customId){
+  const v=$(selId).value;
+  if(v===CUSTOM)return{model:$(customId).value.trim(),custom_model:$(customId).value.trim()};
+  return{model:v,custom_model:''};
+}
+
+/* ComfyUI 段通用字段(图像/视频/音乐/TTS/数字人同构;kind 专属字段由调用方追加) */
+function collectComfy(kind){
+  return {mode:$(`#${kind}-comfy-mode`).value,
+          cloud_api_key:$(`#${kind}-comfy-cloudkey`).value.trim(),
+          url:$(`#${kind}-comfy-url`).value.trim(),
+          workflow:pickWf(`${kind}-comfy-wf`),
+          ...($(`#${kind}-comfy-ckpt`)?{checkpoint:$(`#${kind}-comfy-ckpt`).value}:{}),
+          rh_api_key_cn:$(`#${kind}-comfy-rhkey-cn`).value.trim(),
+          rh_api_key_ai:$(`#${kind}-comfy-rhkey-ai`).value.trim(),
+          rh_workflow_id:$(`#${kind}-comfy-rhwf`).value,
+          rh_workflows:RH_WFS[kind]||[],
+          rh_instance_type:$(`#${kind}-comfy-rhinst`).value||'standard'};
+}
+
+function collect(){
+  const out={};
+  for(const kind of Object.keys(SECTIONS)){
+    const c={gameagents:GAMEAGENTS_SIDES[kind]
+        ?{...Object.fromEntries(gameagentsModelSelects(kind).map(([side,sel])=>[side,sel.value||''])),
+          ...(kind==='tts'?{voice_mode:ttsVoiceMode('gameagents')}:{})}
+        :{profile_code:$(`#${kind}-gameagents-model`).value||''},
+      openrouter:{api_key:$(`#${kind}-or-key`).value.trim(),
+                  ...pickModel(`#${kind}-or-model`,`#${kind}-or-custom`)}};
+    if(SECTIONS[kind].providers.includes('comfyui'))
+      c.comfyui={...collectComfy(kind),
+               ...(kind==='image'?{
+                 ref_workflow:pickWf('image-comfy-ref-wf'),
+                 rh_ref_workflow_id:$('#image-comfy-rhrefwf').value,
+                 negative_mode:CFG.image.comfyui.negative_mode||'conditioning'}:{}),
+               ...(kind==='music'?{lyrics:CFG.music.comfyui?.lyrics||'[Instrumental]'}:{}),
+               ...(kind==='tts'?{voice:'',ref_audio:'',
+                 voice_mode:ttsVoiceMode('comfyui'),
+                 design_workflow:pickWf('tts-comfy-ref-wf'),
+                 rh_design_workflow_id:$('#tts-comfy-rhrefwf').value,
+                 timbre_dir:'data/TimbreModel',
+                 timbre_catalog:'data/TimbreModel/catalog.json'}:{})};
+    if(SECTIONS[kind].providers.includes('volcengine'))
+      c.volcengine={api_key:$(`#${kind}-volc-key`).value.trim(),
+        ...pickModel(`#${kind}-volc-model`,`#${kind}-volc-custom`)};
+    if(ARK_KINDS.includes(kind)){
+      c.volcengine.region=arkRegion(kind);
+      c.byteplus={api_key:$(`#${kind}-bp-key`).value.trim(),
+        ...pickModel(`#${kind}-bp-model`,`#${kind}-bp-custom`)};
+    }
+    if(SECTIONS[kind].providers.includes('fal'))
+      c.fal={api_key:$(`#${kind}-fal-key`).value.trim(),
+        ...pickModel(`#${kind}-fal-model`,`#${kind}-fal-custom`)};
+    if(SECTIONS[kind].providers.includes('rhapi')){
+      c.rhapi={site:rhSite(kind)};
+      RH_SITES.forEach(([s])=>{c.rhapi[`api_key_${s}`]=$(`#${kind}-rh-key-${s}`).value.trim()});
+      RH_SIDES[kind].forEach(([side])=>{c.rhapi[side]=$(`#${kind}-rh-${side}`).value||''});
+    }
+    if(SECTIONS[kind].providers.includes('minimax')){
+      c.minimax={api_key_io:$(`#${kind}-mm-key-io`).value.trim(),
+        api_key_cn:$(`#${kind}-mm-key-cn`).value.trim(),
+        api_base:$(`#${kind}-mm-base`).value,
+        ...pickModel(`#${kind}-mm-model`,`#${kind}-mm-custom`)};
+      if(kind==='music')c.minimax.force_instrumental=$('#music-mm-instr').checked;
+    }
+    if(kind==='music')
+      c.code={auto_fetch:$('#music-code-autofetch').checked};
+    if(kind==='music')
+      c.elevenlabs={api_key:$('#music-el-key').value.trim(),
+        ...pickModel('#music-el-model','#music-el-custom'),
+        force_instrumental:$('#music-el-instr').checked};
+    if(kind==='tts'){
+      c.volcengine.app_id='';   // 旧版控制台凭证字段,保存即清掉存量
+      Object.assign(c.volcengine,{voice_mode:ttsVoiceMode('volcengine'),
+        design_model:$('#tts-volc-design-model').value,clone_model:$('#tts-volc-clone-model').value,
+        ark_api_key:$('#tts-volc-ark-key').value.trim(),
+        access_key:$('#tts-volc-ak').value.trim(),secret_key:$('#tts-volc-sk').value.trim()});
+      c.elevenlabs={api_key:$('#tts-el-key').value.trim(),
+        ...pickModel('#tts-el-model','#tts-el-custom')};
+    }
+    // 生效渠道 = 标题栏「生效渠道」下拉(✅),与正在查看的标签页无关;「火山引擎」= 所选接口区域(volcengine / byteplus)
+    c.provider=CHAN[kind].eff==='volcengine'&&ARK_KINDS.includes(kind)?arkRegion(kind):CHAN[kind].eff;
+    out[kind]=c;
+  }
+  out.digital_human={provider:CHAN.dh.eff,
+    gameagents:{profile_code:$('#digitalhuman-gameagents-model').value||''},
+    heygen:{api_key:$('#dh-heygen-key').value.trim(),
+      resolution:$('#dh-heygen-resolution').value,
+      aspect_ratio:$('#dh-heygen-aspect').value},
+    klingai:{api_key:$('#dh-kling-key').value.trim(),mode:$('#dh-kling-mode').value},
+    comfyui:collectComfy('digitalhuman')};
+  const crf=parseInt($('#up-ff-crf').value,10);
+  out.upscale={provider:CHAN.up.eff,
+    gameagents:{profile_code:$('#scale-gameagents-model').value||''},
+    ffmpeg:{filter:$('#up-ff-filter').value,crf:Number.isInteger(crf)?Math.min(51,Math.max(0,crf)):18,
+            preset:$('#up-ff-preset').value},
+    volcengine:{},
+    minimax:{api_key_io:$('#scale-mm-key-io').value.trim(),api_key_cn:$('#scale-mm-key-cn').value.trim(),
+             api_base:$('#scale-mm-base').value,model:$('#scale-mm-model').value||'MiniMax-H3'},
+    comfyui:collectComfy('scale')};
+  out.sfx={provider:CHAN.sfx.eff,
+    openverse:{license:$('#sfx-ov-license').value,source:$('#sfx-ov-source').value,
+               client_id:$('#sfx-ov-client-id').value.trim(),client_secret:$('#sfx-ov-client-secret').value.trim()},
+    elevenlabs:{api_key:$('#sfx-el-key').value.trim(),model:$('#sfx-el-model').value},
+    fal:{api_key:$('#sfx-fal-key').value.trim(),model:$('#sfx-fal-model').value},
+    code:{}};
+  out.world={provider:CHAN.world.eff,
+    marble:{api_key:$('#world-marble-key').value.trim(),...pickModel('#world-marble-model','#world-marble-custom')},
+    hunyuan:{base_url:$('#world-hunyuan-url').value.trim(),token:$('#world-hunyuan-token').value.trim(),
+             views:parseInt($('#world-hunyuan-views').value)||null,gs_steps:parseInt($('#world-hunyuan-steps').value)||null,
+             fp8:$('#world-hunyuan-fp8').checked}};
+  out.model3d={provider:CHAN.model3d.eff,
+    tripo:{site:tripoSite(),api_key_ai:$('#model3d-tripo-key-ai').value.trim(),api_key_cn:$('#model3d-tripo-key-cn').value.trim(),
+           ...pickModel('#model3d-tripo-model','#model3d-tripo-custom')},
+    fal:{api_key:$('#model3d-fal-key').value.trim(),...pickModel('#model3d-fal-model','#model3d-fal-custom')},
+    rhapi:{site:rhSite('model3d'),api_key_ai:$('#model3d-rh-key-ai').value.trim(),api_key_cn:$('#model3d-rh-key-cn').value.trim(),
+           t23d:$('#model3d-rh-t23d').value||'',i23d:$('#model3d-rh-i23d').value||''},
+    tencent:{site:tencentSite(),api_key_cn:$('#model3d-tc-key-cn').value.trim(),api_key_intl:$('#model3d-tc-key-intl').value.trim(),
+             ...pickModel('#model3d-tc-model','#model3d-tc-custom')},
+    hunyuan3d:{base_url:$('#model3d-h3d-url').value.trim(),...pickModel('#model3d-h3d-model','#model3d-h3d-custom'),
+               texture:$('#model3d-h3d-texture').checked}};
+  // 生效渠道 = 标题栏「生效渠道」下拉(GameAgents/本地模型/云端模型/OpenRouter)
+  out.gameagents={provider:CHAN.text.eff,
+    gameagents:{model:$('#text-gameagents-model').value||'',custom_model:''},
+    local:{base_url:$('#da-url').value.trim(),
+      api_key:$('#da-key').value.trim(),
+      model:pickModel('#da-model','#da-custom').model,
+      vision:$('#da-vision').checked},
+    cloud:{base_url:$('#dc-url').value.trim(),
+      api_key:$('#dc-key').value.trim(),
+      ...pickModel('#dc-model','#dc-custom'),
+      vision:$('#dc-vision').checked},
+    openrouter:{api_key:$('#text-or-key').value.trim(),
+      ...pickModel('#text-or-model','#text-or-custom')}};
+  // 审核模型:生效渠道 = 标题栏「生效渠道」;不进下面「GameAgents 须登录」的保存校验(只在 NSFW 拒绝判定打开时才用,
+  // 没配好时判定开关打不开)
+  out.moderation={provider:CHAN.mod.eff,
+    gameagents:{model:$('#mod-gameagents-model').value},
+    openrouter:{api_key:$('#mod-or-key').value.trim(),model:$('#mod-or-model').value}};
+  return out;
+}
+
+/* ---------- 自动保存(2026-10-21,去掉「保存设置」按钮) ----------
+   本页任何设置改动即整份保存(与原按钮同一请求):文本 / 密码 / 数字框失焦(或回车)时存,下拉、勾选框选中即存;
+   按钮改出来的值(Fal「选用」、RunningHub 工作流增删、gameagents 测试连接后刷新的模型下拉)由各自调 autoSave()。
+   与上次保存的内容相同不发请求;保存串行,进行中又有改动则结束后再存一次最新值。请求带 keepalive:失焦后紧接着
+   点链接离开本页也能存进去;页面隐藏 / 关闭时把正在输入的框一并存下。检索框等非配置输入所在行带 data-nosave */
+let SAVED_BODY='',SAVING=false,SAVE_AGAIN=false,SAVE_TIMER=null;
+const DRAFT_KIND={image:'image',video:'video',music:'music',tts:'tts',digital_human:'digitalhuman',upscale:'scale',gameagents:'text'};
+const DRAFT_CHAN={image:'image',video:'video',music:'music',tts:'tts',digital_human:'dh',upscale:'up',gameagents:'text'};
+function saveStatus(cls,msg,ms){
+  const st=$('#save-status');clearTimeout(SAVE_TIMER);
+  st.className=cls;st.textContent=msg;
+  if(ms)SAVE_TIMER=setTimeout(()=>{st.className='';st.textContent=t('修改即自动保存')},ms);
+}
+/* GameAgents 渠道须在桌面端登录且有可用模型。与服务端同口径,只校验本次新切到 gameagents 的类别(浏览器版默认渠道就是
+   gameagents,按整份配置校验会让任何改动都存不进去);不满足时把这些类别的生效渠道退回已保存的那个,其余改动照常保存 */
+function gameagentsBlocked(draft){
+  const kinds=Object.keys(DRAFT_KIND).filter(k=>draft[k].provider==='gameagents'&&(CFG[k]||{}).provider!=='gameagents');
+  if(!kinds.length)return '';
+  const err=!gameagentsBridge()?t('GameAgents 渠道仅支持桌面客户端')
+    :!GAMEAGENTS_ACCOUNT?t('请先登录 GameAgents 账号')
+    :kinds.some(k=>gameagentsModelSelects(DRAFT_KIND[k]).some(([,sel])=>!sel||!sel.value))?t('GameAgents 暂无可用模型'):'';
+  if(err)kinds.forEach(k=>{
+    const sec=DRAFT_CHAN[k],old=arkTab(k,(CFG[k]||{}).provider);
+    if(CHAN[sec].list.includes(old))chanSet(sec,old);
+  });
+  return err;
+}
+function saveBody(draft){
+  const proj=(new URLSearchParams(location.search).get('project'))
+    ||(JSON.parse(localStorage.getItem('webui_prefs')||'{}').project)||'demo';
+  return JSON.stringify(Object.assign(draft,{project:proj}));
+}
+async function autoSave(){
+  if(!CFG)return;
+  if(SAVING){SAVE_AGAIN=true;return}
+  SAVING=true;
+  try{
+    let draft=collect();
+    const blocked=gameagentsBlocked(draft);
+    if(blocked)draft=collect();
+    const body=saveBody(draft);
+    if(body===SAVED_BODY){if(blocked)saveStatus('err','✗ '+blocked);return}
+    saveStatus('',t('保存中…'));
+    const resp=await fetch('/api/v1/config/generation',{method:'POST',headers:{'Content-Type':'application/json'},
+      body,keepalive:body.length<60000});   // keepalive 请求体上限 64 KB
+    const r=await resp.json().catch(()=>({}));
+    if(!resp.ok)throw new Error(r.detail||resp.status);
+    CFG=r.config;SAVED_BODY=body;
+    if(blocked){saveStatus('err','✗ '+blocked);return}   // 其余改动已存;生效渠道为何被退回要留着给人看
+    // RunningHub 工作流缓存已随保存同步云端最新版(genmedia 提交走本地缓存整包);
+    // 同步失败=提交仍沿用旧缓存,须醒目提示
+    const rf=r.rh_cache_refresh||[];
+    const errs=rf.filter(x=>x.status==='error');
+    const upd=rf.filter(x=>x.status==='updated'||x.status==='created').length;
+    if(errs.length)saveStatus('err','⚠ '+I18N.f('已保存,但 {n} 个 RunningHub 工作流缓存同步失败(提交将沿用旧缓存):{ids}',
+      {n:errs.length,ids:errs.map(x=>x.id+' '+(x.detail||'')).join('; ')}),8000);
+    else saveStatus('ok',t('✓ 已自动保存')+(upd?' · '+I18N.f('已同步 {n} 个 RunningHub 云端工作流缓存',{n:upd}):''),2500);
+  }catch(e){
+    saveStatus('err','✗ 保存失败:'+(e.message||e));
+  }finally{
+    SAVING=false;
+    if(SAVE_AGAIN){SAVE_AGAIN=false;autoSave()}
+  }
+}
+document.addEventListener('change',e=>{
+  const x=e.target;
+  if(!x.closest('main')||x.closest('[data-nosave]'))return;
+  // 选「自定义…」时等自定义框填好(它失焦时再存),免得先存一个空的模型 ID / 工作流路径
+  if(x.tagName==='SELECT'&&x.value===CUSTOM){
+    const c=x.parentElement.querySelector('input[type=text]');
+    if(c&&!c.value.trim())return;
+  }
+  autoSave();
+});
+/* 页面隐藏 / 关闭时正在输入的框不一定会失焦,主动存一次 */
+function saveEditing(){
+  const a=document.activeElement;
+  if(a&&a.matches('main input')&&!a.closest('[data-nosave]'))autoSave();
+}
+window.addEventListener('pagehide',saveEditing);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveEditing()});
+
+/* ---------- 初始化 ---------- */
+(async()=>{
+  buildSection('image');buildSection('video');buildSection('music');buildSection('tts');buildLanguageModels();buildModeration();
+  // 数字人 ComfyUI 面板与图像/视频等段同构(运行方式 本地/Comfy Cloud/RunningHub),复用 buildPanel
+  const dhPanel=buildPanel('digitalhuman','comfyui');dhPanel.id='panel-dh-comfyui';
+  $('#panel-dh-comfyui').replaceWith(dhPanel);
+  // 数字人 GameAgents 面板:账号行 + 数字人 profile 下拉,目录来自同一份 GameAgents 媒体目录(media_type=DigitalHuman)
+  const dhGameAgentsPanel=buildPanel('digitalhuman','gameagents');dhGameAgentsPanel.id='panel-dh-gameagents';
+  $('#panel-dh-gameagents').replaceWith(dhGameAgentsPanel);
+  // 超分 ComfyUI 面板同构(kind='scale',配置段 upscale.comfyui;工作流下拉列 comfy/scale-* 模板)
+  const upPanel=buildPanel('scale','comfyui');upPanel.id='panel-up-comfyui';
+  $('#panel-up-comfyui').replaceWith(upPanel);
+  $('#panel-up-minimax').replaceWith(buildUpscaleMinimaxPanel());
+  // 超分 GameAgents 面板:账号行 + 超分 profile 下拉,目录来自同一份 GameAgents 媒体目录(media_type=Scale)
+  const upGameAgentsPanel=buildPanel('scale','gameagents');upGameAgentsPanel.id='panel-up-gameagents';
+  $('#panel-up-gameagents').replaceWith(upGameAgentsPanel);
+  $('#world-marble-model-row').replaceWith(modelRow('world-marble-model','world-marble-custom'));
+  buildSfxPanels();
+  chanInit('world',{card:'#card-world',list:Object.keys(WORLD_PROVIDERS),label:p=>WORLD_PROVIDERS[p],
+    tab:p=>$(`#tab-world-${p}`),panel:p=>$(`#panel-world-${p}`)});
+  buildModel3dPanels();
+  chanInit('model3d',{card:'#card-model3d',list:Object.keys(MODEL3D_PROVIDERS),label:p=>MODEL3D_PROVIDERS[p],
+    tab:p=>$(`#tab-model3d-${p}`),panel:p=>$(`#panel-model3d-${p}`),
+    onView:p=>{if(p==='rhapi')rhLoadModels('model3d',false)}});
+  chanInit('mod',{card:'#card-moderation',list:Object.keys(MOD_TABS),label:p=>MOD_TABS[p],
+    tab:p=>$(`#tab-mod-${p}`),panel:p=>$(`#panel-mod-${p}`)});
+  const [cfg,wfs]=await Promise.all([
+    api('/api/v1/config/generation'),
+    api('/api/v1/comfy/workflows').catch(()=>({workflows:{}})),
+  ]);
+  CFG=cfg;
+  COMFY_WFS=Object.assign({image:[],video:[],music:[],tts:[],digitalhuman:[],scale:[]},wfs.workflows||{});
+  await refreshGameAgentsAccount();
+  loadIntoForm();
+  try{SAVED_BODY=saveBody(collect())}catch(e){}   // 基线 = 刚装载的配置,没改动不发保存
+})();
+</script>
+</body>
+</html>

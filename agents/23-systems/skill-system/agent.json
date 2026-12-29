@@ -1,0 +1,6 @@
+{
+  "writes": [
+    "game/systems/skills.json",
+    "qa/defects/DEF-*.json"
+  ]
+}

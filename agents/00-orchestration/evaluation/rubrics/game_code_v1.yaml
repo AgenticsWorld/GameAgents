@@ -1,0 +1,20 @@
+# game_code_v1 — 游戏代码评分表
+rubric: game_code_v1
+threshold: 80
+dimensions:
+  - name: 能玩
+    weight: 35
+    check: 从开始到结束可以完整玩一遍,失败能快速重来;键盘与触屏都行
+  - name: 正确
+    weight: 25
+    check: 行为与规格一致;固定种子可复现;没有控制台报错
+  - name: 可维护
+    weight: 20
+    check: 数值在 data/,模块小而清楚,没有重复实现
+  - name: 性能
+    weight: 10
+    check: 不逐帧分配大量对象,不逐帧寻路
+  - name: 易用性
+    weight: 10
+    check: 焦点、暂停、静音、横竖屏、切后台都处理了
+feedback_required: true

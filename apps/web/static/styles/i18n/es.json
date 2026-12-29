@@ -1,0 +1,150 @@
+{
+ "pixel-3d-hybrid": {
+  "name": "Sprites pixelados en 3D",
+  "prompt": "Personajes 2D en pixel art situados en un mundo 3D. Los personajes y objetos son sprites nítidos con bordes de píxel duros; el terreno, los edificios y el agua tienen profundidad real y superficies con texturas pixeladas. Una profundidad de campo tilt-shift desenfoca el primer plano y la lejanía y mantiene una franja central nítida. Lámparas cálidas, luz volumétrica, reflejos en el agua y motas flotantes caen sobre los sprites. La interfaz usa marcos metálicos finos y tipografía con serifa. Evita emborronar los píxeles o dejar que la densidad de píxeles de los sprites y la del escenario se separen."
+ },
+ "8bit-pixel": {
+  "name": "Pixel art estilo 8 bits",
+  "prompt": "Pixel art al estilo de las consolas de 8 bits. Muy pocos colores en total, tres o cuatro por sprite, con bordes escalonados duros y sin antialiasing. Los personajes pequeños se reconocen por un rasgo grande, como un casco, una capa o un arma. Los escenarios se construyen con tiles repetidos sobre fondos negros o de un solo color, con patrones lejanos sencillos. El sombreado usa uno o dos tonos y un poco de dithering. La interfaz tiene tipografía pixelada monoespaciada y barras de vida por bloques; los efectos son formas pequeñas que parpadean durante unos pocos fotogramas. Evita los degradados, la transparencia, el resplandor suave y las texturas demasiado finas."
+ },
+ "monochrome-pixel": {
+  "name": "Pixel art en blanco y negro",
+  "prompt": "Pixel art dominado por el blanco y negro. Casi todo es negro puro o blanco puro, con bordes de píxel duros y sin grises. Grandes áreas y espacio negativo separan al personaje, las plataformas y el fondo; el personaje suele ser una silueta blanca sobre negro. La textura es contenida: unos pocos puntos y líneas sugieren ladrillo, hierba y agua. Como máximo un color de acento se reserva para el peligro, los ítems o los objetos interactivos. La interfaz también es tipografía pixelada en blanco y negro. Evita las transiciones grises, el dithering ruidoso y los colores múltiples."
+ },
+ "16bit-pixel": {
+  "name": "Pixel art estilo 16 bits",
+  "prompt": "Pixel art al estilo de las consolas de 16 bits. Color vivo y saturado, con cuatro a seis tonos por material que modelan un volumen redondeado y brillos claros. Los tiles del primer plano llevan patrones regulares; detrás, capas con parallax muestran montañas, nubes, mar y cascadas. Los personajes tienen contornos animados y muchos fotogramas, con carreras y saltos elásticos. Los cielos pueden avanzar en bandas de color. La interfaz es tipografía pixelada de color con contorno; los efectos usan estrellas brillantes y estelas. Evita los degradados auténticos, el desenfoque, los filtros de resplandor suave y el color apagado."
+ },
+ "detailed-pixel": {
+  "name": "Pixel art muy detallado",
+  "prompt": "Pixel art densamente detallado. Píxeles pequeños y abundantes se agrupan en cúmulos cuidados que describen la piedra, la veta de la madera, el musgo, la tela y el metal. Los tonos son ricos, las sombras cambian de matiz y los bordes llevan antialiasing a mano donde ayuda. Los fondos reciben tanto cuidado como los personajes, con perspectiva aérea y luz local. La animación es fina, e incluso el movimiento en reposo tiene peso. El detalle disminuye alrededor del sujeto para que siga siendo legible. La interfaz es ornamento pixelado finamente tallado. Evita la suciedad del escalado automático, la mezcla de tamaños de píxel y los filtros de desenfoque."
+ },
+ "luminous-pixel": {
+  "name": "Pixel art luminoso",
+  "prompt": "Pixel art luminoso de alto contraste. El magenta, el cian y el naranja vivo brillan como fuentes de luz dentro de grandes zonas planas de azul profundo y violeta. Los píxeles mantienen bordes duros y las formas son sencillas, con un halo suave alrededor de los bordes que brillan. Franjas brillantes guían la mirada y el recorrido, y ruinas gigantes o siluetas de ciudades hacen que el héroe parezca pequeño. Los personajes tienen poco detalle y se reconocen por una capa o un arma de color vivo. La interfaz es mínima y luminosa; los efectos son hojas de luz nítidas y estelas de color. Evita el brillo por todas partes, los medios tonos turbios y la textura realista."
+ },
+ "topdown-tile-pixel": {
+  "name": "Pixel art cenital por tiles",
+  "prompt": "Pixel art cenital basado en tiles. El suelo se ve desde arriba mientras las personas, los árboles y las casas muestran su frente, todo sobre una misma cuadrícula de tiles. Hierba, caminos de tierra, orillas y escalones se unen sin costuras mediante tiles de transición. La altura se indica con paredes de acantilado, escalones y superposición, y cada objeto tiene una pequeña sombra en su base. Los colores son frescos, y la estación o la hora del día cambian toda la paleta. Las zonas transitables se mantienen limpias; los ítems y las entradas destacan. La interfaz usa marcos de madera o inventarios en cuadrícula. Evita la perspectiva con puntos de fuga, la colocación fuera de la cuadrícula y el suelo ruidoso."
+ },
+ "coarse-pixel": {
+  "name": "Pixel art grueso y mínimo",
+  "prompt": "Pixel art grueso y minimalista. Los píxeles son grandes: una persona mide apenas una docena de celdas de alto, no tiene rostro y se reconoce por la postura y uno o dos colores. Los escenarios dibujan solo los contornos y bloques de color necesarios, dejando mucho negro o vacío para que el jugador lo imagine. Cada imagen usa de tres a seis colores con divisiones directas entre luz y sombra. La atmósfera nace de la composición, las manchas de luz y el movimiento lento. La interfaz es tipografía pixelada grande y cajas simples. Evita añadir detalles pequeños, mezclar elementos de alta resolución y cualquier suavizado."
+ },
+ "expressionist-painting": {
+  "name": "Pintura expresionista",
+  "prompt": "Arte de videojuego con la textura del óleo expresionista. Pinceladas direccionales, grosor de pintura irregular y masas de color de bordes quebrados que encajan unas en otras. Los colores cálidos y fríos chocan lejos de lo natural para transmitir el estado de ánimo; la piel puede contener verde azulado, ocre y violeta apagado. Los rostros se distorsionan de forma selectiva, mientras los ojos, las manos y los objetos interactivos se mantienen nítidos y el fondo secundario se disuelve en pinceladas. Personajes, edificios, objetos y marcos de la interfaz comparten una misma superficie pictórica, y los efectos parecen brochazos lanzados. Evita el plástico brillante, los contornos mecánicos y un filtro de óleo aplicado a todo."
+ },
+ "bold-comic-illustration": {
+  "name": "Cómic de alto contraste",
+  "prompt": "Arte de videojuego de cómic entintado a mano y alto contraste. Contornos fuertes de grosor variable, grandes negros puros que sostienen las sombras y bordes duros entre luz y oscuridad. Colores base profundos iluminados con rojo, dorado y esmeralda saturados en personajes y peligros. Cuerpos exagerados con siluetas que se leen al instante; los edificios y objetos son igual de angulosos y ornamentados. La interfaz usa marcos gruesos e iconos contundentes; los efectos son formas de color afiladas y arcos. Evita los degradados turbios, las líneas finas y débiles y las texturas realistas."
+ },
+ "watercolor-wash": {
+  "name": "Aguadas de acuarela",
+  "prompt": "Arte de videojuego en acuarela. El color transparente se acumula en capas, con manchas de agua, sangrado natural en los bordes y el grano del papel a la vista. Grandes zonas de papel en blanco forman parte de la composición, y solo unas pocas líneas finas de tinta sujetan el motivo. Una paleta suave varía uno o dos tonos principales por escena, con un toque más saturado en el punto focal. Las siluetas sencillas de los personajes destacan contra zonas blancas o pálidas. La interfaz es ligera; las transiciones y los efectos se extienden como pintura sobre papel mojado. Evita los contornos negros gruesos, los colores planos uniformes y las sombras duras."
+ },
+ "illuminated-manuscript": {
+  "name": "Manuscrito iluminado",
+  "prompt": "Arte de videojuego a la manera de un manuscrito iluminado medieval. Las composiciones se disponen como páginas de libro, con espacio plano, figuras y edificios colocados unos junto a otros sin perspectiva. Líneas de tinta claras contienen colores minerales planos: bermellón, ultramar, verdín y ocre, con pan de oro en el punto focal. Roleos de vid, bestiecillas e iniciales decoradas enmarcan un pergamino envejecido con manchas y desgaste. La escritura forma parte de la imagen. La interfaz se convierte en márgenes, marcapáginas y anotaciones, y el movimiento parece un dibujo que cobra vida. Evita la perspectiva moderna, los degradados suaves y el renderizado 3D."
+ },
+ "rubber-hose-animation": {
+  "name": "Animación rubber hose",
+  "prompt": "Animación rubber hose de los años treinta. Los personajes tienen cabezas y cuerpos redondos, extremidades como mangueras sin articulaciones, guantes blancos y ojos negros con un corte en forma de porción. El movimiento se estira, se aplasta y rebota al compás. Los personajes usan líneas de tinta uniformes y rellenos planos sobre fondos suaves de acuarela. El color tiende a la película antigua o al blanco y negro puro, con grano, arañazos y un ligero temblor. La interfaz usa títulos vintage rotulados a mano y marcos redondos. Evita la anatomía realista, los degradados digitales modernos y el movimiento rígido."
+ },
+ "pencil-hatching": {
+  "name": "Dibujo a lápiz y tramado",
+  "prompt": "Arte de videojuego dibujado a lápiz. La forma y la sombra se construyen con un tramado que sigue la estructura y se vuelve más denso al oscurecerse. El grano del papel, las motas de grafito, los difuminados y los contornos sin cerrar quedan a la vista. El color se limita a grises o grises parduzcos, con un único acento tenue como máximo. La fuente de luz es clara y los brillos son el papel en blanco. Los personajes y objetos interactivos tienen contornos más gruesos y los fondos líneas más sueltas. La interfaz parece anotaciones manuscritas de un cuaderno de bocetos. Evita los degradados suaves, los rellenos sólidos y las líneas vectoriales limpias."
+ },
+ "gothic-contour": {
+  "name": "Línea ornamental gótica",
+  "prompt": "Arte lineal ornamental gótico. Los personajes tienen contornos limpios y rasgos mínimos, a menudo un rostro pálido sobre un cuerpo oscuro, legibles incluso cuando son diminutos. Los entornos se llenan de enredaderas rizadas, arcos apuntados, herrería y curvas orgánicas como caparazones. El primer plano es una silueta casi negra, el plano medio es claro y la lejanía se desvanece capa a capa en una luz brumosa. Dominan el gris azulado, el verde profundo o el violeta oscuro, con un resplandor suave que guía la mirada. La interfaz usa orlas finas de hierro forjado. Evita los colores saturados dispersos, las texturas realistas y el mismo nivel de detalle en todas partes."
+ },
+ "lush-painted-worlds": {
+  "name": "Mundos pintados exuberantes",
+  "prompt": "Arte de videojuego de fantasía ricamente pintado a mano. La pintura opaca se acumula en capas, con pinceladas visibles en zonas concretas y un volumen claro. El color es abundante: luz cálida con sombra fría y sutiles cambios de tono en plantas, piedra y tela. Las escenas están densas de detalle pero ordenadas por importancia, con un espacio más limpio alrededor de los caminos y los personajes. Las formas están ligeramente exageradas, con bordes pictóricos y pocas líneas negras. La interfaz se asemeja a letreros pintados y pergaminos; los efectos parecen pigmento luminoso. Evita las texturas fotográficas, un tinte único general y la luz plana y uniforme."
+ },
+ "decorative-storybook": {
+  "name": "Cuento ilustrado decorativo",
+  "prompt": "Ilustración decorativa de cuento. Los contornos son suaves y redondeados; hojas, flores, tejas y telas se convierten en patrones repetidos. El espacio se forma con capas planas superpuestas como en un libro desplegable, con plantas que se asoman para enmarcar la vista. Colores base suaves y poco saturados se combinan con unos pocos acentos vivos, y los trazos tienen un ligero tacto de papel. Los personajes tienen proporciones entrañables y rostros sencillos y amables. La interfaz parece etiquetas dibujadas a mano, parches de tela y orlas florales. Evita la perspectiva realista, la iluminación dura y la tecnología fría."
+ },
+ "classical-painting-collage": {
+  "name": "Collage de pintura clásica",
+  "prompt": "Arte de videojuego en collage a partir de pintura de los viejos maestros. Figuras, edificios y cielos parecen recortados de distintos cuadros del Renacimiento y recombinados, conservando el barniz cálido, el craquelado y la pincelada fina. Los bordes del recorte quedan visibles, y la escala y la luz pueden discrepar un poco para lograr un humor absurdo. Los personajes se mueven como marionetas de papel con articulaciones segmentadas. El marrón, el ocre, el verde oscuro y el rojo intenso lo unifican todo. La interfaz usa marcos de cuadro, placas y tipografía antigua. El material de origen debe ser original o de dominio público. Evita el renderizado realista de objetos modernos y el movimiento 3D fluido."
+ },
+ "detailed-doodle": {
+  "name": "Garabatos de línea fina",
+  "prompt": "Garabatos de línea fina dibujados a mano. Todo está dibujado con una fina línea negra de grosor uniforme y un leve temblor, con poco o ningún relleno, sobre papel blanco o un color pálido. La vista está abarrotada de diminutas personas, casas, árboles y pequeños sucesos, vistos desde arriba o de lado, de modo que cada rincón premia la mirada. Casi no hay sombra ni volumen. Los objetivos destacan por su forma distintiva, y un color plano puede marcar el punto focal. La interfaz es también un wireframe dibujado a mano. Evita la luz realista, los contornos gruesos y las grandes zonas vacías."
+ },
+ "black-figure-pottery": {
+  "name": "Cerámica de figuras negras",
+  "prompt": "Arte de videojuego al estilo de la cerámica griega antigua de figuras negras. Personas, animales y edificios son siluetas negras sólidas con finas líneas incisas para los músculos, los pliegues y las armaduras. El fondo es naranja terracota, al que solo se suman negro, crema y rojo oscuro. Las figuras aparecen sobre todo de perfil, con gestos abiertos, dispuestas en bandas horizontales. Grecas, palmetas y ondas dividen la imagen. Las superficies muestran esmalte cuarteado, desconchones y grano de arcilla. La interfaz se integra en bandas ornamentales y medallones redondos. Evita la profundidad en perspectiva, la iluminación degradada y los colores adicionales."
+ },
+ "heavy-ink-shadows": {
+  "name": "Tinta densa y sombras",
+  "prompt": "Arte de videojuego de tinta densa y sombras. Grandes negros puros se tragan la mitad de cada forma, y las cuencas de los ojos y los pliegues se hunden directamente en la oscuridad. Los contornos son toscos e irregulares, con tramado y pincel seco en el borde de la sombra. El color es apagado: amarillo tierra, gris hierro y verde sucio; solo brillan la luz del fuego, la sangre o el peligro. La luz llega desde abajo o desde un lado en espacios angostos y opresivos. Los personajes están cansados y curtidos, con siluetas de mucho peso. La interfaz parece hierro viejo y papel chamuscado. Evita la luz intensa y uniforme, las formas redondeadas y tiernas y las líneas finas y limpias."
+ },
+ "paper-craft": {
+  "name": "Papel plegado y recortado",
+  "prompt": "Arte de videojuego construido con papel plegado y recortado. Todo es una lámina con grosor, de modo que los pliegues, cortes, ranuras y cantos blancos del papel se ven con claridad. Los escenarios funcionan como un libro desplegable, con capas colocadas una detrás de otra y sombras suaves entre ellas. El papel tiene textura de fibra y colores teñidos planos y discretos, a veces con washi estampado. Los personajes son pequeñas formas geométricas plegadas que se mueven volteándose, desplegándose y deslizándose. La interfaz parece etiquetas de papel y sobres. Evita el plástico brillante, los cuerpos orgánicos blandos que se doblan y los gráficos planos sin grosor."
+ },
+ "layered-silhouette": {
+  "name": "Siluetas en capas",
+  "prompt": "Arte de videojuego de siluetas en capas. El primer plano, los personajes y la maquinaria son formas negras sólidas que solo se explican por su contorno. Tras ellos, las capas lejanas van de oscuras a claras, más luminosas y borrosas con la distancia, como la bruma matinal o el crepúsculo. El color es casi monocromo o un solo tono graduado. Un personaje conserva como máximo uno o dos puntos brillantes, como los ojos. Las formas peligrosas son afiladas y las seguras redondeadas. Un ligero grano y viñeteado rematan la imagen. La interfaz es mínima. Evita el detalle dentro de las siluetas, un brillo similar entre capas y los colores sueltos."
+ },
+ "minimal-geometric": {
+  "name": "Color geométrico mínimo",
+  "prompt": "Color geométrico minimalista. Los personajes, plataformas y obstáculos son rectángulos, círculos y triángulos de bordes limpios, sin textura ni contorno. Cada escenario usa de tres a cinco colores, y el tono y el valor indican la función. Las grandes zonas vacías y las proporciones y separaciones estrictamente alineadas aportan orden, y una larga sombra inclinada puede añadir espacio. La personalidad proviene del tamaño, el color y el ritmo del movimiento más que de los rostros. La interfaz es solo tipografía sans serif sencilla. Evita el detalle decorativo, la luz realista y los colores adicionales."
+ },
+ "neon-vector": {
+  "name": "Neón de tipo vectorial",
+  "prompt": "Gráficos de neón de tipo vectorial. Sobre un casi negro, los objetos se dibujan solo con líneas luminosas y quedan huecos por dentro. Las líneas son finas y brillantes, con un resplandor exterior; el cian, el magenta, el lima y el naranja representan cada uno un tipo de objeto. El fondo es una cuadrícula fina que ondula con los impactos. Las formas son combinaciones abstractas de rombos, anillos y estrellas. Las explosiones se dispersan en muchas partículas y estelas luminosas, pero el jugador sigue siendo lo más brillante. La interfaz es tipografía fina luminosa e indicadores de wireframe. Evita los rellenos sólidos, los materiales realistas y un bloom que ahogue el contorno."
+ },
+ "faceted-low-poly": {
+  "name": "Low-poly facetado",
+  "prompt": "Arte de videojuego 3D low-poly facetado. Los modelos se construyen con triángulos y planos visibles, un color por cara, con sombreado plano y sin texturas de detalle. Los contornos son económicos: montañas, copas de árboles y personajes se reducen a unas pocas formas grandes. El color limpio obtiene sus luces y sombras de la orientación de las caras, y la niebla y un cielo degradado separan la distancia. La luz es suave y las sombras tienen color. La interfaz es sencilla, con iconos geométricos facetados. Evita las normales suavizadas, los materiales realistas y las piezas pequeñas recargadas."
+ },
+ "sculpted-clay": {
+  "name": "Arcilla y stop-motion",
+  "prompt": "Arcilla modelada a mano con sensación de stop-motion. Las superficies muestran huellas dactilares, abolladuras y uniones irregulares; los contornos están algo torcidos y las esquinas son romas. El color parece plastilina real, saturado pero sin brillo, con algunas vetas mezcladas. Los decorados se asemejan a un pequeño escenario de mesa iluminado por una o dos lámparas suaves, con sombras reales y oclusión. Los personajes son raros y entrañables y se mueven fotograma a fotograma a saltos. Las piezas de la interfaz parecen moldeadas o recortadas a mano. Evita las superficies lisas perfectas, los reflejos metálicos y el movimiento interpolado fluido."
+ },
+ "voxel-worlds": {
+  "name": "Mundos de vóxeles",
+  "prompt": "Un mundo 3D construido con vóxeles. Todo se apila a partir de pequeños cubos de un mismo tamaño, de modo que las curvas y pendientes se convierten en escalones de aristas vivas. El detalle proviene de los cambios de color y los cubos ausentes, no de las texturas. Las formas son macizas, fáciles de leer y parecen destructibles o construibles. La iluminación es bastante realista, con oclusión suave, luz volumétrica, cubos luminosos y reflejos húmedos que contrastan con los bloques simples. La interfaz usa iconos cuadrados. Evita las curvas suaves, los tamaños de cubo mezclados y las texturas realistas de alta resolución."
+ },
+ "low-resolution-3d": {
+  "name": "3D retro de baja resolución",
+  "prompt": "Arte de videojuego 3D con la sensación de las primeras consolas. Los modelos tienen pocos polígonos y contornos visiblemente angulosos, con texturas de baja resolución que dejan ver los píxeles. Toda la imagen se genera en baja resolución, con dithering de color, ligeros dientes de sierra y líneas de escaneo. La cámara suele ser fija o en ángulo desde arriba, y la niebla o la oscuridad cierran la distancia. La iluminación puede ser más moderna: el haz de una linterna, una luz de alarma roja, sombras duras. El color es gris frío con un acento. La interfaz usa tipografía pixelada en verde o rojo de monitor antiguo. Evita las texturas HD, los modelos suaves y el antialiasing limpio."
+ },
+ "anime-cel-3d": {
+  "name": "3D anime con cel shading",
+  "prompt": "Arte de videojuego 3D que se lee como animación dibujada a mano. Los modelos usan dos o tres tonos de sombra de borde duro cuyas formas están diseñadas en lugar de dejarse a las normales en bruto. El grosor del contorno está controlado, con líneas interiores en el pelo, los ojos y los pliegues. Los colores de la piel y el vestuario son vivos, y los brillos son formas limpias. La cámara exagera la perspectiva, el movimiento se detiene en las poses clave y los golpes llevan líneas de velocidad y destellos blancos. Los fondos pueden ser más pictóricos, pero comparten el color de la luz. La interfaz es audaz e inclinada, con tipografía fuerte. Evita las sombras de degradado suave, la piel realista y el movimiento a velocidad uniforme."
+ },
+ "inked-comic-3d": {
+  "name": "3D de cómic entintado",
+  "prompt": "Arte de videojuego 3D de cómic entintado. Los modelos llevan gruesos contornos negros, y sus texturas están dibujadas con líneas incisas, arañazos, tramado y puntos de tinta como una página de cómic a color. Las formas tienen volumen real y sombras proyectadas, pero proporciones exageradas: manos grandes, armas grandes, botas grandes. El color tiende al naranja del desierto y el azul cielo, con desgaste pintado a mano en el metal. Los objetos raros y el peligro reciben colores estridentes. La interfaz se asemeja a viñetas y pegatinas, y pueden aparecer onomatopeyas. Evita los materiales realistas, las superficies lisas sin líneas y la monotonía apagada."
+ },
+ "miniature-diorama": {
+  "name": "Dioramas en miniatura",
+  "prompt": "Arte de videojuego como una miniatura de mesa. Vista desde lo alto en ángulo o en isométrico, una pequeña parcela se sitúa completa en el centro, con espacio limpio a su alrededor. Las casas, los árboles y los caminos están simplificados pero finamente hechos, con esquinas redondeadas y materiales como madera, yeso y césped flocado. Un sol cálido se une a suaves sombras de contacto, y un ligero desenfoque tilt-shift hace que todo parezca pequeño. El color es cálido y natural, sin contrastes duros. Las animaciones de colocar y crecer son ligeras y elásticas. La interfaz es escasa, con iconos redondeados. Evita la perspectiva a escala humana, el realismo crudo y lo lúgubre."
+ },
+ "painterly-3d": {
+  "name": "3D pictórico",
+  "prompt": "Arte de videojuego 3D con una superficie pintada. Las texturas se sintetizan en pinceladas y manchas de color, conservando el detalle solo en el punto focal en lugar de perseguir materiales fotográficos. Las personas y los edificios tienen proporciones diseñadas: manos grandes, rostros angulosos, calles altas e inclinadas. La luz es direccional y está dispuesta como en un óleo, con sombras frías y luces cálidas. La lejanía se disuelve en manchas de color. Unos pocos tonos afines unifican el conjunto. La interfaz tiene el aire de un impreso desgastado. Evita el realismo de escaneo, el detalle uniforme en alta resolución y los contornos negros."
+ },
+ "cinematic-realism": {
+  "name": "Realismo cinematográfico",
+  "prompt": "Arte de videojuego realista y cinematográfico. Los materiales son creíbles: la piel, el cuero, el barro, el metal y el suelo mojado tienen cada uno la rugosidad y el desgaste correctos. Las personas tienen proporciones naturales y expresiones sutiles. La luz sigue fuentes reales y la hora del día, con dispersión atmosférica, niebla volumétrica y exposición natural. El encuadre es fílmico, con oclusión en primer plano, poca profundidad de campo y un centro de atención claro. El etalonaje es contenido, con negros limpios, y el color sirve a la atmósfera. La interfaz es mínima y transparente. Evita el exceso de nitidez, la piel de plástico, los destellos de lente constantes y la iluminación inverosímil."
+ },
+ "muted-cinematic-3d": {
+  "name": "Luz teatral apagada",
+  "prompt": "Arte de videojuego 3D desaturado e iluminado como un escenario. Las formas están simplificadas y son sobrias, casi sin textura, y las figuras carecen de rasgos claros. Dominan el gris azulado, el gris verdoso o el gris parduzco, con un único acento, como una camisa roja o una lámpara amarilla. Un haz de luz atraviesa la niebla desde arriba o desde un lado para mostrar al héroe y el recorrido, y el resto se hunde en la oscuridad. La cámara es lateral y distante, y el espacio enorme y silencioso. La luz cambia lentamente. La interfaz apenas aparece. Evita las paletas vivas, la iluminación uniforme y la ornamentación elaborada."
+ },
+ "monochrome-dither-3d": {
+  "name": "3D monocromo con dithering",
+  "prompt": "3D monocromo con dithering. Toda la imagen tiene solo dos colores, uno oscuro y otro claro, como una de las primeras pantallas de ordenador en blanco y negro. Cada transición tonal es un patrón de puntos ordenado o de ruido azul, sin grises. La perspectiva es precisa, y los bordes y quiebres estructurales se dibujan con líneas sólidas claras para que la forma sobreviva a los puntos. Las grandes zonas oscuras se mantienen sólidas, y el patrón permanece estable sin parpadeos. La interfaz es tipografía pixelada de un bit y cajas de línea fina. Evita un tercer color, los degradados suaves y el ruido excesivamente denso."
+ },
+ "luminous-layered-painting": {
+  "name": "Entornos luminosos en capas",
+  "prompt": "Entornos luminosos en capas. Delante hay un marco de ramas casi negro, en el medio una capa transitable clara y detrás varias capas pintadas con perspectiva aérea. El héroe desprende luz y es el punto más brillante, iluminando las plantas, esporas y aguas cercanas. Un color onírico se construye sobre azul profundo, verde azulado y violeta, con puntos de luz dorados o blancos. El detalle se asemeja a la ilustración fina de bordes suaves. Haces de luz, partículas flotantes y bruma se mueven despacio. La interfaz son pequeñas formas luminosas. Evita la sobreexposición general, los colores planos de borde duro y un sujeto que no sea más brillante que su fondo."
+ }
+}
